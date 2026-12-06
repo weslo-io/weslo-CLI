@@ -3,7 +3,7 @@
  * the agent, never beyond their role, and never off their board — asserted
  * per §14.2 cell over HTTP, with tokens made through the real route.
  */
-import { ApiTokenSchema, type Member, TokenCreateResponseSchema } from '@yuzie/core'
+import { ApiTokenSchema, type Member, TokenCreateResponseSchema } from '@weslo/core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
   addMember,

@@ -1,16 +1,16 @@
 /**
  * Against a server someone else started (SPEC.md §18 Session 17): CI follows
  * docs/self-hosting.md verbatim, then runs this with
- * `YUZIE_E2E_SERVER=http://localhost:8787`. Skipped otherwise — every other
+ * `WESLO_E2E_SERVER=http://localhost:8787`. Skipped otherwise — every other
  * suite starts its own server.
  */
 import { rmSync } from 'node:fs'
-import { createClient } from '@yuzie/sdk'
+import { createClient } from '@weslo/sdk'
 import { afterAll, describe, expect, it } from 'vitest'
-import { machine, repository, yuzie } from './__support__/cli.js'
+import { machine, repository, weslo } from './__support__/cli.js'
 import { createBoard, signIn, unique } from './__support__/world.js'
 
-const origin = process.env.YUZIE_E2E_SERVER?.replace(/\/+$/, '').replace(/\/v1$/, '')
+const origin = process.env.WESLO_E2E_SERVER?.replace(/\/+$/, '').replace(/\/v1$/, '')
 const baseUrl = `${origin}/v1`
 const cleanup: string[] = []
 
@@ -21,7 +21,7 @@ afterAll(() => {
 describe.skipIf(origin === undefined)('a self-hosted server, as the guide leaves it', () => {
   it('is healthy and says which API it speaks', async () => {
     const health = await createClient({ baseUrl }).health()
-    expect(health.version).toBe('yuzie/v1')
+    expect(health.version).toBe('weslo/v1')
     const metrics = await fetch(`${origin}/metrics`)
     expect(metrics.status).toBe(200)
   })
@@ -43,11 +43,11 @@ describe.skipIf(origin === undefined)('a self-hosted server, as the guide leaves
       const computer = machine(baseUrl)
       const repo = repository()
       cleanup.push(computer.home, repo)
-      const env = { ...computer.env, YUZIE_TOKEN: teammate.token, YUZIE_BOARD: slug }
-      const listed = await yuzie(['list', '--json'], { cwd: repo, env })
+      const env = { ...computer.env, WESLO_TOKEN: teammate.token, WESLO_BOARD: slug }
+      const listed = await weslo(['list', '--json'], { cwd: repo, env })
       expect(listed.code).toBe(0)
       expect(listed.stdout).toContain('Fix GitHub OAuth')
-      const moved = await yuzie(['move', String(card.number), 'doing'], { cwd: repo, env })
+      const moved = await weslo(['move', String(card.number), 'doing'], { cwd: repo, env })
       expect(moved.code).toBe(0)
 
       await expect

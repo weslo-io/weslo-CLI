@@ -1,5 +1,5 @@
 /**
- * @yuzie/cli — what the `yuzie` (and `yz`) binary runs, loaded by index.ts
+ * @weslo/cli — what the `weslo` (and `wl`) binary runs, loaded by index.ts
  * once the compile cache is on.
  */
 import { homedir } from 'node:os'
@@ -23,7 +23,7 @@ export function main(): void {
       if (!screen.active && !supervisor.active) process.exit(code)
     })
   }
-  // `yuzie list | head`: when the reader goes away, stop quietly, as `git log`
+  // `weslo list | head`: when the reader goes away, stop quietly, as `git log`
   // does — never a stack trace about a broken pipe.
   for (const stream of [process.stdout, process.stderr]) {
     stream.on('error', (error: NodeJS.ErrnoException) => {
@@ -69,9 +69,9 @@ function crash(error: unknown): void {
   const verbose = process.argv.includes('--verbose') || process.argv.includes('-v')
   process.stderr.write(
     [
-      `✗ yuzie hit an unexpected error: ${message}`,
-      '  This is a bug. The details are in ~/.yuzie/logs/yuzie.log;',
-      '  `yuzie doctor --bundle` writes a redacted report to attach to an issue.',
+      `✗ weslo hit an unexpected error: ${message}`,
+      '  This is a bug. The details are in ~/.weslo/logs/weslo.log;',
+      '  `weslo doctor --bundle` writes a redacted report to attach to an issue.',
       ...(verbose && error instanceof Error && error.stack !== undefined ? ['', error.stack] : []),
       '',
     ].join('\n'),

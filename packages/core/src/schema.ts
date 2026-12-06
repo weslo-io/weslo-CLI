@@ -31,7 +31,7 @@ import type {
 import { COLUMN_SEMANTICS, PRESENCE_STATES, ROLES, USER_KINDS } from './types.js'
 
 /** Stamped on every `--json` payload (SPEC.md §7.3). */
-export const JSON_API_VERSION = 'yuzie/v1'
+export const JSON_API_VERSION = 'weslo/v1'
 
 const HANDLE_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]*$/
@@ -229,7 +229,7 @@ export const EnvelopeMetaSchema = z.looseObject({
   synced: z.boolean().optional(),
   /** Set when the payload came from cache while offline (SPEC.md §13 acceptance). */
   cachedAt: isoDateTime().optional(),
-  /** Where the next page starts (`yuzie activity --before <next>`), or null on the last one. */
+  /** Where the next page starts (`weslo activity --before <next>`), or null on the last one. */
   next: z.number().int().positive().nullable().optional(),
 })
 
@@ -400,7 +400,7 @@ export const CardListQuerySchema = z.object({
   label: z.string().min(1).optional(),
   mine: z.boolean().optional(),
   watching: z.boolean().optional(),
-  /** A duration such as `2d`, matching `yuzie list --stale 2d`. */
+  /** A duration such as `2d`, matching `weslo list --stale 2d`. */
   stale: z.string().min(1).optional(),
   search: z.string().min(1).optional(),
   limit: z.number().int().positive().max(2000).optional(),
@@ -437,7 +437,7 @@ export const AccountDeleteResponseSchema = z.object({
   purgeBy: isoDateTime(),
 })
 
-/** At most this many cards per `yuzie import` request (§7.2); larger files are sent in batches. */
+/** At most this many cards per `weslo import` request (§7.2); larger files are sent in batches. */
 export const IMPORT_BATCH_LIMIT = 500
 
 /** One card in a bulk import: a create request, plus its checklist. */

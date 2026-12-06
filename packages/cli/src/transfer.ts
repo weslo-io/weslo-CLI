@@ -1,5 +1,5 @@
 /**
- * `yuzie export` and `yuzie import` formats (SPEC.md §7.2, §14.3): pure
+ * `weslo export` and `weslo import` formats (SPEC.md §7.2, §14.3): pure
  * functions from a board to text and from text to cards, so each is tested
  * without a server.
  *
@@ -19,7 +19,7 @@ import type {
   JSON_API_VERSION,
   Label,
   Member,
-} from '@yuzie/core'
+} from '@weslo/core'
 
 export const FORMATS = ['json', 'md', 'csv'] as const
 export type Format = (typeof FORMATS)[number]
@@ -67,7 +67,7 @@ export function toJson(dump: BoardExport): string {
 
 export function toMarkdown(dump: BoardExport): string {
   const out: string[] = [`# ${dump.board.name}`, '']
-  out.push(`<!-- yuzie export of ${dump.board.slug}, ${dump.exportedAt} -->`, '')
+  out.push(`<!-- weslo export of ${dump.board.slug}, ${dump.exportedAt} -->`, '')
   for (const { column, cards } of ordered(dump)) {
     out.push(`## ${column.name}`, '')
     for (const card of cards) {
@@ -320,7 +320,7 @@ export function parseJson(text: string): DraftCard[] {
     : Array.isArray((parsed as { cards?: unknown })?.cards)
       ? (parsed as { cards: unknown[] }).cards
       : null
-  if (items === null) throw new Error('Expected a yuzie export, or an array of cards.')
+  if (items === null) throw new Error('Expected a weslo export, or an array of cards.')
   return items.flatMap((raw): DraftCard[] => {
     if (typeof raw === 'string') return raw.trim() ? [{ title: oneLine(raw) }] : []
     if (raw === null || typeof raw !== 'object') return []

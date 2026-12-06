@@ -9,7 +9,7 @@
  *
  *   - A handle nobody has signed in as may be claimed by whoever holds the user
  *     code (the code is only ever printed in the requesting terminal). With
- *     `YUZIE_SIGNUP=invite` the handle must already exist, i.e. be invited.
+ *     `WESLO_SIGNUP=invite` the handle must already exist, i.e. be invited.
  *   - A handle with an active (unrevoked, unexpired) token is in use. Approving
  *     a new device for it requires being signed in as that user — otherwise
  *     anyone could start a login, approve it as `rahul`, and receive the
@@ -17,7 +17,7 @@
  *
  * Known gap, without GitHub: a handle whose every token has been revoked or
  * has expired can be claimed again by whoever approves. Refusing would lock out
- * anyone who ran `yuzie logout` on their only device, and such a server has no
+ * anyone who ran `weslo logout` on their only device, and such a server has no
  * other way to know who someone is. With GitHub sign-in configured
  * (routes/github.ts) the gap is closed: this endpoint then only approves a
  * device for the user already signed in, and everyone else goes through GitHub.
@@ -25,7 +25,7 @@
  * `GET /device` is the page the CLI sends people to, so a self-hosted server
  * can be signed in to from a browser without any other service.
  */
-import { boardError } from '@yuzie/core'
+import { boardError } from '@weslo/core'
 import { and, eq, gt, isNull, or } from 'drizzle-orm'
 import type { FastifyInstance } from 'fastify'
 import { z } from 'zod'
@@ -92,7 +92,7 @@ export function registerAuthRoutes(app: FastifyInstance, context: AppContext): v
       })
     }
     if (pending.expiresAt.getTime() <= Date.now()) {
-      throw boardError('validation_failed', 'That code has expired. Run `yuzie login` again.')
+      throw boardError('validation_failed', 'That code has expired. Run `weslo login` again.')
     }
 
     const [existing] = await db.select().from(users).where(eq(users.handle, body.handle))
@@ -163,10 +163,10 @@ export function registerAuthRoutes(app: FastifyInstance, context: AppContext): v
       .where(eq(deviceCodes.deviceCode, body.deviceCode))
 
     if (pending === undefined) {
-      throw boardError('unauthenticated', 'Unknown device code. Run `yuzie login` again.')
+      throw boardError('unauthenticated', 'Unknown device code. Run `weslo login` again.')
     }
     if (pending.expiresAt.getTime() <= Date.now()) {
-      throw boardError('unauthenticated', 'That login attempt expired. Run `yuzie login` again.')
+      throw boardError('unauthenticated', 'That login attempt expired. Run `weslo login` again.')
     }
     if (pending.consumedAt !== null) {
       throw boardError('unauthenticated', 'That device code was already used.')

@@ -5,9 +5,9 @@
  * SDK and reported by the source as a conflict (§18 Session 9).
  */
 import { spawn } from 'node:child_process'
-import { ConflictError } from '@yuzie/core'
-import type { Repo } from '@yuzie/git'
-import { type Board, matchColumn } from '@yuzie/sdk'
+import { ConflictError } from '@weslo/core'
+import type { Repo } from '@weslo/git'
+import { type Board, matchColumn } from '@weslo/sdk'
 import { diffCard, editText, parseDocument, toDocument } from '../edit.js'
 import { describeTarget, editorTarget, launch, staleness, webTarget } from '../open.js'
 import type { SdkSource } from './source.js'
@@ -34,7 +34,7 @@ export interface EffectContext {
   readonly baseBranch: () => Promise<string>
   /** False in CI: `o` and `g` say where they would go instead of launching (§18 Session 12). */
   readonly launchAllowed: boolean
-  /** This CLI as a command line, to run `yuzie claim` for `c`. */
+  /** This CLI as a command line, to run `weslo claim` for `c`. */
   readonly cli: readonly string[]
   readonly cwd: string
 }
@@ -45,7 +45,7 @@ function message(error: unknown): string {
   return typeof fix === 'string' && !text.includes(fix) ? `${text} ${fix}` : text
 }
 
-/** `o`: the editor at the card's anchor — the same path as `yuzie open` (§9.7). */
+/** `o`: the editor at the card's anchor — the same path as `weslo open` (§9.7). */
 async function openAnchor(cardNo: number, context: EffectContext): Promise<void> {
   const card = context.board.state.cards[cardNo]
   if (card === undefined) return
@@ -68,14 +68,14 @@ async function openAnchor(cardNo: number, context: EffectContext): Promise<void>
   if (failure !== null) context.source.say(message(failure), 'warn')
 }
 
-/** `g`: the card's PR, else its branch compare view — the same path as `yuzie open --github`. */
+/** `g`: the card's PR, else its branch compare view — the same path as `weslo open --github`. */
 async function openBranch(cardNo: number, context: EffectContext): Promise<void> {
   const card = context.board.state.cards[cardNo]
   if (card === undefined) return
   const target = await webTarget(card, await context.repo(), context.env, 'github', {
     baseBranch: await context.baseBranch(),
   })
-  if (!context.launchAllowed || context.env.YUZIE_NO_BROWSER === '1') {
+  if (!context.launchAllowed || context.env.WESLO_NO_BROWSER === '1') {
     context.source.say(`Would open: ${describeTarget(target)}`, 'info')
     return
   }
@@ -84,13 +84,13 @@ async function openBranch(cardNo: number, context: EffectContext): Promise<void>
 }
 
 /**
- * `c`: `yuzie claim` itself, run as a child — the whole §9.3 flow, without
+ * `c`: `weslo claim` itself, run as a child — the whole §9.3 flow, without
  * questions. A dirty tree or detached HEAD is reported, with how to choose.
  */
 async function claimCard(cardNo: number, context: EffectContext): Promise<void> {
   const [program, ...base] = context.cli
   if (program === undefined) return
-  // A claim is a whole `yuzie claim` run (Git included): say it has started.
+  // A claim is a whole `weslo claim` run (Git included): say it has started.
   context.source.say(`Claiming #${cardNo}…`, 'info')
   const result = await new Promise<{ code: number; stdout: string }>((resolve) => {
     const child = spawn(program, [...base, 'claim', String(cardNo), '--yes', '--json'], {
@@ -122,9 +122,9 @@ async function claimCard(cardNo: number, context: EffectContext): Promise<void> 
     )
     return
   }
-  const why = document.error?.message ?? `yuzie claim exited ${result.code}`
+  const why = document.error?.message ?? `weslo claim exited ${result.code}`
   context.source.say(
-    result.code === 8 ? `${why} Run \`yuzie claim ${cardNo}\` in a shell to choose.` : why,
+    result.code === 8 ? `${why} Run \`weslo claim ${cardNo}\` in a shell to choose.` : why,
     'warn',
   )
 }

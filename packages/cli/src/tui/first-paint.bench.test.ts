@@ -12,8 +12,8 @@ import { createServer, type Server, type Socket } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { saveToken } from '@yuzie/sdk/node'
-import { openCache } from '@yuzie/store'
+import { saveToken } from '@weslo/sdk/node'
+import { openCache } from '@weslo/store'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { card, column } from './__tests__/fixtures.js'
 
@@ -42,8 +42,8 @@ afterAll(async () => {
 })
 
 async function signedInHome(): Promise<{ home: string; cwd: string }> {
-  const home = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-bench-home-')))
-  const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-bench-cwd-')))
+  const home = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-bench-home-')))
+  const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-bench-cwd-')))
   await saveToken(server, 'yz_bench_token', { home, keychain: false })
 
   const cache = openCache({ boardSlug: SLUG, cwd, home, env: {} })
@@ -76,10 +76,10 @@ async function firstPaint(home: string, cwd: string): Promise<{ ms: number; exit
       PATH: process.env.PATH,
       HOME: home,
       LANG: 'en_US.UTF-8',
-      YUZIE_SERVER: server,
-      YUZIE_BOARD: SLUG,
-      YUZIE_KEYCHAIN: 'off',
-      YUZIE_FORCE_TUI: '1',
+      WESLO_SERVER: server,
+      WESLO_BOARD: SLUG,
+      WESLO_KEYCHAIN: 'off',
+      WESLO_FORCE_TUI: '1',
     },
     stdio: ['pipe', 'pipe', 'pipe'],
   })
@@ -115,7 +115,7 @@ async function firstPaint(home: string, cwd: string): Promise<{ ms: number; exit
 
 describe('first paint', () => {
   it(`shows the cached board within ${BUDGET_MS} ms, without waiting on the server`, async () => {
-    expect(existsSync(CLI), 'build the CLI first: pnpm --filter @yuzie/cli build').toBe(true)
+    expect(existsSync(CLI), 'build the CLI first: pnpm --filter @weslo/cli build').toBe(true)
     const { home, cwd } = await signedInHome()
 
     // One unmeasured run warms the OS file cache for node and the bundle.

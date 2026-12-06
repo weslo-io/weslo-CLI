@@ -10,10 +10,10 @@
 import { chmodSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { Card } from '@yuzie/core'
-import { findRepo } from '@yuzie/git'
-import { fixtureRepo } from '@yuzie/git/testing'
-import type { Board } from '@yuzie/sdk'
+import type { Card } from '@weslo/core'
+import { findRepo } from '@weslo/git'
+import { fixtureRepo } from '@weslo/git/testing'
+import type { Board } from '@weslo/sdk'
 import { afterEach, describe, expect, it } from 'vitest'
 import { FakeApi, openBoard, problem, reply } from './__tests__/fake-api.js'
 import { card, column, mountSource, tick } from './__tests__/fixtures.js'
@@ -239,7 +239,7 @@ describe('optimistic writes and rollback', () => {
 
 describe('$EDITOR suspend and resume', () => {
   function fakeEditor(script: string): string {
-    const dir = mkdtempSync(join(tmpdir(), 'yuzie-editor-'))
+    const dir = mkdtempSync(join(tmpdir(), 'weslo-editor-'))
     const path = join(dir, 'editor.sh')
     writeFileSync(path, `#!/bin/sh\n${script}\n`)
     chmodSync(path, 0o755)
@@ -300,7 +300,7 @@ describe('$EDITOR suspend and resume', () => {
   })
 })
 
-describe('o and g: the same path as yuzie open (§18 Session 12)', () => {
+describe('o and g: the same path as weslo open (§18 Session 12)', () => {
   function anchoredRepo() {
     const repo = fixtureRepo({ remote: false })
     repo.commit('code', { 'src/auth/oauth.ts': 'a\nb\nc\n' })
@@ -333,7 +333,7 @@ describe('o and g: the same path as yuzie open (§18 Session 12)', () => {
     const t = await start([card(1, { title: 'Fix login redirect' })])
     await t.press('o')
     await waitFor(() => t.frame().includes('has no code anchor'), 'the hint')
-    expect(t.frame()).toContain('yuzie anchor 1')
+    expect(t.frame()).toContain('weslo anchor 1')
   })
 
   it('g, where launching is not allowed (CI), shows the compare view instead of opening it', async () => {

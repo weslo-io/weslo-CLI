@@ -1,9 +1,9 @@
 {
-  "name": "yuzie-monorepo",
+  "name": "weslo-monorepo",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Yuzie — a real-time, Git-aware kanban board for your team, in your terminal.",
+  "description": "Weslo — a real-time, Git-aware kanban board for your team, in your terminal.",
   "packageManager": "pnpm@10.33.1",
   "engines": {
     "node": ">=22"

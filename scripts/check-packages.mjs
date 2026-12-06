@@ -52,7 +52,7 @@ const store = createRequire(join(root, 'packages/store/package.json'))(
   join(root, 'packages/store/dist/index.cjs'),
 )
 const cache = store.openCache({ boardSlug: 'check', location: ':memory:' })
-console.log(`✓ @yuzie/store (require) opens a ${cache.kind} cache`)
+console.log(`✓ @weslo/store (require) opens a ${cache.kind} cache`)
 cache.close()
 
 if (failed > 0) {

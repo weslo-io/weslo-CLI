@@ -1,9 +1,9 @@
 {
-  "name": "@yuzie/server",
+  "name": "@weslo/server",
   "version": "0.1.0",
-  "description": "Fastify REST API, WebSocket gateway, and persistence for Yuzie.",
+  "description": "Fastify REST API, WebSocket gateway, and persistence for Weslo.",
   "keywords": [
-    "yuzie",
+    "weslo",
     "kanban",
     "server",
     "fastify",
@@ -21,7 +21,7 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "yuzie-server": "./bin/yuzie-server.js"
+    "weslo-server": "./bin/weslo-server.js"
   },
   "exports": {
     ".": {
@@ -46,7 +46,7 @@
   },
   "scripts": {
     "build": "tsup",
-    "start": "node bin/yuzie-server.js",
+    "start": "node bin/weslo-server.js",
     "test": "vitest run",
     "lint": "biome check --error-on-warnings .",
     "typecheck": "tsc --noEmit -p tsconfig.json",
@@ -77,7 +77,7 @@
     "@fastify/rate-limit": "^11.2.0",
     "@fastify/websocket": "^11.3.1",
     "@prometheus-io/client": "^0.16.1",
-    "@yuzie/core": "workspace:^",
+    "@weslo/core": "workspace:^",
     "drizzle-orm": "^0.45.3",
     "fastify": "^5.12.5",
     "ioredis": "^6.0.0",
@@ -89,11 +89,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ApurvChoudhary18/Yuzzie.git",
+    "url": "git+https://github.com/weslo-io/weslo-CLI.git",
     "directory": "packages/server"
   },
-  "homepage": "https://github.com/ApurvChoudhary18/Yuzzie#readme",
+  "homepage": "https://github.com/weslo-io/weslo-CLI#readme",
   "bugs": {
-    "url": "https://github.com/ApurvChoudhary18/Yuzzie/issues"
+    "url": "https://github.com/weslo-io/weslo-CLI/issues"
   }
 }

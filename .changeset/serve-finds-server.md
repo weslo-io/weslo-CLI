@@ -1,6 +1,6 @@
 ---
-"@yuzie/cli": patch
+"@weslo/cli": patch
 ---
 
-`yuzie serve` runs an installed `@yuzie/server` instead of always fetching one through npx: it looked
+`weslo serve` runs an installed `@weslo/server` instead of always fetching one through npx: it looked
 the package up by its `package.json`, which the package does not export.

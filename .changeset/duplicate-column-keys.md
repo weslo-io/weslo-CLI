@@ -1,5 +1,5 @@
 ---
-"@yuzie/server": patch
+"@weslo/server": patch
 ---
 
 Creating a board whose column names share a key — "Todo" and "todo", or two emoji-only names — is a

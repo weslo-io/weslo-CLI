@@ -1,7 +1,7 @@
 /**
  * The board as an MCP server for AI coding agents (SPEC.md §13.4, §18 Session 15).
  *
- * Built on `@yuzie/sdk`: every call is an ordinary API request made with the
+ * Built on `@weslo/sdk`: every call is an ordinary API request made with the
  * agent's own token, so the server — not this process — decides what the agent
  * may do, and every action is attributed to the agent in the event log. On top
  * of that, two guardrails an operator turns on deliberately:
@@ -14,12 +14,12 @@
  */
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js'
-import { type BoardError, branchFor, type Card, isBoardError } from '@yuzie/core'
-import { BranchError, dirtyFiles, findRepo, head, switchToBranch } from '@yuzie/git'
-import { type Board, matchColumn } from '@yuzie/sdk'
+import { type BoardError, branchFor, type Card, isBoardError } from '@weslo/core'
+import { BranchError, dirtyFiles, findRepo, head, switchToBranch } from '@weslo/git'
+import { type Board, matchColumn } from '@weslo/sdk'
 import { z } from 'zod'
 
-export const SERVER_NAME = 'yuzie'
+export const SERVER_NAME = 'weslo'
 
 /** The tools of §13.4, plus the one destructive tool the guardrail exists for. */
 export const TOOL_NAMES = [
@@ -54,7 +54,7 @@ export interface GitSettings {
   readonly startColumn?: string
 }
 
-export interface YuzieMcpOptions {
+export interface WesloMcpOptions {
   readonly board: Board
   readonly slug: string
   readonly allowDestructive?: boolean
@@ -93,14 +93,14 @@ function explain(error: BoardError): string {
   return `${error.code}: ${error.message}${fix.length > 0 ? `\nFix: ${fix}` : ''}`
 }
 
-export function createYuzieMcpServer(options: YuzieMcpOptions): McpServer {
+export function createWesloMcpServer(options: WesloMcpOptions): McpServer {
   const { board, slug } = options
   const now = options.now ?? (() => new Date())
   const server = new McpServer(
     { name: SERVER_NAME, version: options.version ?? '0.0.0' },
     {
       instructions: [
-        `You are working on the Yuzie board "${slug}" as @${board.handle ?? 'an agent'}.`,
+        `You are working on the Weslo board "${slug}" as @${board.handle ?? 'an agent'}.`,
         'Narrate progress with board_comment as you go, tick checklist items as you finish them,',
         'move the card to review (not done) when your part is finished, and never delete anything',
         'silently. Humans see every action, marked (agent).',
@@ -326,7 +326,7 @@ export function createYuzieMcpServer(options: YuzieMcpOptions): McpServer {
   return server
 }
 
-/** `yuzie claim`, for an agent: never prompts, never stashes (§9.3). */
+/** `weslo claim`, for an agent: never prompts, never stashes (§9.3). */
 async function claim(
   board: Board,
   number: number,

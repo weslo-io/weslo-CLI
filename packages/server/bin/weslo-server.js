@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The Yuzie server (SPEC.md §10): `npx @yuzie/server`, or `yuzie serve`.
+// The Weslo server (SPEC.md §10): `npx @weslo/server`, or `weslo serve`.
 // Configured by environment variables; DATABASE_URL is required. See
 // docs/self-hosting.md.
 import { start } from '../dist/index.js'

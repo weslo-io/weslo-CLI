@@ -2,7 +2,7 @@
 
 exports[`snapshots > 200-card column at 80×24 1`] = `
 "
-┌ yuzie · yuzie-dev ───────────────────────────────────── ● 0 online · synced ─┐
+┌ weslo · weslo-dev ───────────────────────────────────── ● 0 online · synced ─┐
 │                                                                              │
 │ TODO (200)                                                                   │
 │ ▸#1 Backlog item 1                                                         — │
@@ -30,7 +30,7 @@ exports[`snapshots > 200-card column at 80×24 1`] = `
 
 exports[`snapshots > 200-card column at 100×30 1`] = `
 "
-┌ yuzie · yuzie-dev ───────────────────────────────────────────────────────── ● 0 online · synced ─┐
+┌ weslo · weslo-dev ───────────────────────────────────────────────────────── ● 0 online · synced ─┐
 │                                                                                                  │
 │ ┌───────── TODO (200) ──────────┬───────── DOING (0/2) ─────────┬────────── DONE (0) ──────────┐ │
 │ │                               │                               │                              │ │
@@ -64,7 +64,7 @@ exports[`snapshots > 200-card column at 100×30 1`] = `
 
 exports[`snapshots > 200-card column at 160×50 1`] = `
 "
-┌ yuzie · yuzie-dev ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ● 0 online · synced ─┐
+┌ weslo · weslo-dev ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ● 0 online · synced ─┐
 │                                                                                                                                                              │
 │ ┌─────────────────── TODO (200) ────────────────────┬─────────────────── DOING (0/2) ───────────────────┬──────────────────── DONE (0) ────────────────────┐ │
 │ │                                                   │                                                   │                                                  │ │
@@ -118,7 +118,7 @@ exports[`snapshots > 200-card column at 160×50 1`] = `
 
 exports[`snapshots > empty at 80×24 1`] = `
 "
-┌ yuzie · yuzie-dev ───────────────────────────────────── ● 0 online · synced ─┐
+┌ weslo · weslo-dev ───────────────────────────────────── ● 0 online · synced ─┐
 │                                                                              │
 │                                                                              │
 │                                                                              │
@@ -128,7 +128,7 @@ exports[`snapshots > empty at 80×24 1`] = `
 │                                                                              │
 │                                No cards yet.                                 │
 │                                                                              │
-│              Create the first one: yuzie add "Your first card"               │
+│              Create the first one: weslo add "Your first card"               │
 │                               or press n here.                               │
 │                                                                              │
 │                                                                              │
@@ -146,7 +146,7 @@ exports[`snapshots > empty at 80×24 1`] = `
 
 exports[`snapshots > empty at 100×30 1`] = `
 "
-┌ yuzie · yuzie-dev ───────────────────────────────────────────────────────── ● 0 online · synced ─┐
+┌ weslo · weslo-dev ───────────────────────────────────────────────────────── ● 0 online · synced ─┐
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -159,7 +159,7 @@ exports[`snapshots > empty at 100×30 1`] = `
 │                                                                                                  │
 │                                          No cards yet.                                           │
 │                                                                                                  │
-│                        Create the first one: yuzie add "Your first card"                         │
+│                        Create the first one: weslo add "Your first card"                         │
 │                                         or press n here.                                         │
 │                                                                                                  │
 │                                                                                                  │
@@ -180,7 +180,7 @@ exports[`snapshots > empty at 100×30 1`] = `
 
 exports[`snapshots > empty at 160×50 1`] = `
 "
-┌ yuzie · yuzie-dev ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ● 0 online · synced ─┐
+┌ weslo · weslo-dev ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ● 0 online · synced ─┐
 │                                                                                                                                                              │
 │                                                                                                                                                              │
 │                                                                                                                                                              │
@@ -203,7 +203,7 @@ exports[`snapshots > empty at 160×50 1`] = `
 │                                                                                                                                                              │
 │                                                                        No cards yet.                                                                         │
 │                                                                                                                                                              │
-│                                                      Create the first one: yuzie add "Your first card"                                                       │
+│                                                      Create the first one: weslo add "Your first card"                                                       │
 │                                                                       or press n here.                                                                       │
 │                                                                                                                                                              │
 │                                                                                                                                                              │
@@ -234,7 +234,7 @@ exports[`snapshots > empty at 160×50 1`] = `
 
 exports[`snapshots > three columns at 80×24 1`] = `
 "
-┌ yuzie · yuzie-dev ───────────────────────── ● 2 online · 1 working · synced ─┐
+┌ weslo · weslo-dev ───────────────────────── ● 2 online · 1 working · synced ─┐
 │                                                                              │
 │ TODO (2)                                                                     │
 │ ▸#12 Fix login redirect loop                                  —  p1 bug auth │
@@ -262,7 +262,7 @@ exports[`snapshots > three columns at 80×24 1`] = `
 
 exports[`snapshots > three columns at 100×30 1`] = `
 "
-┌ yuzie · yuzie-dev ───────────────────────────────────────────── ● 2 online · 1 working · synced ─┐
+┌ weslo · weslo-dev ───────────────────────────────────────────── ● 2 online · 1 working · synced ─┐
 │                                                                                                  │
 │ ┌────────── TODO (2) ───────────┬───────── DOING (2/2) ─────────┬────────── DONE (1) ──────────┐ │
 │ │                               │                               │                              │ │
@@ -296,7 +296,7 @@ exports[`snapshots > three columns at 100×30 1`] = `
 
 exports[`snapshots > three columns at 160×50 1`] = `
 "
-┌ yuzie · yuzie-dev ───────────────────────────────────────────────────────────────────────────────────────────────────────── ● 2 online · 1 working · synced ─┐
+┌ weslo · weslo-dev ───────────────────────────────────────────────────────────────────────────────────────────────────────── ● 2 online · 1 working · synced ─┐
 │                                                                                                                                                              │
 │ ┌──────────────────── TODO (2) ─────────────────────┬─────────────────── DOING (2/2) ───────────────────┬──────────────────── DONE (1) ────────────────────┐ │
 │ │                                                   │                                                   │                                                  │ │
@@ -350,7 +350,7 @@ exports[`snapshots > three columns at 160×50 1`] = `
 
 exports[`snapshots > twelve columns at 80×24 1`] = `
 "
-┌ yuzie · yuzie-dev ───────────────────────────────────── ● 0 online · synced ─┐
+┌ weslo · weslo-dev ───────────────────────────────────── ● 0 online · synced ─┐
 │                                                                              │
 │ STAGE 1 (2)                                                                  │
 │ ▸#1 Task 1 in stage 1                                                      — │
@@ -378,7 +378,7 @@ exports[`snapshots > twelve columns at 80×24 1`] = `
 
 exports[`snapshots > twelve columns at 100×30 1`] = `
 "
-┌ yuzie · yuzie-dev ───────────────────────────────────────────────────────── ● 0 online · synced ─┐
+┌ weslo · weslo-dev ───────────────────────────────────────────────────────── ● 0 online · synced ─┐
 │                                                                                                  │
 │ ┌───────── STAGE 1 (2) ─────────┬───────── STAGE 2 (2) ─────────┬──────── STAGE 3 (2) ─────────┐›│
 │ │                               │                               │                              │›│
@@ -412,7 +412,7 @@ exports[`snapshots > twelve columns at 100×30 1`] = `
 
 exports[`snapshots > twelve columns at 160×50 1`] = `
 "
-┌ yuzie · yuzie-dev ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ● 0 online · synced ─┐
+┌ weslo · weslo-dev ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ● 0 online · synced ─┐
 │                                                                                                                                                              │
 │ ┌────── STAGE 1 (2) ──────┬────── STAGE 2 (2) ──────┬────── STAGE 3 (2) ──────┬────── STAGE 4 (2) ──────┬────── STAGE 5 (2) ──────┬───── STAGE 6 (2) ──────┐›│
 │ │                         │                         │                         │                         │                         │                        │›│

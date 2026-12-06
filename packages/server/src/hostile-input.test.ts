@@ -3,7 +3,7 @@
  * obey is refused with a 400 naming the character — never a 500 from
  * Postgres, which cannot store NUL — and odd but harmless text is kept.
  */
-import type { Card } from '@yuzie/core'
+import type { Card } from '@weslo/core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
   call,

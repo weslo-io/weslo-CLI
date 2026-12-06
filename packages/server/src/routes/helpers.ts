@@ -1,7 +1,7 @@
 /**
  * The small amount of plumbing every route shares.
  */
-import type { Presence } from '@yuzie/core'
+import type { Presence } from '@weslo/core'
 import type { FastifyReply, FastifyRequest } from 'fastify'
 import type { z } from 'zod'
 import {

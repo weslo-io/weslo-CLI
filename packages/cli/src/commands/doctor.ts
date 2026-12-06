@@ -1,6 +1,6 @@
 /**
- * `yuzie doctor` (SPEC.md §15): a self-check that says what is wrong and the
- * exact command that fixes it. `yuzie init` runs the same checks and prints
+ * `weslo doctor` (SPEC.md §15): a self-check that says what is wrong and the
+ * exact command that fixes it. `weslo init` runs the same checks and prints
  * only the ones that are not fine.
  */
 import { existsSync } from 'node:fs'
@@ -13,9 +13,9 @@ import {
   EXIT_UNAUTHENTICATED,
   initialState,
   isBoardError,
-} from '@yuzie/core'
-import { currentBranch, dirtyFiles, gitVersion, type HookName, hookStatus } from '@yuzie/git'
-import { openCache, resolveCacheLocation } from '@yuzie/store'
+} from '@weslo/core'
+import { currentBranch, dirtyFiles, gitVersion, type HookName, hookStatus } from '@weslo/git'
+import { openCache, resolveCacheLocation } from '@weslo/store'
 import type { Context } from '../context.js'
 import { tailLog } from '../log.js'
 import { describeOp } from '../reconcile.js'
@@ -93,7 +93,7 @@ export async function runChecks(context: Context): Promise<Check[]> {
       checks.push({
         name: 'auth',
         status: 'fail',
-        detail: 'not signed in → run `yuzie login`',
+        detail: 'not signed in → run `weslo login`',
         exitCode: EXIT_UNAUTHENTICATED,
       })
     }
@@ -108,7 +108,7 @@ export async function runChecks(context: Context): Promise<Check[]> {
           checks.push({
             name: 'auth',
             status: 'fail',
-            detail: `${isBoardError(error) ? error.message : 'token rejected'} → run \`yuzie login\``,
+            detail: `${isBoardError(error) ? error.message : 'token rejected'} → run \`weslo login\``,
             exitCode: EXIT_UNAUTHENTICATED,
           })
         }
@@ -124,8 +124,8 @@ export async function runChecks(context: Context): Promise<Check[]> {
         status: 'fail',
         // Nothing on this machine's address is a server not started, not a network fault.
         detail: /^https?:\/\/(localhost|127\.0\.0\.1)[:/]/.test(server)
-          ? `server unreachable: ${server} → start one with \`yuzie serve\`, or set YUZIE_SERVER`
-          : `server unreachable: ${server} → check the network, or YUZIE_SERVER`,
+          ? `server unreachable: ${server} → start one with \`weslo serve\`, or set WESLO_SERVER`
+          : `server unreachable: ${server} → check the network, or WESLO_SERVER`,
         exitCode: EXIT_OFFLINE,
       })
     }
@@ -150,7 +150,7 @@ export async function runChecks(context: Context): Promise<Check[]> {
         : {
             name: 'hooks',
             status: 'warn',
-            detail: `hooks: ${missing.map((hook) => hook.name).join(', ')} not installed → run \`yuzie hooks install\``,
+            detail: `hooks: ${missing.map((hook) => hook.name).join(', ')} not installed → run \`weslo hooks install\``,
           },
     )
   }
@@ -159,7 +159,7 @@ export async function runChecks(context: Context): Promise<Check[]> {
     checks.push({
       name: 'cache',
       status: 'skip',
-      detail: 'cache: no board configured → run `yuzie init`',
+      detail: 'cache: no board configured → run `weslo init`',
     })
   } else {
     const location = resolveCacheLocation({
@@ -197,7 +197,7 @@ export async function runChecks(context: Context): Promise<Check[]> {
             checks.push({
               name: 'outbox',
               status: 'warn',
-              detail: `${queued} change${queued === 1 ? '' : 's'} queued, not on the server yet → run \`yuzie sync\``,
+              detail: `${queued} change${queued === 1 ? '' : 's'} queued, not on the server yet → run \`weslo sync\``,
             })
           } else if (aside.length === 0) {
             checks.push({ name: 'outbox', status: 'ok', detail: 'nothing queued' })
@@ -207,7 +207,7 @@ export async function runChecks(context: Context): Promise<Check[]> {
             checks.push({
               name: 'outbox',
               status: 'warn',
-              detail: `set aside: ${card === undefined ? '' : `#${card} `}${describeOp(entry.op, state)} — refused ${entry.attempts}× (${entry.lastError ?? 'no reason given'}) → \`yuzie sync --retry-set-aside\` or \`--drop-set-aside\``,
+              detail: `set aside: ${card === undefined ? '' : `#${card} `}${describeOp(entry.op, state)} — refused ${entry.attempts}× (${entry.lastError ?? 'no reason given'}) → \`weslo sync --retry-set-aside\` or \`--drop-set-aside\``,
             })
           }
         } finally {
@@ -263,7 +263,7 @@ export async function doctor(
 }
 
 /**
- * `yuzie doctor --bundle` (SPEC.md §15, §18 Session 16): everything needed to
+ * `weslo doctor --bundle` (SPEC.md §15, §18 Session 16): everything needed to
  * diagnose a problem in one file — versions, the checks above, config with
  * secrets stripped, the last 200 log lines, and Git facts — redacted before it
  * is written.
@@ -309,7 +309,7 @@ export async function buildBundle(
   }
   const bundle = {
     generatedAt: new Date().toISOString(),
-    yuzie: VERSION,
+    weslo: VERSION,
     node: process.versions.node,
     platform: `${platform()} ${release()} ${arch()}`,
     terminal: {
@@ -323,7 +323,7 @@ export async function buildBundle(
     config: { path: configPath, resolved: config },
     environment: Object.fromEntries(
       Object.entries(env)
-        .filter(([name]) => name.startsWith('YUZIE_') || name === 'NO_COLOR')
+        .filter(([name]) => name.startsWith('WESLO_') || name === 'NO_COLOR')
         .sort(([a], [b]) => a.localeCompare(b)),
     ),
     git: { version: await gitVersion(context.io.cwd), ...gitFacts },
@@ -342,7 +342,7 @@ async function writeBundle(
 ): Promise<string> {
   const bundle = await buildBundle(context, checks)
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\..*$/, '').replace('T', '-')
-  const path = resolve(context.io.cwd, target ?? `yuzie-diagnostics-${stamp}.json`)
+  const path = resolve(context.io.cwd, target ?? `weslo-diagnostics-${stamp}.json`)
   await writeFile(path, `${JSON.stringify(bundle, null, 2)}\n`, { mode: 0o600 })
   return path
 }

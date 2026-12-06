@@ -2,7 +2,7 @@
  * Behaviour both drivers must share exactly, so the conformance suite cannot
  * pass for one and fail for the other because of a copied-and-drifted helper.
  */
-import type { Card } from '@yuzie/core'
+import type { Card } from '@weslo/core'
 import type { CardFilter, DrainOptions, DrainReport, Outbox, OutboxEntry } from './types.js'
 
 /** Filters that are cheaper to evaluate in memory than in a JSON column. */

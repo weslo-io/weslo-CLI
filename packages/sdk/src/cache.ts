@@ -1,12 +1,12 @@
 /**
  * What the SDK needs from a local cache, described structurally.
  *
- * `@yuzie/store`'s `YuzieCache` satisfies this (a type test holds it to that),
+ * `@weslo/store`'s `WesloCache` satisfies this (a type test holds it to that),
  * but the SDK never imports the store at runtime: the store opens SQLite files,
  * and the SDK's core entry must load in a browser. The CLI passes a store cache
  * in; a browser passes nothing and gets memory-only state and queue.
  */
-import type { Card, Column } from '@yuzie/core'
+import type { Card, Column } from '@weslo/core'
 
 export interface SyncStateLike {
   readonly boardSlug: string

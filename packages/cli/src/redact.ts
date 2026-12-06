@@ -16,7 +16,7 @@ const NAMED_SECRET =
 
 export const REDACTED = '[redacted]'
 
-/** A name that says its value is a secret: `YUZIE_TOKEN`, `GITHUB_PASSWORD`, `apiKey`. */
+/** A name that says its value is a secret: `WESLO_TOKEN`, `GITHUB_PASSWORD`, `apiKey`. */
 export function isSecretName(name: string): boolean {
   return /token|secret|password|passwd|api[_-]?key|private[_-]?key|credential|cookie|session/i.test(
     name,

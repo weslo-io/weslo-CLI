@@ -2,7 +2,7 @@
  * The load test (SPEC.md §10.4, §18 Session 16): 25 clients on a 2,000-card
  * board while the board takes 100 events a second.
  *
- *   pnpm --filter @yuzie/server load
+ *   pnpm --filter @weslo/server load
  *
  * Asserted: event propagation p95 under 250 ms (every event, every client,
  * measured from the moment its request left to the moment the client held
@@ -10,7 +10,7 @@
  * Wall-clock, so it runs alone (the `bench` task, and `load` on its own).
  */
 
-import { rebalance } from '@yuzie/core'
+import { rebalance } from '@weslo/core'
 import { eq } from 'drizzle-orm'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {

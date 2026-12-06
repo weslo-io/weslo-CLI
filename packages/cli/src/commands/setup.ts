@@ -1,9 +1,9 @@
 /**
- * `yuzie hooks install|uninstall`, `yuzie config get|set`, and the internal
- * `yuzie __hook` the installed shims call (SPEC.md §7.2, §9.5, §13.2).
+ * `weslo hooks install|uninstall`, `weslo config get|set`, and the internal
+ * `weslo __hook` the installed shims call (SPEC.md §7.2, §9.5, §13.2).
  */
-import { GitPreconditionError } from '@yuzie/core'
-import { type HookName, installHooks, type Repo, uninstallHooks } from '@yuzie/git'
+import { GitPreconditionError } from '@weslo/core'
+import { type HookName, installHooks, type Repo, uninstallHooks } from '@weslo/git'
 import {
   type ConfigLayer,
   getPath,
@@ -43,7 +43,7 @@ export async function hooksUninstall(context: Context): Promise<void> {
   const removed = results.filter((r) => r.changed).map((r) => r.name)
   context.output.success(
     removed.length === 0
-      ? 'No yuzie hooks were installed'
+      ? 'No weslo hooks were installed'
       : `Removed git hooks (${removed.join(', ')})`,
   )
   context.output.result('Hooks', { removed: results })
@@ -78,8 +78,8 @@ export async function configSet(
   } else {
     if (loaded.path === null) {
       throw new UsageError(
-        'Not inside a repository with a .yuzie/config.json.',
-        'Run `yuzie init`, or pass --global to set it for your user.',
+        'Not inside a repository with a .weslo/config.json.',
+        'Run `weslo init`, or pass --global to set it for your user.',
       )
     }
     path = loaded.path

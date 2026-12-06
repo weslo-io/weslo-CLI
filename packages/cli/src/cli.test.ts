@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
-import { AuthenticationError, NotFoundError } from '@yuzie/core'
+import { AuthenticationError, NotFoundError } from '@weslo/core'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { getPath, loadConfig, parseValue, setPath } from './config.js'
 import { exitCodeFor, UsageError } from './exit.js'
@@ -40,7 +40,7 @@ function output(options: Partial<{ json: boolean; quiet: boolean; color: boolean
 
 let dir: string
 beforeEach(() => {
-  dir = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-cli-')))
+  dir = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-cli-')))
 })
 afterEach(() => {
   rmSync(dir, { recursive: true, force: true })
@@ -89,7 +89,7 @@ describe('Output', () => {
     out.notice('a login code')
     out.result('Whoami', { handle: 'rahul' }, { board: 'b' })
     expect(JSON.parse(stdout.text)).toEqual({
-      apiVersion: 'yuzie/v1',
+      apiVersion: 'weslo/v1',
       kind: 'Whoami',
       data: { handle: 'rahul' },
       meta: { board: 'b' },
@@ -100,18 +100,18 @@ describe('Output', () => {
   it('reports errors as one line with the fix, or as an Error document', () => {
     const human = output()
     human.out.error(new NotFoundError('card_not_found', 'Card #9 does not exist'))
-    expect(human.stderr.text).toBe('✗ Card #9 does not exist. Run `yuzie list` to see card ids.\n')
+    expect(human.stderr.text).toBe('✗ Card #9 does not exist. Run `weslo list` to see card ids.\n')
 
     // A message that already ends its sentence is left alone.
     const ended = output()
     ended.out.error(new NotFoundError('card_not_found', 'Card #9 does not exist.'))
-    expect(ended.stderr.text).toBe('✗ Card #9 does not exist. Run `yuzie list` to see card ids.\n')
+    expect(ended.stderr.text).toBe('✗ Card #9 does not exist. Run `weslo list` to see card ids.\n')
 
     const json = output({ json: true })
     json.out.error(new NotFoundError('card_not_found', 'Card #9 does not exist'))
     expect(JSON.parse(json.stdout.text)).toMatchObject({
       kind: 'Error',
-      error: { code: 'card_not_found', exitCode: 4, fix: 'Run `yuzie list` to see card ids.' },
+      error: { code: 'card_not_found', exitCode: 4, fix: 'Run `weslo list` to see card ids.' },
     })
   })
 
@@ -171,8 +171,8 @@ describe('config (§13.2)', () => {
   }
 
   it('layers defaults < user < repo < env < flag', async () => {
-    write(join(home(), '.yuzie', 'config.json'), { ui: { theme: 'light' }, board: 'from-user' })
-    write(join(repo(), '.yuzie', 'config.json'), {
+    write(join(home(), '.weslo', 'config.json'), { ui: { theme: 'light' }, board: 'from-user' })
+    write(join(repo(), '.weslo', 'config.json'), {
       board: 'from-repo',
       git: { baseBranch: 'trunk' },
     })
@@ -186,21 +186,21 @@ describe('config (§13.2)', () => {
 
     ;({ config } = await loadConfig({
       ...base,
-      env: { YUZIE_BOARD: 'from-env', YUZIE_SERVER: 'http://localhost:8787/v1' },
+      env: { WESLO_BOARD: 'from-env', WESLO_SERVER: 'http://localhost:8787/v1' },
     }))
     expect(config.board).toBe('from-env')
     expect(config.server).toBe('http://localhost:8787/v1')
 
     ;({ config } = await loadConfig({
       ...base,
-      env: { YUZIE_BOARD: 'from-env' },
+      env: { WESLO_BOARD: 'from-env' },
       board: 'from-flag',
     }))
     expect(config.board).toBe('from-flag')
   })
 
   it('names the file and the key when a layer is wrong', async () => {
-    const path = join(repo(), '.yuzie', 'config.json')
+    const path = join(repo(), '.weslo', 'config.json')
     write(path, { git: { hooks: ['pre-rebase'] } })
     await expect(loadConfig({ root: repo(), home: home(), env: {} })).rejects.toThrow(
       new RegExp(`${path.replace(/[.]/g, '\\.')}: git\\.hooks\\.0`),
@@ -241,7 +241,7 @@ describe('run', () => {
 
     const help = io()
     expect(await run(['--help'], help.io)).toBe(0)
-    expect(help.stdout.text).toContain('Usage: yuzie')
+    expect(help.stdout.text).toContain('Usage: weslo')
     expect(help.stdout.text).toContain('--json')
   })
 
@@ -253,23 +253,23 @@ describe('run', () => {
 
   it('under --json, reports a missing argument or unknown option as one Error document', async () => {
     for (const [argv, message, fix] of [
-      [['add', '--json'], "Missing required argument 'title'.", 'Run `yuzie add --help`.'],
+      [['add', '--json'], "Missing required argument 'title'.", 'Run `weslo add --help`.'],
       [
         ['--json', 'whoami', '--frobnicate'],
         "Unknown option '--frobnicate'.",
-        'Run `yuzie whoami --help`.',
+        'Run `weslo whoami --help`.',
       ],
       [
         ['token', 'create', '--json'],
         "Missing required argument 'name'.",
-        'Run `yuzie token create --help`.',
+        'Run `weslo token create --help`.',
       ],
     ] as const) {
       const out = io()
       expect(await run([...argv], out.io)).toBe(2)
       expect(out.stderr.text).toBe('')
       expect(JSON.parse(out.stdout.text)).toEqual({
-        apiVersion: 'yuzie/v1',
+        apiVersion: 'weslo/v1',
         kind: 'Error',
         error: { code: 'validation_failed', message, exitCode: 2, fix },
       })
@@ -287,7 +287,7 @@ describe('run', () => {
   it('names an unknown command and suggests the one that was meant', async () => {
     const typo = io()
     expect(await run(['lsit'], typo.io)).toBe(2)
-    expect(typo.stderr.text).toContain('Unknown command "lsit". Did you mean `yuzie list`?')
+    expect(typo.stderr.text).toContain('Unknown command "lsit". Did you mean `weslo list`?')
     expect(typo.stderr.text).not.toContain('too many arguments')
     const nonsense = io()
     expect(await run(['teleport'], nonsense.io)).toBe(2)
@@ -311,10 +311,10 @@ describe('run', () => {
 
   it('config set then get round-trips through the repo file', async () => {
     mkdirSync(join(dir, '.git'))
-    mkdirSync(join(dir, '.yuzie'))
-    writeFileSync(join(dir, '.yuzie', 'config.json'), '{"version":1,"board":"b"}\n')
+    mkdirSync(join(dir, '.weslo'))
+    writeFileSync(join(dir, '.weslo', 'config.json'), '{"version":1,"board":"b"}\n')
     // No git on this path: point --config at the file explicitly.
-    const path = join(dir, '.yuzie', 'config.json')
+    const path = join(dir, '.weslo', 'config.json')
     expect(
       await run(['config', 'set', 'flow.doneColumn', 'shipped', '--config', path], io().io),
     ).toBe(0)

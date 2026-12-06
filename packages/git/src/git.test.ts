@@ -73,7 +73,7 @@ describe('with a real repository', () => {
     })
 
   beforeEach(() => {
-    dir = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-git-')))
+    dir = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-git-')))
     run('init', '-b', 'main')
     run('config', 'user.email', 'test@example.com')
     run('config', 'user.name', 'Test')
@@ -115,7 +115,7 @@ describe('with a real repository', () => {
   })
 
   it('is null outside any repository', async () => {
-    const outside = mkdtempSync(join(tmpdir(), 'yuzie-plain-'))
+    const outside = mkdtempSync(join(tmpdir(), 'weslo-plain-'))
     try {
       expect(await findRepo(outside)).toBeNull()
     } finally {
@@ -146,7 +146,7 @@ describe('with a real repository', () => {
       const again = await installHooks(dir, ['post-commit'])
       expect(again[0]?.changed).toBe(false)
       expect(readFileSync(hookPath('post-commit'), 'utf8')).toBe(before)
-      expect(before.match(/>>> yuzie >>>/g)).toHaveLength(1)
+      expect(before.match(/>>> weslo >>>/g)).toHaveLength(1)
     })
 
     it('keeps an existing hook’s content, and uninstall gives it back unchanged', async () => {
@@ -166,13 +166,13 @@ describe('with a real repository', () => {
     it('replaces an outdated block in place rather than adding another', async () => {
       writeFileSync(
         hookPath('post-commit'),
-        '#!/bin/sh\necho mine\n# >>> yuzie >>>\nold yuzie line\n# <<< yuzie <<<\necho after\n',
+        '#!/bin/sh\necho mine\n# >>> weslo >>>\nold weslo line\n# <<< weslo <<<\necho after\n',
       )
       expect((await hookStatus(dir, ['post-commit']))[0]?.state).toBe('outdated')
       await installHooks(dir, ['post-commit'])
       const content = readFileSync(hookPath('post-commit'), 'utf8')
-      expect(content).not.toContain('old yuzie line')
-      expect(content.match(/>>> yuzie >>>/g)).toHaveLength(1)
+      expect(content).not.toContain('old weslo line')
+      expect(content.match(/>>> weslo >>>/g)).toHaveLength(1)
       expect(content).toContain('echo mine')
       expect(content).toContain('echo after')
     })
@@ -186,29 +186,29 @@ describe('with a real repository', () => {
     it('honours core.hooksPath', async () => {
       run('config', 'core.hooksPath', '.githooks')
       await installHooks(dir, ['post-commit'])
-      expect(readFileSync(join(dir, '.githooks', 'post-commit'), 'utf8')).toContain('>>> yuzie >>>')
+      expect(readFileSync(join(dir, '.githooks', 'post-commit'), 'utf8')).toContain('>>> weslo >>>')
     })
 
-    it('never fails a commit: not when yuzie is missing, not when it crashes', async () => {
+    it('never fails a commit: not when weslo is missing, not when it crashes', async () => {
       await installHooks(dir, ['post-commit'])
 
-      // No yuzie anywhere on PATH (git itself is found by absolute path).
+      // No weslo anywhere on PATH (git itself is found by absolute path).
       const gitDir = execFileSync('sh', ['-c', 'dirname "$(command -v git)"'], {
         encoding: 'utf8',
       }).trim()
       expect(() =>
-        commit('without yuzie', { ...process.env, PATH: `${gitDir}:/usr/bin:/bin` }),
+        commit('without weslo', { ...process.env, PATH: `${gitDir}:/usr/bin:/bin` }),
       ).not.toThrow()
 
-      // A yuzie on PATH that fails loudly.
+      // A weslo on PATH that fails loudly.
       const bin = join(dir, 'fake-bin')
       mkdirSync(bin)
-      writeFileSync(join(bin, 'yuzie'), '#!/bin/sh\necho boom >&2\nexit 42\n')
-      chmodSync(join(bin, 'yuzie'), 0o755)
+      writeFileSync(join(bin, 'weslo'), '#!/bin/sh\necho boom >&2\nexit 42\n')
+      chmodSync(join(bin, 'weslo'), 0o755)
       expect(() =>
-        commit('with a broken yuzie', { ...process.env, PATH: `${bin}:${process.env.PATH}` }),
+        commit('with a broken weslo', { ...process.env, PATH: `${bin}:${process.env.PATH}` }),
       ).not.toThrow()
-      expect(run('log', '--format=%s')).toBe('with a broken yuzie\nwithout yuzie')
+      expect(run('log', '--format=%s')).toBe('with a broken weslo\nwithout weslo')
     })
   })
 })

@@ -1,5 +1,5 @@
 /**
- * `yuzie` with no arguments: the board, full screen (SPEC.md §7.1, §8).
+ * `weslo` with no arguments: the board, full screen (SPEC.md §7.1, §8).
  *
  * Paints from the local cache at once, before the network has answered
  * (§8.1: "Never blocks on the network"), then patches as the SDK's state
@@ -7,9 +7,9 @@
  * as it found it on `q`, Ctrl-C or SIGTERM.
  */
 
-import { OfflineError } from '@yuzie/core'
-import { git } from '@yuzie/git'
-import { openCache, type YuzieCache } from '@yuzie/store'
+import { OfflineError } from '@weslo/core'
+import { git } from '@weslo/git'
+import { openCache, type WesloCache } from '@weslo/store'
 import type { Context } from '../context.js'
 import { canLaunch } from '../open.js'
 import { screen } from '../screen.js'
@@ -31,7 +31,7 @@ export async function startTui(context: Context): Promise<number> {
   const stdout = context.io.stdout as NodeJS.WriteStream
   const stdin = context.io.stdin as NodeJS.ReadStream
 
-  let cache: YuzieCache | undefined
+  let cache: WesloCache | undefined
   try {
     cache = openCache({ boardSlug: slug, cwd: context.io.cwd, home: context.home, env })
   } catch {
@@ -42,7 +42,7 @@ export async function startTui(context: Context): Promise<number> {
   const board = client.board(slug, {
     realtime: !offline,
     // `ws`, not the global WebSocket: loading undici's cost the board 20–30 MB (§18 Session 16).
-    ...(offline ? {} : { webSocket: (await import('@yuzie/sdk/websocket')).nodeWebSocket }),
+    ...(offline ? {} : { webSocket: (await import('@weslo/sdk/websocket')).nodeWebSocket }),
     offline: 'queue',
     ...(cache === undefined ? {} : { cache }),
   })
@@ -142,7 +142,7 @@ export async function startTui(context: Context): Promise<number> {
   const app = render(appElement({ source, theme, onEffect, interactive, onSuspend }), {
     stdout,
     stdin,
-    // We only get here for a terminal (or YUZIE_FORCE_TUI); Ink's own guess
+    // We only get here for a terminal (or WESLO_FORCE_TUI); Ink's own guess
     // would hold every frame back until exit under CI=1 or a piped stdout.
     interactive: true,
     exitOnCtrlC: false,

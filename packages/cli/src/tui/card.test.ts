@@ -3,7 +3,7 @@
  * acceptance): no description, a long description, 20 checklist items, 50
  * activity entries, no git link — plus every overlay drawn over it.
  */
-import type { Card } from '@yuzie/core'
+import type { Card } from '@weslo/core'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
   card,

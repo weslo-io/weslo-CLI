@@ -3,8 +3,8 @@
  * server decided differently, what was set aside and why — in words a person
  * can act on, and as data for `--json`.
  */
-import type { BoardState, Card } from '@yuzie/core'
-import type { OutboxOpLike, SyncOutcome, SyncReport } from '@yuzie/sdk'
+import type { BoardState, Card } from '@weslo/core'
+import type { OutboxOpLike, SyncOutcome, SyncReport } from '@weslo/sdk'
 import type { Output } from './output.js'
 import { plural } from './render/text.js'
 
@@ -169,7 +169,7 @@ export function printReconciliation(output: Output, result: Reconciliation): voi
     output.line(
       output.paint(
         'dim',
-        '  See them with `yuzie doctor`; retry with `yuzie sync --retry-set-aside`.',
+        '  See them with `weslo doctor`; retry with `weslo sync --retry-set-aside`.',
       ),
     )
   if (result.held > 0)

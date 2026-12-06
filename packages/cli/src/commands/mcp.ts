@@ -1,7 +1,7 @@
 /**
- * `yuzie mcp` (SPEC.md §13.4, §18 Session 15): the board as an MCP server on
- * stdio, for an AI coding agent. Run it with the agent's token (`YUZIE_TOKEN`,
- * from `yuzie token create --agent <handle>`) so everything it does is
+ * `weslo mcp` (SPEC.md §13.4, §18 Session 15): the board as an MCP server on
+ * stdio, for an AI coding agent. Run it with the agent's token (`WESLO_TOKEN`,
+ * from `weslo token create --agent <handle>`) so everything it does is
  * attributed to the agent.
  *
  * stdout carries the protocol and nothing else; the audit log — one JSON line
@@ -21,15 +21,15 @@ export interface McpOptions {
 
 export async function mcp(context: Context, options: McpOptions): Promise<number> {
   if (context.output.json)
-    throw new UsageError('`yuzie mcp` speaks MCP on stdout; --json does not apply.')
+    throw new UsageError('`weslo mcp` speaks MCP on stdout; --json does not apply.')
   const { config } = await context.config()
-  const { serveStdio } = await import('@yuzie/mcp')
+  const { serveStdio } = await import('@weslo/mcp')
   return withBoard(
     context,
     async (session) => {
       const who = session.me === null ? 'an unknown user' : `@${session.me}`
       context.io.stderr.write(
-        `yuzie mcp · ${session.slug} as ${who}${options.allowGit === true ? ' · --allow-git' : ''}${options.allowDestructive === true ? ' · --allow-destructive' : ''}\n`,
+        `weslo mcp · ${session.slug} as ${who}${options.allowGit === true ? ' · --allow-git' : ''}${options.allowDestructive === true ? ' · --allow-destructive' : ''}\n`,
       )
       await serveStdio({
         board: session.board,

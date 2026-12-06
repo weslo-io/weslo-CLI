@@ -1,4 +1,4 @@
-import type { Card } from '@yuzie/core'
+import type { Card } from '@weslo/core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
   call,
@@ -136,6 +136,6 @@ describe('optimistic concurrency', () => {
 
   it('counts conflicts on the metrics registry', async () => {
     const metrics = await call<string>(server, { method: 'GET', url: '/metrics' })
-    expect(String(metrics.body)).toMatch(/yuzie_conflicts_total \d+/)
+    expect(String(metrics.body)).toMatch(/weslo_conflicts_total \d+/)
   })
 })

@@ -1,16 +1,16 @@
 /**
- * `yuzie sync` (§7.2, §18 Session 13): force a full reconcile.
+ * `weslo sync` (§7.2, §18 Session 13): force a full reconcile.
  *
  * Push what is queued, in order and idempotently; pull the board so the
  * server's decisions replace what was assumed; re-scan Git for cards with a
  * local branch; attribute commits the hooks could not place (§9.6 rule 5);
  * and say exactly what happened.
  */
-import type { Card, Commit } from '@yuzie/core'
-import { OfflineError } from '@yuzie/core'
-import { cardForCommit, localBranchExists, summarize } from '@yuzie/git'
-import type { Board } from '@yuzie/sdk'
-import { openCache } from '@yuzie/store'
+import type { Card, Commit } from '@weslo/core'
+import { OfflineError } from '@weslo/core'
+import { cardForCommit, localBranchExists, summarize } from '@weslo/git'
+import type { Board } from '@weslo/sdk'
+import { openCache } from '@weslo/store'
 import type { Context } from '../context.js'
 import { printReconciliation, reconcile } from '../reconcile.js'
 import { plural } from '../render/text.js'
@@ -177,7 +177,7 @@ export async function sync(context: Context, options: SyncOptions): Promise<void
       if (board.queued > 0) context.output.warn(`${plural(board.queued, 'change')} still queued`)
       else if (board.quarantine.length > 0)
         context.output.warn(
-          `${plural(board.quarantine.length, 'change')} set aside — see \`yuzie doctor\``,
+          `${plural(board.quarantine.length, 'change')} set aside — see \`weslo doctor\``,
         )
       else context.output.success('In sync')
 

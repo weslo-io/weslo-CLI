@@ -1,6 +1,6 @@
 /**
- * `yuzie completion bash|zsh|fish` (SPEC.md §18 Session 17) and the hidden
- * `yuzie __complete` it calls on every Tab.
+ * `weslo completion bash|zsh|fish` (SPEC.md §18 Session 17) and the hidden
+ * `weslo __complete` it calls on every Tab.
  *
  * Commands, subcommands and flags come from the command tree itself, so they
  * are never out of date. Card numbers (with their titles) and column names
@@ -8,7 +8,7 @@
  * a plane.
  */
 
-import { openCache } from '@yuzie/store'
+import { openCache } from '@weslo/store'
 import type { Command, Option } from 'commander'
 import type { Context } from '../context.js'
 import { UsageError } from '../exit.js'
@@ -20,40 +20,40 @@ type Shell = (typeof SHELLS)[number]
 export function completionScript(shell: Shell): string {
   switch (shell) {
     case 'bash':
-      return `# yuzie completion for bash. Add to ~/.bashrc:  eval "$(yuzie completion bash)"
-_yuzie() {
+      return `# weslo completion for bash. Add to ~/.bashrc:  eval "$(weslo completion bash)"
+_weslo() {
   # Copy the words before changing IFS: bash 3.2 (macOS) joins a sliced array
   # expansion into one word when IFS is not the default.
   local words=("\${COMP_WORDS[@]:1}")
   local IFS=$'\\n'
-  COMPREPLY=( $(yuzie __complete "$((COMP_CWORD - 1))" "\${words[@]}" 2>/dev/null | cut -f1) )
+  COMPREPLY=( $(weslo __complete "$((COMP_CWORD - 1))" "\${words[@]}" 2>/dev/null | cut -f1) )
 }
-complete -o default -F _yuzie yuzie yz
+complete -o default -F _weslo weslo wl
 `
     case 'zsh':
-      return `#compdef yuzie yz
-# yuzie completion for zsh. Add to ~/.zshrc:  eval "$(yuzie completion zsh)"
-_yuzie() {
+      return `#compdef weslo wl
+# weslo completion for zsh. Add to ~/.zshrc:  eval "$(weslo completion zsh)"
+_weslo() {
   local -a lines described
-  lines=("\${(@f)$(yuzie __complete "$((CURRENT - 2))" "\${words[@]:1}" 2>/dev/null)}")
+  lines=("\${(@f)$(weslo __complete "$((CURRENT - 2))" "\${words[@]:1}" 2>/dev/null)}")
   local line
   for line in $lines; do
     [[ -z $line ]] && continue
     described+=("\${\${line%%$'\\t'*}//:/\\\\:}:\${line#*$'\\t'}")
   done
-  _describe 'yuzie' described
+  _describe 'weslo' described
 }
-compdef _yuzie yuzie yz
+compdef _weslo weslo wl
 `
     case 'fish':
-      return `# yuzie completion for fish. Add to ~/.config/fish/config.fish:  yuzie completion fish | source
-function __yuzie_complete
+      return `# weslo completion for fish. Add to ~/.config/fish/config.fish:  weslo completion fish | source
+function __weslo_complete
   set -l words (commandline -opc)
   set -l current (commandline -ct)
-  yuzie __complete (math (count $words) - 1) $words[2..-1] $current 2>/dev/null
+  weslo __complete (math (count $words) - 1) $words[2..-1] $current 2>/dev/null
 end
-complete -c yuzie -f -a '(__yuzie_complete)'
-complete -c yz -f -a '(__yuzie_complete)'
+complete -c weslo -f -a '(__weslo_complete)'
+complete -c wl -f -a '(__weslo_complete)'
 `
   }
 }
@@ -117,7 +117,7 @@ async function fromCache(context: Context): Promise<{ cards: Candidate[]; column
 }
 
 /**
- * What to offer for word `index` of `words` (the words after `yuzie`; the one
+ * What to offer for word `index` of `words` (the words after `weslo`; the one
  * being completed may be absent or partial).
  */
 export async function candidates(

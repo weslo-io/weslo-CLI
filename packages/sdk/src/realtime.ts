@@ -6,7 +6,7 @@
  * that treats 45 s of silence as a dead link, and reconnects with exponential
  * backoff and jitter (0.5 s → 1 → 2 → 4 → 8 s …, capped at 30 s).
  *
- * It does not interpret events; it validates frames against `@yuzie/core` and
+ * It does not interpret events; it validates frames against `@weslo/core` and
  * hands them to the board, which owns state.
  */
 import {
@@ -19,7 +19,7 @@ import {
   STREAM_CLOSE_CODES,
   streamProtocols,
   type WelcomeFrame,
-} from '@yuzie/core'
+} from '@weslo/core'
 import { SOCKET_OPEN, type WebSocketFactory, type WebSocketLike } from './platform.js'
 
 /**
@@ -44,7 +44,7 @@ export interface RealtimeCallbacks {
 }
 
 export interface RealtimeOptions {
-  /** The REST base, e.g. `https://api.yuzie.dev/v1`; the scheme is switched to ws(s). */
+  /** The REST base, e.g. `https://api.weslo.dev/v1`; the scheme is switched to ws(s). */
   readonly baseUrl: string
   readonly slug: string
   readonly token: () => string | undefined

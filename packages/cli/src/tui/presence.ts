@@ -8,7 +8,7 @@
  *
  * Presence is transient, so a reconnect sends it again.
  */
-import type { Board } from '@yuzie/sdk'
+import type { Board } from '@weslo/sdk'
 
 type Frame = { state: 'viewing' | 'working' | 'idle'; cardNo?: number; branch?: string }
 

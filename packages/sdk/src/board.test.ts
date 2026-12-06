@@ -13,14 +13,14 @@ import {
   type EventEnvelope,
   OfflineError,
   ValidationError,
-} from '@yuzie/core'
+} from '@weslo/core'
 import { describe, expect, it } from 'vitest'
 import { Board, type ConflictEvent, matchColumn, type RejectedEvent } from './board.js'
 import { createMemoryOutbox } from './cache.js'
 import { createClient } from './client.js'
 import { Emitter } from './emitter.js'
 import { createHttp } from './http.js'
-import { Yuzie as NodeYuzie } from './node.js'
+import { Weslo as NodeWeslo } from './node.js'
 import type { FetchLike, RequestInitLike, ResponseLike, WebSocketLike } from './platform.js'
 
 const BOARD_ID = '11111111-1111-4111-8111-111111111111'
@@ -161,7 +161,7 @@ class FakeApi {
 
 class FakeSocket implements WebSocketLike {
   readyState = 0
-  protocol = 'yuzie.v1'
+  protocol = 'weslo.v1'
   onopen: WebSocketLike['onopen'] = null
   onmessage: WebSocketLike['onmessage'] = null
   onclose: WebSocketLike['onclose'] = null
@@ -519,7 +519,7 @@ describe('the offline queue', () => {
   })
 
   it('a queued write shows in the next process too, until it is sent (shadows)', async () => {
-    const { openCache } = await import('@yuzie/store')
+    const { openCache } = await import('@weslo/store')
     const cache = openCache({ boardSlug: 'b', location: ':memory:' })
     const api = new FakeApi()
     const open = () =>
@@ -574,7 +574,7 @@ describe('the offline queue', () => {
   })
 
   it('a probe that fails means nothing waits on the network', async () => {
-    const { openCache } = await import('@yuzie/store')
+    const { openCache } = await import('@weslo/store')
     const cache = openCache({ boardSlug: 'b', location: ':memory:' })
     cache.columns.putMany('b', COLUMNS)
     cache.cards.put('b', card(1))
@@ -626,7 +626,7 @@ describe('the offline queue', () => {
   })
 
   it('searches comments, and filters watching and stale, from local state (§18 Session 14)', async () => {
-    const { openCache } = await import('@yuzie/store')
+    const { openCache } = await import('@weslo/store')
     const cache = openCache({ boardSlug: 'b', location: ':memory:' })
     const day = 86_400_000
     const now = Date.parse('2026-08-20T09:00:00Z')
@@ -673,7 +673,7 @@ describe('the offline queue', () => {
 
 describe('one-shot opens (§18 Session 16)', () => {
   it('fetch the board once, and rewrite nothing in the cache when nothing changed', async () => {
-    const { openCache } = await import('@yuzie/store')
+    const { openCache } = await import('@weslo/store')
     const cache = openCache({ boardSlug: 'b', location: ':memory:' })
     const open = () =>
       createClient({
@@ -750,22 +750,22 @@ describe('helpers', () => {
   })
 })
 
-describe('@yuzie/sdk/node', () => {
+describe('@weslo/sdk/node', () => {
   it('refuses to connect when no token is passed or stored', async () => {
     await expect(
-      NodeYuzie.connect('b', {
+      NodeWeslo.connect('b', {
         baseUrl: 'https://api.test/v1',
-        credentials: { env: {}, home: '/nonexistent-yuzie-home', keychain: false },
+        credentials: { env: {}, home: '/nonexistent-weslo-home', keychain: false },
         fetch: new FakeApi().fetch,
       }),
     ).rejects.toMatchObject({ code: 'unauthenticated' })
   })
 
-  it('finds YUZIE_TOKEN itself and sends it', async () => {
+  it('finds WESLO_TOKEN itself and sends it', async () => {
     const api = new FakeApi()
-    const board = await NodeYuzie.connect('b', {
+    const board = await NodeWeslo.connect('b', {
       baseUrl: 'https://api.test/v1',
-      credentials: { env: { YUZIE_TOKEN: 'yz_from_env' }, keychain: false },
+      credentials: { env: { WESLO_TOKEN: 'yz_from_env' }, keychain: false },
       fetch: api.fetch,
       realtime: false,
     })
@@ -777,13 +777,13 @@ describe('@yuzie/sdk/node', () => {
 describe('client.health', () => {
   const healthy: FetchLike = async (url) => {
     expect(url).toBe('https://api.test/healthz')
-    return reply(200, { status: 'ok', version: 'yuzie/v1' })
+    return reply(200, { status: 'ok', version: 'weslo/v1' })
   }
 
   it('checks /healthz beside the versioned API and times the round trip', async () => {
     const client = createClient({ baseUrl: 'https://api.test/v1/', fetch: healthy })
     const health = await client.health()
-    expect(health.version).toBe('yuzie/v1')
+    expect(health.version).toBe('weslo/v1')
     expect(health.latencyMs).toBeGreaterThanOrEqual(0)
   })
 

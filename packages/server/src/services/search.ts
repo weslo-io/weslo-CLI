@@ -13,7 +13,7 @@ import {
   isStale,
   matchesSearch,
   searchWords,
-} from '@yuzie/core'
+} from '@weslo/core'
 import { and, eq, inArray, or, type SQL, sql } from 'drizzle-orm'
 import type { Database } from '../db/client.js'
 import { cardAssignees, cardLabels, cards, comments, events, labels, users } from '../db/schema.js'

@@ -1,11 +1,11 @@
 ---
-"@yuzie/cli": minor
-"@yuzie/sdk": minor
+"@weslo/cli": minor
+"@weslo/sdk": minor
 ---
 
 Session 8: the TUI board view (SPEC.md §8).
 
-- **`@yuzie/cli`**: `yuzie` with no arguments opens the board full screen.
+- **`@weslo/cli`**: `weslo` with no arguments opens the board full screen.
   - Columns side by side at 100+ columns, a single grouped list below that (§8.6); horizontal
     and vertical scrolling keep the selection in view; a "too small" notice under 30×12.
   - Cards show assignee, presence, commits/files, idle age (⚠ after 3 days in an active
@@ -19,5 +19,5 @@ Session 8: the TUI board view (SPEC.md §8).
     are honoured.
   - `q`, Ctrl-C and SIGTERM always restore the terminal and exit, even when the server never
     answers.
-- **`@yuzie/sdk`**: `client.board()` returns an unopened board; `open()` fills state from the
+- **`@weslo/sdk`**: `client.board()` returns an unopened board; `open()` fills state from the
   cache before its first network call. A request the caller aborted is no longer retried.

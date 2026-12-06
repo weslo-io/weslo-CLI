@@ -3,7 +3,7 @@
  * code and git, checklist, activity. Pure, like the board frame; the reducer
  * uses its height to keep scrolling in range.
  */
-import type { Card } from '@yuzie/core'
+import type { Card } from '@weslo/core'
 import { plural, shortAge, shortDate } from '../render/text.js'
 import type { ActivityEntry, BoardView } from './layout.js'
 import { fitLine, type Line, lineWidth, seg, wrap } from './text.js'

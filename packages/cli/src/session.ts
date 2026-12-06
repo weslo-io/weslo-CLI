@@ -1,13 +1,13 @@
 /**
  * Opening the current board for a command (SPEC.md §7.1, §13.1).
  *
- * Every board command reads through `@yuzie/sdk` with the local cache from
- * `@yuzie/store`, so a read works offline and a write under `--offline` queues.
- * One-shot commands do not stream; `yuzie feed` does.
+ * Every board command reads through `@weslo/sdk` with the local cache from
+ * `@weslo/store`, so a read works offline and a write under `--offline` queues.
+ * One-shot commands do not stream; `weslo feed` does.
  */
-import type { Card, Presence } from '@yuzie/core'
-import type { Board } from '@yuzie/sdk'
-import { openCache, type YuzieCache } from '@yuzie/store'
+import type { Card, Presence } from '@weslo/core'
+import type { Board } from '@weslo/sdk'
+import { openCache, type WesloCache } from '@weslo/store'
 import type { Context } from './context.js'
 import { UsageError } from './exit.js'
 import { knownHandle, rememberHandle } from './identity.js'
@@ -40,7 +40,7 @@ export async function currentSlug(context: Context): Promise<string> {
   if (config.board === undefined) {
     throw new UsageError(
       'No board here.',
-      'Run `yuzie init` in this repository, or pass --board <slug>.',
+      'Run `weslo init` in this repository, or pass --board <slug>.',
     )
   }
   return config.board
@@ -55,14 +55,14 @@ export async function openBoard(
      * step 8: a claim still creates its branch, and syncs later).
      */
     queue?: boolean
-    /** Do not report what opening sent: the caller reports it (`yuzie sync`). */
+    /** Do not report what opening sent: the caller reports it (`weslo sync`). */
     quiet?: boolean
   } = {},
 ): Promise<BoardSession> {
   const slug = await currentSlug(context)
   const client = await context.client()
 
-  let cache: YuzieCache | undefined
+  let cache: WesloCache | undefined
   try {
     cache = openCache({
       boardSlug: slug,
@@ -81,12 +81,12 @@ export async function openBoard(
   // Never blocked by the network (§18 Session 13): reads fall back to the
   // cache, writes queue, and a server that does not answer /healthz within the
   // budget is not waited on at all.
-  const budget = Number(context.io.env.YUZIE_REACHABILITY_MS)
+  const budget = Number(context.io.env.WESLO_REACHABILITY_MS)
   const live = options.live === true && !offline
   const board = await client.connect(slug, {
     realtime: live,
     // `ws`, not the global (undici) WebSocket, and only when streaming (§18 Session 16).
-    ...(live ? { webSocket: (await import('@yuzie/sdk/websocket')).nodeWebSocket } : {}),
+    ...(live ? { webSocket: (await import('@weslo/sdk/websocket')).nodeWebSocket } : {}),
     offline: 'queue',
     ...(offline
       ? {}
@@ -165,7 +165,7 @@ export async function withBoard<T>(
     const added = session.board.queued - session.queuedAtOpen
     if (added > 0 && !context.output.json) {
       context.output.warn(
-        `queued (offline): ${added === 1 ? 'this change' : `${added} changes`} will sync when the server is back — \`yuzie sync\``,
+        `queued (offline): ${added === 1 ? 'this change' : `${added} changes`} will sync when the server is back — \`weslo sync\``,
       )
     }
     return result

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import * as server from './index.js'
 
-describe('@yuzie/server public surface', () => {
+describe('@weslo/server public surface', () => {
   it('exports the ways to build and run a server', () => {
     expect(typeof server.buildServer).toBe('function')
     expect(typeof server.start).toBe('function')
@@ -13,7 +13,7 @@ describe('@yuzie/server public surface', () => {
     expect(typeof server.migratePostgres).toBe('function')
     expect(typeof server.migrateSqlite).toBe('function')
     expect(typeof server.loadMigrations).toBe('function')
-    expect(server.MIGRATIONS_TABLE).toBe('_yuzie_migrations')
+    expect(server.MIGRATIONS_TABLE).toBe('_weslo_migrations')
     expect(server.loadMigrations('postgres').length).toBeGreaterThan(0)
     expect(server.loadMigrations('sqlite').length).toBeGreaterThan(0)
   })

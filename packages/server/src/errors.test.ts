@@ -1,4 +1,4 @@
-import { BoardError, boardError } from '@yuzie/core'
+import { BoardError, boardError } from '@weslo/core'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { toBoardError } from './http/errors.js'

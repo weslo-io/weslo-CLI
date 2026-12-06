@@ -1,11 +1,11 @@
 /**
  * Moving a board's data in and out, and an account away (SPEC.md §7.2, §14.3):
- * `yuzie export`, `yuzie import` and `yuzie account delete`.
+ * `weslo export`, `weslo import` and `weslo account delete`.
  */
 import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { type EventEnvelope, JSON_API_VERSION } from '@yuzie/core'
-import { deleteToken } from '@yuzie/sdk/node'
+import { type EventEnvelope, JSON_API_VERSION } from '@weslo/core'
+import { deleteToken } from '@weslo/sdk/node'
 import type { Context } from '../context.js'
 import { UsageError } from '../exit.js'
 import { withBoard } from '../session.js'
@@ -130,7 +130,7 @@ export async function importCards(
     } catch (error) {
       throw new UsageError(
         error instanceof Error ? error.message : String(error),
-        'Run `yuzie columns` to see this board’s columns.',
+        'Run `weslo columns` to see this board’s columns.',
       )
     }
     for (const warning of planned.warnings) output.warn(warning)

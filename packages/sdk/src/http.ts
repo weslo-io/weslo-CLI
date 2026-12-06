@@ -2,7 +2,7 @@
  * The HTTP layer (SPEC.md §12.1, §18 Session 5).
  *
  * Every request is typed end to end: the response is validated against the
- * `@yuzie/core` schema the caller names, so a server that drifts from the
+ * `@weslo/core` schema the caller names, so a server that drifts from the
  * contract is an error here rather than an `undefined` three calls later.
  *
  * Retries: 5xx, 429 (honouring `Retry-After`) and network failures are retried
@@ -16,7 +16,7 @@ import {
   ErrorEnvelopeSchema,
   InternalError,
   OfflineError,
-} from '@yuzie/core'
+} from '@weslo/core'
 import type { z } from 'zod'
 import type { FetchLike, ResponseLike } from './platform.js'
 
@@ -27,7 +27,7 @@ function isAbort(error: unknown): boolean {
 export type HttpMethod = 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
 
 export interface HttpOptions {
-  /** e.g. `https://api.yuzie.dev/v1`; a trailing slash is ignored. */
+  /** e.g. `https://api.weslo.dev/v1`; a trailing slash is ignored. */
   readonly baseUrl: string
   /** A token, or a function returning one — so a refreshed credential is picked up. */
   readonly token?: string | (() => string | undefined)
@@ -39,7 +39,7 @@ export interface HttpOptions {
   /** Injected so tests do not wait. */
   readonly sleep?: (ms: number) => Promise<void>
   readonly random?: () => number
-  /** Sent as `X-Yuzie-Client`, e.g. `cli/1.0.0`. */
+  /** Sent as `X-Weslo-Client`, e.g. `cli/1.0.0`. */
   readonly client?: string
 }
 
@@ -132,7 +132,7 @@ export function createHttp(options: HttpOptions): Http {
       const headers: Record<string, string> = { accept: 'application/json' }
       const bearer = token()
       if (bearer !== undefined) headers.authorization = `Bearer ${bearer}`
-      if (options.client !== undefined) headers['x-yuzie-client'] = options.client
+      if (options.client !== undefined) headers['x-weslo-client'] = options.client
       if (request.idempotencyKey !== undefined) headers['idempotency-key'] = request.idempotencyKey
       if (request.ifMatch !== undefined) headers['if-match'] = String(request.ifMatch)
 

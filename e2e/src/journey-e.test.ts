@@ -3,7 +3,7 @@
  * first-class board participant.
  *
  * Rahul issues @claude a token and assigns it #27. A scripted agent drives the
- * real `yuzie mcp` over stdio with the official MCP client: it claims the card
+ * real `weslo mcp` over stdio with the official MCP client: it claims the card
  * (a branch in its own checkout), narrates, ticks an item, and moves it to
  * review. Rahul's own client sees it working, marked (agent), and every step
  * in the activity log. Deleting without --allow-destructive is refused.
@@ -13,10 +13,10 @@ import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
-import { parseOutput } from '@yuzie/core'
-import { createClient } from '@yuzie/sdk'
+import { parseOutput } from '@weslo/core'
+import { createClient } from '@weslo/sdk'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { CLI, type Machine, machine, repository, yuzie } from './__support__/cli.js'
+import { CLI, type Machine, machine, repository, weslo } from './__support__/cli.js'
 import {
   createBoard,
   eventually,
@@ -73,9 +73,9 @@ afterAll(async () => {
 
 /** Rahul at his terminal. */
 function asRahul(args: string[]) {
-  return yuzie(args, {
+  return weslo(args, {
     cwd: humanRepo,
-    env: { ...human.env, YUZIE_TOKEN: rahul.token, YUZIE_BOARD: slug },
+    env: { ...human.env, WESLO_TOKEN: rahul.token, WESLO_BOARD: slug },
   })
 }
 
@@ -120,8 +120,8 @@ describe('Journey E — an agent claims a card (§6.5)', () => {
       cwd: agentRepo,
       env: {
         ...(agentMachine.env as Record<string, string>),
-        YUZIE_TOKEN: agentToken,
-        YUZIE_BOARD: slug,
+        WESLO_TOKEN: agentToken,
+        WESLO_BOARD: slug,
       },
       stderr: 'pipe',
     })
@@ -146,7 +146,7 @@ describe('Journey E — an agent claims a card (§6.5)', () => {
     const working = new RegExp(`● @${claude} +working on #27 .*\\(agent\\)`)
     await eventually(
       async () => working.test((await asRahul(['who'])).stdout),
-      `@${claude} working on #27 (agent) in yuzie who`,
+      `@${claude} working on #27 (agent) in weslo who`,
     )
 
     expect(

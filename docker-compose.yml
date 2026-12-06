@@ -1,4 +1,4 @@
-# Local development dependencies for @yuzie/server.
+# Local development dependencies for @weslo/server.
 #
 # Postgres is the authoritative store (SPEC.md §11.2). Redis is optional: it is
 # only required for multi-node fan-out, and single-node self-hosting falls back
@@ -12,31 +12,31 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: yuzie-postgres
+    container_name: weslo-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: yuzie
-      POSTGRES_PASSWORD: yuzie
-      POSTGRES_DB: yuzie
+      POSTGRES_USER: weslo
+      POSTGRES_PASSWORD: weslo
+      POSTGRES_DB: weslo
     ports:
       - "5432:5432"
     volumes:
-      - yuzie-pgdata:/var/lib/postgresql/data
+      - weslo-pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U yuzie -d yuzie"]
+      test: ["CMD-SHELL", "pg_isready -U weslo -d weslo"]
       interval: 5s
       timeout: 5s
       retries: 10
 
   redis:
     image: redis:7-alpine
-    container_name: yuzie-redis
+    container_name: weslo-redis
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes"]
     ports:
       - "6379:6379"
     volumes:
-      - yuzie-redisdata:/data
+      - weslo-redisdata:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -44,5 +44,5 @@ services:
       retries: 10
 
 volumes:
-  yuzie-pgdata:
-  yuzie-redisdata:
+  weslo-pgdata:
+  weslo-redisdata:

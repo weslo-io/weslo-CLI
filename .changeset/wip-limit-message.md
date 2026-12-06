@@ -1,6 +1,6 @@
 ---
-"@yuzie/core": patch
-"@yuzie/server": patch
+"@weslo/core": patch
+"@weslo/server": patch
 ---
 
 A full column says `Column "Blocked" is limited to 1 card. Move something out first.` once, instead

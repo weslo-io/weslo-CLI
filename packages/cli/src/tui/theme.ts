@@ -197,7 +197,7 @@ export function detectTheme(
   options: { color?: boolean } = {},
 ): Theme {
   const locale = env.LC_ALL ?? env.LC_CTYPE ?? env.LANG ?? ''
-  const glyphs: GlyphTier = env.YUZIE_ASCII === '1' || !/utf-?8/i.test(locale) ? 'ascii' : 'unicode'
+  const glyphs: GlyphTier = env.WESLO_ASCII === '1' || !/utf-?8/i.test(locale) ? 'ascii' : 'unicode'
 
   let color: ColorTier
   if (options.color === false || (env.NO_COLOR !== undefined && env.NO_COLOR !== '')) color = 'none'

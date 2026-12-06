@@ -31,7 +31,7 @@ describe('the core entry', () => {
     const result = await bundleForBrowser('index.js')
     const inputs = Object.keys(result.metafile.inputs)
     expect(
-      inputs.some((input) => input.includes('@yuzie/store') || input.includes('store/dist')),
+      inputs.some((input) => input.includes('@weslo/store') || input.includes('store/dist')),
     ).toBe(false)
     expect(result.outputFiles[0]?.text).not.toMatch(/require\(["'](fs|child_process|os|path)["']\)/)
   })

@@ -2,14 +2,14 @@
  * The local cache contract (SPEC.md §11.3).
  *
  * Two drivers implement this: SQLite via Node's built-in `node:sqlite`, and a
- * pure-JSON fallback for a Node without it. `npx yuzie` must never fail because
+ * pure-JSON fallback for a Node without it. `npx weslo` must never fail because
  * of SQLite (§17), so the fallback is not a toy — it is held to the identical
  * conformance suite.
  *
  * Every method is scoped by `boardSlug` because one cache file can hold several
  * boards: `sync_state` is keyed by board slug in §11.3.
  */
-import type { Card, ChecklistItem, Column, Comment, EventEnvelope, GitSummary } from '@yuzie/core'
+import type { Card, ChecklistItem, Column, Comment, EventEnvelope, GitSummary } from '@weslo/core'
 
 export type CacheDriverKind = 'sqlite' | 'json'
 
@@ -111,7 +111,7 @@ export interface OutboxEntry {
   readonly nextAttemptAt: number | null
   /**
    * When it was set aside after failing too often (§18 Session 13): a poison op
-   * that no longer blocks the queue, kept so `yuzie doctor` can report it.
+   * that no longer blocks the queue, kept so `weslo doctor` can report it.
    */
   readonly quarantinedAt: number | null
 }
@@ -163,7 +163,7 @@ export interface Outbox {
 }
 
 /** One open cache file. */
-export interface YuzieCache {
+export interface WesloCache {
   readonly kind: CacheDriverKind
   /** Absolute path to the database file, or `:memory:`. */
   readonly location: string

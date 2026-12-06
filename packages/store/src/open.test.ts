@@ -11,7 +11,7 @@ describe('openCache', () => {
   let workspace: string
 
   beforeAll(() => {
-    workspace = mkdtempSync(join(tmpdir(), 'yuzie-open-'))
+    workspace = mkdtempSync(join(tmpdir(), 'weslo-open-'))
   })
 
   afterAll(() => {

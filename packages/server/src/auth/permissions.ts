@@ -8,7 +8,7 @@
  * refuses unless it was started with the flag too. A human member can still
  * delete their own card, and an owner can delete any.
  */
-import { boardError, type Role, type UserKind } from '@yuzie/core'
+import { boardError, type Role, type UserKind } from '@weslo/core'
 
 export type Action =
   | 'board.read'
@@ -105,7 +105,7 @@ export function authorize(action: Action, actor: Actor): void {
 
   const agentDelete = action === 'card.delete' && actor.kind === 'agent'
   const detail = agentDelete
-    ? 'This agent token cannot delete cards. A board owner can issue one that may: `yuzie token create --agent <handle> --allow-destructive`.'
+    ? 'This agent token cannot delete cards. A board owner can issue one that may: `weslo token create --agent <handle> --allow-destructive`.'
     : (EXPLANATIONS[action] ?? `Your role (${actor.role}) does not permit this.`)
 
   throw boardError('forbidden', `Not allowed: ${action}. ${detail}`, {

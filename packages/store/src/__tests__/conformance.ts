@@ -22,12 +22,12 @@ import {
   T1,
 } from '../__fixtures__/cards.js'
 import { applyEventsToCache, applyEventToCache } from '../apply-event.js'
-import type { CacheDriverKind, OutboxOp, YuzieCache } from '../types.js'
+import type { CacheDriverKind, OutboxOp, WesloCache } from '../types.js'
 
 export interface ConformanceHarness {
   readonly kind: CacheDriverKind
   /** Open a cache at `location`, which may be `:memory:`. */
-  open(location: string, jitter?: () => number): YuzieCache
+  open(location: string, jitter?: () => number): WesloCache
 }
 
 function op(key: string, path = '/boards/payments-api/cards'): OutboxOp {
@@ -36,7 +36,7 @@ function op(key: string, path = '/boards/payments-api/cards'): OutboxOp {
 
 export function describeCacheConformance(harness: ConformanceHarness): void {
   describe(`${harness.kind} driver`, () => {
-    const temporaryRoot = mkdtempSync(join(tmpdir(), `yuzie-${harness.kind}-`))
+    const temporaryRoot = mkdtempSync(join(tmpdir(), `weslo-${harness.kind}-`))
     let files = 0
     const open = (jitter?: () => number) => harness.open(':memory:', jitter)
     const tempFile = () => {
@@ -48,7 +48,7 @@ export function describeCacheConformance(harness: ConformanceHarness): void {
       rmSync(temporaryRoot, { recursive: true, force: true })
     })
 
-    let cache: YuzieCache
+    let cache: WesloCache
     beforeEach(() => {
       resetIds()
       cache = open()

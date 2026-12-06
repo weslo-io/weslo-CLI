@@ -1,5 +1,5 @@
 /**
- * `yuzie token create | list | revoke` (SPEC.md §13.3, §18 Session 15).
+ * `weslo token create | list | revoke` (SPEC.md §13.3, §18 Session 15).
  *
  * A token is for CI, a script, or an agent. It has a role that can only narrow
  * what its holder may do, and usually one board. `--agent <handle>` issues it
@@ -7,7 +7,7 @@
  * does is attributed to it, marked `(agent)`. The plaintext is printed once,
  * here, and stored nowhere.
  */
-import { type ApiToken, type Role, RoleSchema } from '@yuzie/core'
+import { type ApiToken, type Role, RoleSchema } from '@weslo/core'
 import type { Context } from '../context.js'
 import { parseDuration } from '../dates.js'
 import { UsageError } from '../exit.js'
@@ -73,12 +73,12 @@ export async function tokenCreate(
     output.line('')
     output.line(`  ${created.token}`)
     output.line('')
-    output.warn('This is the only time it is shown. Copy it now; Yuzie keeps only a hash.')
+    output.warn('This is the only time it is shown. Copy it now; Weslo keeps only a hash.')
     if (agent !== undefined) {
       output.line(
         output.paint(
           'dim',
-          `  Give it to the agent as YUZIE_TOKEN, e.g.:\n  claude mcp add yuzie -e YUZIE_TOKEN=<token> -- yuzie mcp --board ${boardSlug}`,
+          `  Give it to the agent as WESLO_TOKEN, e.g.:\n  claude mcp add weslo -e WESLO_TOKEN=<token> -- weslo mcp --board ${boardSlug}`,
         ),
       )
     }
@@ -105,7 +105,7 @@ export async function tokenList(context: Context): Promise<void> {
   const now = context.now().getTime()
   for (const token of tokens) context.output.line(describeToken(token, now))
   if (tokens.length === 0)
-    context.output.line('No tokens yet. Create one with `yuzie token create`.')
+    context.output.line('No tokens yet. Create one with `weslo token create`.')
   context.output.result('ApiTokenList', tokens, { count: tokens.length })
 }
 
@@ -118,7 +118,7 @@ export async function tokenRevoke(context: Context, reference: string): Promise<
     (token) => token.id === reference || token.id.startsWith(reference) || token.name === reference,
   )
   if (matches.length === 0)
-    throw new UsageError(`No token matches "${reference}".`, 'See them with `yuzie token list`.')
+    throw new UsageError(`No token matches "${reference}".`, 'See them with `weslo token list`.')
   if (matches.length > 1)
     throw new UsageError(
       `"${reference}" matches ${matches.length} tokens: ${matches.map((t) => t.id.slice(0, 8)).join(', ')}.`,

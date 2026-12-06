@@ -11,7 +11,7 @@
  *   who created a card, who ticked an item, who made a commit, who did what in
  *   the activity log.
  */
-import { boardError } from '@yuzie/core'
+import { boardError } from '@weslo/core'
 import { and, eq, inArray, isNotNull, isNull, lte, ne } from 'drizzle-orm'
 import type { Database } from '../db/client.js'
 import {
@@ -71,7 +71,7 @@ export async function deleteAccount(
     const list = alone.join(', ')
     throw boardError(
       'validation_failed',
-      `You are the only owner of ${list}. Make someone else an owner (\`yuzie invite @them --role owner\`) or archive ${alone.length === 1 ? 'it' : 'them'} (\`yuzie boards archive <slug>\`) first.`,
+      `You are the only owner of ${list}. Make someone else an owner (\`weslo invite @them --role owner\`) or archive ${alone.length === 1 ? 'it' : 'them'} (\`weslo boards archive <slug>\`) first.`,
       { details: { boards: alone } },
     )
   }

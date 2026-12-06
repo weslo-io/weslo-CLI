@@ -1,6 +1,6 @@
 ---
-"@yuzie/cli": patch
+"@weslo/cli": patch
 ---
 
-`yuzie token list` shows a token past its expiry as "expired", instead of "expires" with a date that
+`weslo token list` shows a token past its expiry as "expired", instead of "expires" with a date that
 has already gone by.

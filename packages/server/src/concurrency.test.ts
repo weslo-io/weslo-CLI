@@ -126,7 +126,7 @@ describe('concurrent writes to one board', () => {
   it('counts every committed event on the metrics registry', async () => {
     const metrics = await call<string>(server, { method: 'GET', url: '/metrics' })
     expect(metrics.status).toBe(200)
-    expect(String(metrics.body)).toContain('yuzie_events_total')
+    expect(String(metrics.body)).toContain('weslo_events_total')
     expect(String(metrics.body)).toContain('card.created')
   })
 })

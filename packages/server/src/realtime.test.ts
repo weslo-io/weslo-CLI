@@ -4,7 +4,7 @@
  * replay threshold, presence coalescing, and ordering through a broker that
  * loses and reorders messages.
  */
-import { STREAM_PROTOCOL } from '@yuzie/core'
+import { STREAM_PROTOCOL } from '@weslo/core'
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { WebSocket } from 'ws'
 import {
@@ -477,13 +477,13 @@ describe('the realtime gateway', () => {
     })
   })
 
-  it('counts open connections in yuzie_ws_connections', async () => {
+  it('counts open connections in weslo_ws_connections', async () => {
     const board = await createBoard(server)
     const before = server.gateway.stats().connections
     const client = await connect(base, board, board.owner)
     await client.ready()
     const metrics = await (await fetch(`${httpBase(base)}/metrics`)).text()
-    expect(metrics).toMatch(/yuzie_ws_connections \d+/)
+    expect(metrics).toMatch(/weslo_ws_connections \d+/)
     expect(server.gateway.stats().connections).toBe(before + 1)
     await client.close()
     await sleep(50)
@@ -588,7 +588,7 @@ describe('ordering through an unreliable broker', () => {
     })
     const phantom = { ...events.body.events[0], seq: 3 }
     await broker.publish(
-      `yuzie:board:${board.id}`,
+      `weslo:board:${board.id}`,
       JSON.stringify({ k: 'events', events: [phantom] }),
     )
 
@@ -612,7 +612,7 @@ describe('ordering through an unreliable broker', () => {
       token: board.owner.token,
     })
     await broker.publish(
-      `yuzie:board:${board.id}`,
+      `weslo:board:${board.id}`,
       JSON.stringify({ k: 'events', events: events.body.events }),
     )
     await createCard(server, board, board.owner.token)

@@ -2,7 +2,7 @@
  * SPEC.md §18 Session 14 acceptance: search over a 2,000-card board answers in
  * under 100 ms on the server. Wall-clock, so it runs alone in the `bench` task.
  */
-import { CardListResponseSchema, rebalance } from '@yuzie/core'
+import { CardListResponseSchema, rebalance } from '@weslo/core'
 import { eq } from 'drizzle-orm'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {

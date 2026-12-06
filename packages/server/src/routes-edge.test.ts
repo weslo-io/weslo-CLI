@@ -1,4 +1,4 @@
-import type { Card } from '@yuzie/core'
+import type { Card } from '@weslo/core'
 import { eq } from 'drizzle-orm'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {

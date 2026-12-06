@@ -1,14 +1,14 @@
 /**
  * Journey D (SPEC.md §6.4) — two people, live — and the rest of §18 Session 10's
  * acceptance, end to end: a real server, one client through the SDK, and the
- * other through the real `yuzie` TUI in a real pseudo-terminal, read back as
+ * other through the real `weslo` TUI in a real pseudo-terminal, read back as
  * the screen a person would see.
  */
 import { mkdtempSync, realpathSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { Board } from '@yuzie/sdk'
-import { createClient } from '@yuzie/sdk'
+import type { Board } from '@weslo/sdk'
+import { createClient } from '@weslo/sdk'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { machine } from './__support__/cli.js'
 import { startTui, type Tui } from './__support__/tty.js'
@@ -53,10 +53,10 @@ async function priyaBoard(): Promise<Board> {
 /** Rahul, through the TUI. */
 async function rahulTui(): Promise<Tui> {
   const home = machine(world.baseUrl)
-  const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-tui-')))
+  const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-tui-')))
   tui = startTui({
     cwd,
-    env: { ...home.env, YUZIE_TOKEN: rahul.token, YUZIE_BOARD: slug },
+    env: { ...home.env, WESLO_TOKEN: rahul.token, WESLO_BOARD: slug },
     cols: 120,
     rows: 34,
   })

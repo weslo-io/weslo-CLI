@@ -1,4 +1,4 @@
-import type { Role, UserKind } from '@yuzie/core'
+import type { Role, UserKind } from '@weslo/core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
   addMember,
@@ -359,6 +359,6 @@ describe('board scoping and membership', () => {
     })
     expect(response.status).toBe(401)
     expect(response.body.error.code).toBe('unauthenticated')
-    expect(response.body.error.message).toContain('yuzie login')
+    expect(response.body.error.message).toContain('weslo login')
   })
 })

@@ -1,4 +1,4 @@
-import type { Board, Member } from '@yuzie/core'
+import type { Board, Member } from '@weslo/core'
 import { describe, expect, it } from 'vitest'
 import {
   type BoardExport,
@@ -25,7 +25,7 @@ const members: Member[] = [
 ]
 
 const dump: BoardExport = {
-  apiVersion: 'yuzie/v1',
+  apiVersion: 'weslo/v1',
   kind: 'BoardExport',
   exportedAt: '2026-10-02T10:00:00.000Z',
   board: { slug: 'payments-api', name: 'payments-api' } as Board,
@@ -62,7 +62,7 @@ describe('export formats (§7.2)', () => {
   it('markdown: columns, facts, description, checklist; archived cards left out', () => {
     expect(toMarkdown(dump)).toBe(`# payments-api
 
-<!-- yuzie export of payments-api, 2026-10-02T10:00:00.000Z -->
+<!-- weslo export of payments-api, 2026-10-02T10:00:00.000Z -->
 
 ## Todo
 
@@ -182,7 +182,7 @@ describe('import formats (§7.2)', () => {
       { title: 'Just a title' },
       { title: 'With status', column: 'done' },
     ])
-    expect(() => parseJson('{"nope": 1}')).toThrow('yuzie export')
+    expect(() => parseJson('{"nope": 1}')).toThrow('weslo export')
   })
 
   it('fits drafts to the board, and says what it could not keep', () => {

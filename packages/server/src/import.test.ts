@@ -1,4 +1,4 @@
-import type { Card } from '@yuzie/core'
+import type { Card } from '@weslo/core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
   addMember,
@@ -10,7 +10,7 @@ import {
   type TestServer,
 } from './__tests__/harness.js'
 
-describe('POST /boards/:slug/cards/import (yuzie import, §7.2)', () => {
+describe('POST /boards/:slug/cards/import (weslo import, §7.2)', () => {
   let server: TestServer
   let board: TestBoard
 

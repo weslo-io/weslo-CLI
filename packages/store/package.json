@@ -1,9 +1,9 @@
 {
-  "name": "@yuzie/store",
+  "name": "@weslo/store",
   "version": "0.1.0",
-  "description": "Local SQLite cache and offline outbox for the Yuzie CLI.",
+  "description": "Local SQLite cache and offline outbox for the Weslo CLI.",
   "keywords": [
-    "yuzie",
+    "weslo",
     "sqlite",
     "cache",
     "offline"
@@ -56,15 +56,15 @@
     "provenance": true
   },
   "dependencies": {
-    "@yuzie/core": "workspace:^"
+    "@weslo/core": "workspace:^"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ApurvChoudhary18/Yuzzie.git",
+    "url": "git+https://github.com/weslo-io/weslo-CLI.git",
     "directory": "packages/store"
   },
-  "homepage": "https://github.com/ApurvChoudhary18/Yuzzie#readme",
+  "homepage": "https://github.com/weslo-io/weslo-CLI#readme",
   "bugs": {
-    "url": "https://github.com/ApurvChoudhary18/Yuzzie/issues"
+    "url": "https://github.com/weslo-io/weslo-CLI/issues"
   }
 }

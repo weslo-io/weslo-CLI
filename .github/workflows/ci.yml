@@ -41,7 +41,7 @@ jobs:
       - name: Build
         run: pnpm turbo build
 
-      # @yuzie/server's suites and the e2e suite run against a real Postgres via
+      # @weslo/server's suites and the e2e suite run against a real Postgres via
       # testcontainers. GitHub's Linux runners ship Docker; their macOS runners
       # do not, so the macOS legs verify everything else and Linux covers the
       # database layer and the cross-package journeys.
@@ -51,7 +51,7 @@ jobs:
 
       - name: Test (macOS — no Docker runtime for testcontainers)
         if: runner.os == 'macOS'
-        run: pnpm turbo test --filter='!@yuzie/server' --filter='!@yuzie/e2e'
+        run: pnpm turbo test --filter='!@weslo/server' --filter='!@weslo/e2e'
 
       - name: Lint
         run: pnpm turbo lint
@@ -67,14 +67,14 @@ jobs:
         run: node packages/cli/bench/size-budget.mjs
 
       # Performance budgets run alone, so they measure the code rather than the
-      # runner. Linux only: the macOS legs skip @yuzie/server and are noisier.
+      # runner. Linux only: the macOS legs skip @weslo/server and are noisier.
       # They include the load test (25 clients × 2,000 cards × 100 events/s)
       # and the TUI's memory on a 500-card board.
       - name: Performance budgets
         if: runner.os == 'Linux'
         run: pnpm turbo bench --concurrency=1
 
-      # §10.4: `yuzie list --json` p50 under 150 ms with a warm cache, by hyperfine.
+      # §10.4: `weslo list --json` p50 under 150 ms with a warm cache, by hyperfine.
       # That budget holds on a developer machine (~90 ms on an M-series laptop);
       # GitHub's runners execute our JavaScript ~1.7× slower, so here it is a
       # regression guard at 175 ms. The breakdown the script prints says where
@@ -82,7 +82,7 @@ jobs:
       - name: Startup budget
         if: runner.os == 'Linux'
         env:
-          YUZIE_STARTUP_BUDGET_MS: '175'
+          WESLO_STARTUP_BUDGET_MS: '175'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq hyperfine
@@ -111,7 +111,7 @@ jobs:
   # §18 Session 17 (a) and (b), the release acceptance:
   #   (b) follow docs/self-hosting.md verbatim — its sh blocks, in order — and run
   #       the e2e suite against the server it brings up;
-  #   (a) on a container with only Node, `npx yuzie@latest init` in a fresh repo
+  #   (a) on a container with only Node, `npx weslo@latest init` in a fresh repo
   #       completes Journey A. The packages are packed as they would be published
   #       and served from a throwaway registry; nothing is published anywhere.
   release-acceptance:
@@ -129,23 +129,23 @@ jobs:
 
       # The guide pulls the published image; this is the image this commit would publish.
       - name: Build the server image, under the name the guide uses
-        run: docker build -f packages/server/Dockerfile -t ghcr.io/apurvchoudhary18/yuzie-server:latest .
+        run: docker build -f packages/server/Dockerfile -t ghcr.io/weslo-io/weslo-server:latest .
 
       - name: Follow the self-hosting guide verbatim
         run: node scripts/ci/follow-guide.mjs docs/self-hosting.md "$RUNNER_TEMP/self-host"
 
       - name: e2e against the self-hosted server
         env:
-          YUZIE_E2E_SERVER: http://localhost:8787
-        run: pnpm --filter @yuzie/e2e exec vitest run src/self-hosted.test.ts
+          WESLO_E2E_SERVER: http://localhost:8787
+        run: pnpm --filter @weslo/e2e exec vitest run src/self-hosted.test.ts
 
       - name: Journey A against it, with this commit's CLI
-        run: node scripts/journey-a.mjs --server http://localhost:8787 --yuzie "node $PWD/packages/cli/dist/index.js"
+        run: node scripts/journey-a.mjs --server http://localhost:8787 --weslo "node $PWD/packages/cli/dist/index.js"
 
-      - name: Clean machine — npx yuzie@latest init completes Journey A
+      - name: Clean machine — npx weslo@latest init completes Journey A
         run: scripts/ci/clean-machine.sh http://localhost:8787
 
       - name: Server logs
         if: failure()
-        working-directory: ${{ runner.temp }}/self-host/yuzie-server
+        working-directory: ${{ runner.temp }}/self-host/weslo-server
         run: docker compose logs --no-color

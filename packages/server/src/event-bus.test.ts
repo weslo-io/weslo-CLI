@@ -1,4 +1,4 @@
-import type { EventEnvelope } from '@yuzie/core'
+import type { EventEnvelope } from '@weslo/core'
 import { describe, expect, it, vi } from 'vitest'
 import { createEventBus } from './services/event-bus.js'
 

@@ -9,7 +9,7 @@ import { isSqliteAvailable, openSqliteCache } from './sqlite-driver.js'
 if (!isSqliteAvailable()) {
   throw new Error(
     'node:sqlite is not available (Node 22.13+ needed), so the SQLite conformance suite cannot run. ' +
-      'Use a newer Node, or run with YUZIE_CACHE_DRIVER=json and accept the JSON driver only.',
+      'Use a newer Node, or run with WESLO_CACHE_DRIVER=json and accept the JSON driver only.',
   )
 }
 

@@ -1,12 +1,12 @@
 /**
- * `.yuzie/config.json` (SPEC.md §13.2), layered and validated.
+ * `.weslo/config.json` (SPEC.md §13.2), layered and validated.
  *
  * Lowest to highest precedence:
  *
  *   1. built-in defaults
- *   2. `~/.yuzie/config.json` — the user's own preferences
- *   3. the repo's `.yuzie/config.json`, or the file named by `--config`
- *   4. environment: `YUZIE_SERVER`, `YUZIE_BOARD`
+ *   2. `~/.weslo/config.json` — the user's own preferences
+ *   3. the repo's `.weslo/config.json`, or the file named by `--config`
+ *   4. environment: `WESLO_SERVER`, `WESLO_BOARD`
  *   5. flags: `--board`
  *
  * Every layer is validated on its own before merging, so a typo is reported
@@ -16,14 +16,14 @@
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { HOOK_NAMES } from '@yuzie/git'
-import { DEFAULT_BASE_URL } from '@yuzie/sdk'
+import { HOOK_NAMES } from '@weslo/git'
+import { DEFAULT_BASE_URL } from '@weslo/sdk'
 import { z } from 'zod'
 import { UsageError } from './exit.js'
 
-export const CONFIG_DIR = '.yuzie'
+export const CONFIG_DIR = '.weslo'
 export const CONFIG_FILE = 'config.json'
-export const CACHE_IGNORE = '.yuzie/cache/'
+export const CACHE_IGNORE = '.weslo/cache/'
 /** Journey A installs these two (§6.1); `pre-push` is opt-in. */
 export const DEFAULT_HOOKS = ['post-commit', 'post-checkout'] as const
 
@@ -49,7 +49,7 @@ const UiSchema = z.object({
   showGitBadges: z.boolean(),
   /** OS notifications for watched cards while the board is open (§18 Session 14). */
   notifications: z.boolean(),
-  /** A once-a-day check for a newer yuzie, mentioned on stderr (§18 Session 17). */
+  /** A once-a-day check for a newer weslo, mentioned on stderr (§18 Session 17). */
   updateCheck: z.boolean(),
 })
 
@@ -100,7 +100,7 @@ export const DEFAULTS: ResolvedConfig = {
 }
 
 export interface LoadOptions {
-  /** Where to look for the repo's `.yuzie/config.json`. */
+  /** Where to look for the repo's `.weslo/config.json`. */
   readonly root: string | null
   readonly home: string
   readonly env: Readonly<Record<string, string | undefined>>
@@ -112,7 +112,7 @@ export interface LoadOptions {
 
 export interface LoadedConfig {
   readonly config: ResolvedConfig
-  /** The file `yuzie config set` and `yuzie init` write to, whether or not it exists yet. */
+  /** The file `weslo config set` and `weslo init` write to, whether or not it exists yet. */
   readonly path: string | null
   /** The repo file as written, so rewrites keep what the user put there. */
   readonly repoLayer: ConfigLayer
@@ -134,7 +134,7 @@ async function readLayer(path: string): Promise<ConfigLayer> {
   } catch (error) {
     throw new UsageError(
       `${path} is not valid JSON: ${error instanceof Error ? error.message : String(error)}`,
-      `Fix the file, or delete it and run \`yuzie init\`.`,
+      `Fix the file, or delete it and run \`weslo init\`.`,
     )
   }
   const parsed = ConfigLayerSchema.safeParse(raw)
@@ -143,7 +143,7 @@ async function readLayer(path: string): Promise<ConfigLayer> {
     const where = problem?.path.join('.') || '(root)'
     throw new UsageError(
       `${path}: ${where}: ${problem?.message ?? 'invalid'}`,
-      'See SPEC.md §13.2 for the file format, or run `yuzie config set <key> <value>`.',
+      'See SPEC.md §13.2 for the file format, or run `weslo config set <key> <value>`.',
     )
   }
   return parsed.data
@@ -169,14 +169,14 @@ export async function loadConfig(options: LoadOptions): Promise<LoadedConfig> {
 
   let config = merge(merge(DEFAULTS, userLayer), repoLayer)
 
-  const server = options.env.YUZIE_SERVER?.trim()
+  const server = options.env.WESLO_SERVER?.trim()
   if (server !== undefined && server.length > 0) {
     if (!z.url().safeParse(server).success) {
-      throw new UsageError(`YUZIE_SERVER is not a URL: ${server}`)
+      throw new UsageError(`WESLO_SERVER is not a URL: ${server}`)
     }
     config = { ...config, server }
   }
-  const envBoard = options.env.YUZIE_BOARD?.trim()
+  const envBoard = options.env.WESLO_BOARD?.trim()
   if (envBoard !== undefined && envBoard.length > 0) config = { ...config, board: envBoard }
   if (options.board !== undefined) config = { ...config, board: options.board }
 
@@ -199,7 +199,7 @@ export async function writeLayer(path: string, layer: ConfigLayer): Promise<bool
 }
 
 // ---------------------------------------------------------------------------
-// `yuzie config get|set`
+// `weslo config get|set`
 // ---------------------------------------------------------------------------
 
 /** Read a dotted path such as `git.baseBranch`. */
@@ -207,7 +207,7 @@ export function getPath(config: ResolvedConfig, key: string): unknown {
   let value: unknown = config
   for (const part of key.split('.')) {
     if (typeof value !== 'object' || value === null || !(part in value)) {
-      throw new UsageError(`Unknown config key: ${key}`, 'Run `yuzie config get` to see every key.')
+      throw new UsageError(`Unknown config key: ${key}`, 'Run `weslo config get` to see every key.')
     }
     value = (value as Record<string, unknown>)[part]
   }
@@ -244,7 +244,7 @@ export function setPath(layer: ConfigLayer, key: string, value: unknown): Config
     const unknown = problem?.code === 'unrecognized_keys'
     throw new UsageError(
       unknown ? `Unknown config key: ${key}` : `${key}: ${problem?.message ?? 'invalid value'}`,
-      'Run `yuzie config get` to see every key and its current value.',
+      'Run `weslo config get` to see every key and its current value.',
     )
   }
   return parsed.data

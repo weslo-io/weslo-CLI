@@ -1,5 +1,5 @@
 /**
- * Domain types for Yuzie (SPEC.md §11.1).
+ * Domain types for Weslo (SPEC.md §11.1).
  *
  * These describe the domain as the API exposes it, not as Postgres stores it.
  * Two deliberate differences from the SQL in §11.2:
@@ -37,7 +37,7 @@ export const COLUMN_SEMANTICS = [
   'terminal',
 ] as const satisfies readonly ColumnSemantics[]
 
-/** p0 is the most urgent (SPEC.md §7.2 `yuzie priority <id> <p0..p3>`). */
+/** p0 is the most urgent (SPEC.md §7.2 `weslo priority <id> <p0..p3>`). */
 export type Priority = 0 | 1 | 2 | 3
 export const PRIORITIES = [0, 1, 2, 3] as const satisfies readonly Priority[]
 
@@ -89,7 +89,7 @@ export interface Membership {
   readonly createdAt: IsoDateTime
 }
 
-/** A board member as rendered by `yuzie members` (SPEC.md §7.2). */
+/** A board member as rendered by `weslo members` (SPEC.md §7.2). */
 export interface Member {
   readonly handle: Handle
   readonly displayName: string | null
@@ -116,7 +116,7 @@ export interface Label {
 
 export interface ChecklistItem {
   readonly id: Uuid
-  /** 1-based, matching the `n` a user types in `yuzie check <id> <n>`. */
+  /** 1-based, matching the `n` a user types in `weslo check <id> <n>`. */
   readonly position: number
   readonly text: string
   readonly doneAt: IsoDateTime | null

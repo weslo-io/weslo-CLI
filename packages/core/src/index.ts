@@ -1,5 +1,5 @@
 /**
- * `@yuzie/core` — the single source of truth for the Yuzie domain (SPEC.md §10.2).
+ * `@weslo/core` — the single source of truth for the Weslo domain (SPEC.md §10.2).
  *
  * No I/O lives here. The only runtime capability used is `crypto.randomUUID`,
  * which keeps the package importable in a browser as well as in Node.

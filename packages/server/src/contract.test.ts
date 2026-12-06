@@ -37,7 +37,7 @@ import {
   TokenCreateResponseSchema,
   TokenListResponseSchema,
   WatchRequestSchema,
-} from '@yuzie/core'
+} from '@weslo/core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { z } from 'zod'
 import {
@@ -51,7 +51,7 @@ import {
 
 /**
  * SPEC.md §18 Session 3 acceptance:
- * "every endpoint validates against @yuzie/core schemas in both directions."
+ * "every endpoint validates against @weslo/core schemas in both directions."
  *
  * Requests are checked before they are sent, responses after they come back, so
  * a drift in either direction fails here rather than in the SDK two sessions
@@ -551,6 +551,6 @@ describe('the §12.1 wire contract', () => {
 
     const metrics = await call<string>(server, { method: 'GET', url: '/metrics' })
     expect(metrics.status).toBe(200)
-    expect(String(metrics.body)).toContain('yuzie_http_duration_seconds')
+    expect(String(metrics.body)).toContain('weslo_http_duration_seconds')
   })
 })

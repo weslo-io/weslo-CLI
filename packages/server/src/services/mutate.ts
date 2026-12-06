@@ -11,7 +11,7 @@
  *      transaction as the rows they describe, so the log can never disagree with
  *      the state, and a rollback takes the events with it.
  *   3. **Events are validated before they are stored.** A payload that does not
- *      match `@yuzie/core`'s schema aborts the transaction rather than putting a
+ *      match `@weslo/core`'s schema aborts the transaction rather than putting a
  *      frame in the log that no client can parse.
  */
 import {
@@ -20,7 +20,7 @@ import {
   EventEnvelopeSchema,
   type EventType,
   newId,
-} from '@yuzie/core'
+} from '@weslo/core'
 import { eq, inArray, sql } from 'drizzle-orm'
 import type { Database } from '../db/client.js'
 import { boards, cards, events } from '../db/schema.js'

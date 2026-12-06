@@ -11,7 +11,7 @@
  *
  * `--quiet` keeps only errors; `--verbose` adds debug lines on stderr.
  */
-import { JSON_API_VERSION, printable } from '@yuzie/core'
+import { JSON_API_VERSION, printable } from '@weslo/core'
 import { exitCodeFor, fixFor } from './exit.js'
 
 export interface Stream {

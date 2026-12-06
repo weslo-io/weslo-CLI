@@ -3,9 +3,9 @@
  * count presence frames and syncs. For the source and presence tests, where a
  * real board would bury what is being checked under networking.
  */
-import type { BoardState, Card, Column, EventEnvelope, Presence } from '@yuzie/core'
-import { initialState } from '@yuzie/core'
-import type { Board, ConnectionStatus } from '@yuzie/sdk'
+import type { BoardState, Card, Column, EventEnvelope, Presence } from '@weslo/core'
+import { initialState } from '@weslo/core'
+import type { Board, ConnectionStatus } from '@weslo/sdk'
 
 type Handler = (payload: never) => void
 

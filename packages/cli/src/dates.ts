@@ -5,7 +5,7 @@
  * anything finished before Friday is over. A full ISO timestamp is taken as is.
  * `none` (or `clear`, `-`) removes the due date.
  */
-import { durationMs } from '@yuzie/core'
+import { durationMs } from '@weslo/core'
 import { UsageError } from './exit.js'
 
 const WEEKDAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']

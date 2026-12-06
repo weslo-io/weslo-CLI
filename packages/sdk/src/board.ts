@@ -3,7 +3,7 @@
  *
  * State has two layers:
  *
- *   - `confirmed` is what the server has said, folded through `@yuzie/core`'s
+ *   - `confirmed` is what the server has said, folded through `@weslo/core`'s
  *     reducer from snapshots, replays and live events;
  *   - `pending` is this client's writes that the server has not yet confirmed.
  *
@@ -69,7 +69,7 @@ import {
   PresenceResponseSchema,
   rankBetween,
   ValidationError,
-} from '@yuzie/core'
+} from '@weslo/core'
 import { z } from 'zod'
 import {
   type CacheLike,
@@ -454,7 +454,7 @@ export class Board {
     return removed
   }
 
-  /** Cards with a queued write: what `yuzie list` marks as not yet on the server. */
+  /** Cards with a queued write: what `weslo list` marks as not yet on the server. */
   get queuedCards(): ReadonlySet<number> {
     const cards = new Set<number>()
     for (const entry of this.outbox.list(this.slug)) {
@@ -498,7 +498,7 @@ export class Board {
 
   // -- lifecycle ----------------------------------------------------------------
 
-  /** Load cached state, then the server's, then start streaming. Used by `Yuzie.connect`. */
+  /** Load cached state, then the server's, then start streaming. Used by `Weslo.connect`. */
   async open(): Promise<void> {
     this.hydrateFromCache()
     this.replayQueued()
@@ -580,7 +580,7 @@ export class Board {
    */
   async sync(): Promise<SyncReport> {
     // Opening already sent the queue in this process: one attempt per run, so
-    // a refused write is not counted twice by a single `yuzie sync`.
+    // a refused write is not counted twice by a single `weslo sync`.
     let pushed = this.drained
     this.drained = null
     if (pushed === null) {
@@ -1221,7 +1221,7 @@ export class CardsResource {
   }
 
   /**
-   * Create many cards at once (`yuzie import`, §7.2). Each batch of up to
+   * Create many cards at once (`weslo import`, §7.2). Each batch of up to
    * {@link IMPORT_BATCH_LIMIT} is one request and one transaction: it all lands
    * or none of it does. Needs the server; it is never queued offline.
    * `onBatch` reports progress after each batch.
@@ -1597,7 +1597,7 @@ export class BoardsResource {
     await this.get()
   }
 
-  /** The event log after `since` — `yuzie activity` is a projection over this (§12.3). */
+  /** The event log after `since` — `weslo activity` is a projection over this (§12.3). */
   async events(since = 0, limit = 500): Promise<EventsReplayResponse> {
     return this.board.http.request({
       method: 'GET',

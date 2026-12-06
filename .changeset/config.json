@@ -4,8 +4,8 @@
   "commit": false,
   "fixed": [
     [
-      "@yuzie/*",
-      "yuzie"
+      "@weslo/*",
+      "weslo"
     ]
   ],
   "linked": [],
@@ -13,7 +13,7 @@
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
   "ignore": [
-    "@yuzie/e2e"
+    "@weslo/e2e"
   ],
   "snapshot": {
     "useCalculatedVersion": true,

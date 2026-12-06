@@ -15,8 +15,8 @@ coverage/
 npm-debug.log*
 pnpm-debug.log*
 
-# local yuzie state
-.yuzie/cache/
+# local weslo state
+.weslo/cache/
 .env
 .env.*
 !.env.example

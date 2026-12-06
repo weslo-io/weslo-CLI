@@ -1,14 +1,14 @@
 /**
- * `yuzie serve` (SPEC.md §7.2): run the board server on this machine, for
+ * `weslo serve` (SPEC.md §7.2): run the board server on this machine, for
  * development or a small self-hosted team.
  *
- * The server is its own package (`@yuzie/server`): bundling it would put
+ * The server is its own package (`@weslo/server`): bundling it would put
  * Fastify, Postgres drivers and the rest into every CLI install, so this finds
  * it, or fetches the version matching this CLI through npx, and runs it. It
  * needs Postgres. With `DATABASE_URL` (or `--database-url`) set, that database
  * is used. Otherwise, given Docker, a Postgres container is started and reused:
- * `yuzie-serve-postgres`, on 127.0.0.1 only, with its data in the
- * `yuzie-serve-data` volume.
+ * `weslo-serve-postgres`, on 127.0.0.1 only, with its data in the
+ * `weslo-serve-data` volume.
  */
 import { spawn, spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
@@ -19,10 +19,10 @@ import { RuntimeError, UsageError } from '../exit.js'
 import { supervisor } from '../screen.js'
 import { VERSION } from '../version.js'
 
-export const SERVE_CONTAINER = 'yuzie-serve-postgres'
-export const SERVE_VOLUME = 'yuzie-serve-data'
+export const SERVE_CONTAINER = 'weslo-serve-postgres'
+export const SERVE_VOLUME = 'weslo-serve-data'
 const SERVE_DB_PORT = 54329
-const SERVE_DATABASE_URL = `postgres://yuzie:yuzie@127.0.0.1:${SERVE_DB_PORT}/yuzie`
+const SERVE_DATABASE_URL = `postgres://weslo:weslo@127.0.0.1:${SERVE_DB_PORT}/weslo`
 
 export interface ServeOptions {
   readonly port?: string
@@ -46,13 +46,13 @@ export function serverCommand(
   env: Readonly<Record<string, string | undefined>>,
   cwd: string,
 ): string[] {
-  if (env.YUZIE_SERVER_BIN !== undefined) return [process.execPath, env.YUZIE_SERVER_BIN]
+  if (env.WESLO_SERVER_BIN !== undefined) return [process.execPath, env.WESLO_SERVER_BIN]
   for (const from of [join(cwd, 'noop.js'), import.meta.url]) {
     try {
       // The package exports only its entry point (not package.json), so find
       // its root from there.
-      const entry = createRequire(from).resolve('@yuzie/server')
-      const bin = join(packageRoot(entry), 'bin', 'yuzie-server.js')
+      const entry = createRequire(from).resolve('@weslo/server')
+      const bin = join(packageRoot(entry), 'bin', 'weslo-server.js')
       if (existsSync(bin)) return [process.execPath, bin]
     } catch {
       // Not installed there.
@@ -60,7 +60,7 @@ export function serverCommand(
   }
   const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx'
   const version = VERSION.includes('dev') ? 'latest' : VERSION
-  return [npx, '--yes', '--package', `@yuzie/server@${version}`, 'yuzie-server']
+  return [npx, '--yes', '--package', `@weslo/server@${version}`, 'weslo-server']
 }
 
 function docker(args: string[]): { ok: boolean; out: string } {
@@ -72,7 +72,7 @@ function docker(args: string[]): { ok: boolean; out: string } {
 async function localPostgres(context: Context): Promise<string> {
   if (!docker(['version', '--format', '{{.Server.Version}}']).ok) {
     throw new UsageError(
-      'yuzie serve needs a Postgres database.',
+      'weslo serve needs a Postgres database.',
       'Set DATABASE_URL (or --database-url) to a Postgres 16 database, or start Docker and run this again.',
     )
   }
@@ -85,11 +85,11 @@ async function localPostgres(context: Context): Promise<string> {
       '--name',
       SERVE_CONTAINER,
       '--env',
-      'POSTGRES_USER=yuzie',
+      'POSTGRES_USER=weslo',
       '--env',
-      'POSTGRES_PASSWORD=yuzie',
+      'POSTGRES_PASSWORD=weslo',
       '--env',
-      'POSTGRES_DB=yuzie',
+      'POSTGRES_DB=weslo',
       '--publish',
       `127.0.0.1:${SERVE_DB_PORT}:5432`,
       '--volume',
@@ -102,7 +102,7 @@ async function localPostgres(context: Context): Promise<string> {
     docker(['start', SERVE_CONTAINER])
   }
   for (let attempt = 0; attempt < 60; attempt += 1) {
-    if (docker(['exec', SERVE_CONTAINER, 'pg_isready', '-U', 'yuzie', '-d', 'yuzie']).ok)
+    if (docker(['exec', SERVE_CONTAINER, 'pg_isready', '-U', 'weslo', '-d', 'weslo']).ok)
       return SERVE_DATABASE_URL
     await new Promise((done) => setTimeout(done, 1000))
   }
@@ -130,9 +130,9 @@ export async function serve(context: Context, options: ServeOptions): Promise<nu
     )
   }
 
-  const publicUrl = env.YUZIE_PUBLIC_URL ?? `http://localhost:${port}`
+  const publicUrl = env.WESLO_PUBLIC_URL ?? `http://localhost:${port}`
   output.success(`Serving on ${publicUrl}`)
-  output.line(`  Point the CLI at it:  export YUZIE_SERVER=${publicUrl}/v1`)
+  output.line(`  Point the CLI at it:  export WESLO_SERVER=${publicUrl}/v1`)
   output.line(output.paint('dim', '  Ctrl-C stops the server.'))
 
   const [command, ...args] = serverCommand(env, context.io.cwd)
@@ -143,7 +143,7 @@ export async function serve(context: Context, options: ServeOptions): Promise<nu
       DATABASE_URL: databaseUrl,
       PORT: port,
       HOST: host,
-      YUZIE_PUBLIC_URL: publicUrl,
+      WESLO_PUBLIC_URL: publicUrl,
     } as NodeJS.ProcessEnv,
   })
   const forward = (signal: NodeJS.Signals) => () => child.kill(signal)

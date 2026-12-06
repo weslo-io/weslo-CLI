@@ -1,5 +1,5 @@
 /**
- * `@yuzie/sdk/websocket` — a WebSocket for Node on the `ws` package (SPEC.md
+ * `@weslo/sdk/websocket` — a WebSocket for Node on the `ws` package (SPEC.md
  * §18 Session 16).
  *
  * Node's global `WebSocket` is undici's, and opening the first one loads undici

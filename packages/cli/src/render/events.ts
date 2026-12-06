@@ -1,9 +1,9 @@
 /**
- * One line per event, for `yuzie feed` and `yuzie activity` (SPEC.md §7.2, §6.4):
+ * One line per event, for `weslo feed` and `weslo activity` (SPEC.md §7.2, §6.4):
  *
  *     09:14  @priya  moved #15 Login flow → Done
  */
-import type { BoardState, EventEnvelope } from '@yuzie/core'
+import type { BoardState, EventEnvelope } from '@weslo/core'
 import { columnName } from './cards.js'
 import { plural, truncate } from './text.js'
 
@@ -74,7 +74,7 @@ export function describeEvent(event: EventEnvelope, state: BoardState): string {
 
 /** Who did it: `@priya`, or `@claude (agent)` so machine-driven work is always marked (§13.4). */
 export function actor(event: EventEnvelope, state?: BoardState): string {
-  if (event.actor === null) return 'yuzie'
+  if (event.actor === null) return 'weslo'
   const agent = state?.members.find((member) => member.handle === event.actor)?.kind === 'agent'
   return `@${event.actor}${agent ? ' (agent)' : ''}`
 }

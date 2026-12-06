@@ -1,15 +1,15 @@
 /**
- * `yuzie login`, `yuzie logout`, `yuzie whoami` (SPEC.md §6.1, §7.2, §13.3).
+ * `weslo login`, `weslo logout`, `weslo whoami` (SPEC.md §6.1, §7.2, §13.3).
  */
 import { spawn } from 'node:child_process'
-import { AuthenticationError, type User } from '@yuzie/core'
-import { deleteToken, saveToken } from '@yuzie/sdk/node'
+import { AuthenticationError, type User } from '@weslo/core'
+import { deleteToken, saveToken } from '@weslo/sdk/node'
 import type { Context } from '../context.js'
 import { rememberHandle } from '../identity.js'
 
 export interface SignedIn {
   readonly user: User
-  /** Where the token was kept: the OS keychain, or `~/.yuzie/credentials`. */
+  /** Where the token was kept: the OS keychain, or `~/.weslo/credentials`. */
   readonly storedIn: 'keychain' | 'file'
 }
 
@@ -17,7 +17,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 /** Best effort, and only for a person at a terminal; a failure changes nothing. */
 function openBrowser(url: string, env: Readonly<Record<string, string | undefined>>): void {
-  if (env.CI !== undefined || env.YUZIE_NO_BROWSER !== undefined) return
+  if (env.CI !== undefined || env.WESLO_NO_BROWSER !== undefined) return
   const [command, args] =
     process.platform === 'darwin'
       ? ['open', [url]]
@@ -68,7 +68,7 @@ export async function signIn(context: Context): Promise<SignedIn> {
       if (Date.now() >= deadline) {
         throw new AuthenticationError(
           'unauthenticated',
-          'The login code expired before it was approved. Run `yuzie login` again.',
+          'The login code expired before it was approved. Run `weslo login` again.',
         )
       }
       await sleep(started.interval * 1000)
@@ -113,7 +113,7 @@ export async function whoami(context: Context): Promise<void> {
   )
   output.line(`  Server:  ${config.server} ${output.paint('dim', `(${health.latencyMs} ms)`)}`)
   if (config.board === undefined) {
-    output.line(`  Board:   ${output.paint('dim', 'none — run `yuzie init` in a repository')}`)
+    output.line(`  Board:   ${output.paint('dim', 'none — run `weslo init` in a repository')}`)
   } else if (membership === undefined) {
     output.warn(`Board ${config.board} is configured, but you are not a member of it`)
   } else {

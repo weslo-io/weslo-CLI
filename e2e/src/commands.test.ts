@@ -1,13 +1,13 @@
 /**
  * SPEC.md §18 Session 7 acceptance: every command, three ways — what a person
- * sees, what `--json` prints (validated against @yuzie/core's schema for its
+ * sees, what `--json` prints (validated against @weslo/core's schema for its
  * kind), and the exit code when it goes wrong. Real server, built binary.
  */
 import { execFile } from 'node:child_process'
 import { chmodSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
-import { type OutputKind, parseOutput } from '@yuzie/core'
+import { type OutputKind, parseOutput } from '@weslo/core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
   CLI,
@@ -16,7 +16,7 @@ import {
   machine,
   repository,
   start,
-  yuzie,
+  weslo,
 } from './__support__/cli.js'
 import { eventually, startWorld, type World } from './__support__/world.js'
 
@@ -48,7 +48,7 @@ function run(
   args: string[],
   options: { input?: string; env?: NodeJS.ProcessEnv } = {},
 ): Promise<CliResult> {
-  return yuzie(args, {
+  return weslo(args, {
     cwd: repo,
     env: { ...computer.env, ...options.env },
     ...(options.input === undefined ? {} : { input: options.input }),
@@ -215,7 +215,7 @@ describe('cards', () => {
   it('done', async () => {
     expect((await run(['done', '2'])).stdout).toBe('✓ Moved #2 Write docs → Done\n')
     expect((await json(['done', '4'], 'Card')).data).toMatchObject({ column: 'done' })
-    // A board made by `yuzie init` knows Done is done, so `list` marks it ✓.
+    // A board made by `weslo init` knows Done is done, so `list` marks it ✓.
     expect((await run(['list'])).stdout).toMatch(/^2 {4}Write docs {16}@rahul {2}✓ {2}Done/m)
     await fails(['done', '999'], 4)
   })
@@ -239,9 +239,9 @@ describe('cards', () => {
     expect((await run(['check', '1', '1'])).stdout).toBe('✓ Checked #1 item 1: Reproduce it\n')
     const undone = await json(['check', '1', '1', '--undone'], 'ChecklistItem')
     expect(undone.data).toMatchObject({ position: 1, doneAt: null })
-    // The card is there; the item is not, so the fix points at the card, not `yuzie list`.
+    // The card is there; the item is not, so the fix points at the card, not `weslo list`.
     expect((await fails(['check', '1', '9'], 4)).stderr).toBe(
-      '✗ #1 has no checklist item 9. Run `yuzie card 1` to see its checklist.\n',
+      '✗ #1 has no checklist item 9. Run `weslo card 1` to see its checklist.\n',
     )
     await fails(['check', '1', '1', '--done', '--undone'], 2)
   })
@@ -253,7 +253,7 @@ describe('cards', () => {
     })
     // Said plainly, before any request, instead of the server's "labels.3: Too small…".
     expect((await fails(['label', '1', ' '], 2)).stderr).toBe(
-      '✗ A label cannot be empty: `yuzie label 18 bug`. Run `yuzie --help`.\n',
+      '✗ A label cannot be empty: `weslo label 18 bug`. Run `weslo --help`.\n',
     )
     await fails(['add', 'No empty labels', '--label', ''], 2)
     await fails(['label', '1'], 2)
@@ -375,13 +375,13 @@ describe('boards, columns and people', () => {
     expect(human.code).toBe(0)
     expect(human.stdout).toContain('Share commands with your team:')
     expect(human.stdout).toContain('git clone git@github.com:acme/commands.git')
-    expect(human.stdout).toContain('yuzie login')
+    expect(human.stdout).toContain('weslo login')
     const document = await json(['share'], 'Share')
     expect(document.data).toEqual({
       boardSlug: 'commands',
       server: world.baseUrl,
       repo: 'git@github.com:acme/commands.git',
-      steps: ['git clone git@github.com:acme/commands.git', 'cd commands', 'yuzie login', 'yuzie'],
+      steps: ['git clone git@github.com:acme/commands.git', 'cd commands', 'weslo login', 'weslo'],
     })
   })
 
@@ -410,7 +410,7 @@ describe('boards, columns and people', () => {
     // Three events, then where the older ones are (§18 Session 14 paging).
     const lines = human.stdout.trim().split('\n')
     expect(lines).toHaveLength(4)
-    expect(lines[3]).toMatch(/^Older: yuzie activity --limit 3 --before \d+$/)
+    expect(lines[3]).toMatch(/^Older: weslo activity --limit 3 --before \d+$/)
     expect(human.stdout).toMatch(/@rahul/)
     const one = await json(['activity', '--card', '1'], 'EventList')
     const types = (one.data as Array<{ type: string; cardNo?: number }>).map((e) => e.type)
@@ -463,16 +463,16 @@ describe('without a sign-in or a board', () => {
     const stranger = machine(world.baseUrl)
     cleanup.push(stranger.home)
     for (const args of [['list'], ['add', 'x'], ['feed'], ['who']]) {
-      const result = await yuzie(args, { cwd: repo, env: stranger.env })
+      const result = await weslo(args, { cwd: repo, env: stranger.env })
       expect(result.code, args.join(' ')).toBe(3)
     }
   })
 
   it('exits 2 outside a board, saying how to fix it', async () => {
-    const result = await yuzie(['list'], { cwd: computer.home, env: computer.env })
+    const result = await weslo(['list'], { cwd: computer.home, env: computer.env })
     expect(result.code).toBe(2)
-    expect(result.stderr).toContain('yuzie init')
-    const share = await yuzie(['share'], { cwd: computer.home, env: computer.env })
+    expect(result.stderr).toContain('weslo init')
+    const share = await weslo(['share'], { cwd: computer.home, env: computer.env })
     expect(share.code).toBe(2)
   })
 })

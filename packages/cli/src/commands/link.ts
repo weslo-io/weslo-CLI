@@ -1,10 +1,10 @@
 /**
- * `yuzie link <board>` and `yuzie unlink` (SPEC.md §7.2): attach this
+ * `weslo link <board>` and `weslo unlink` (SPEC.md §7.2): attach this
  * repository to a board that already exists, or detach it. Only the
- * repository's `.yuzie/config.json` changes; the board on the server is never
+ * repository's `.weslo/config.json` changes; the board on the server is never
  * touched.
  */
-import { NotFoundError } from '@yuzie/core'
+import { NotFoundError } from '@weslo/core'
 import { type ConfigLayer, repoConfigPath, writeLayer } from '../config.js'
 import type { Context } from '../context.js'
 import { ignoreCache } from './init.js'
@@ -57,7 +57,7 @@ export async function unlink(context: Context): Promise<void> {
   context.reloadConfig()
   output.success(`Unlinked ${repo.name} from ${previous}`)
   output.line(
-    output.paint('dim', '  The board is still on the server; `yuzie link` reattaches it.'),
+    output.paint('dim', '  The board is still on the server; `weslo link` reattaches it.'),
   )
   output.result('Unlink', { board: previous, repo: repo.name })
 }

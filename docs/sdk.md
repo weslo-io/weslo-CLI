@@ -1,27 +1,27 @@
-# The SDK: `@yuzie/sdk`
+# The SDK: `@weslo/sdk`
 
 Everything the CLI and the board do goes through this typed client, so it can also drive
 a CI job, a VS Code extension, a web dashboard or an agent.
 
 ```console
-$ npm install @yuzie/sdk
+$ npm install @weslo/sdk
 ```
 
 It ships as ESM and CommonJS, with types for both, and runs on Node 22+ and in browsers.
 
 | Import | Where | What |
 | --- | --- | --- |
-| `@yuzie/sdk` | anywhere with `fetch` and `WebSocket` | The client. Nothing Node-specific. |
-| `@yuzie/sdk/node` | Node | Everything above. `Yuzie.connect` finds a token by itself: `YUZIE_TOKEN`, then the OS keychain, then `~/.yuzie/credentials`. |
-| `@yuzie/sdk/websocket` | Node | `nodeWebSocket`, a WebSocket factory for Node versions without a global one. |
+| `@weslo/sdk` | anywhere with `fetch` and `WebSocket` | The client. Nothing Node-specific. |
+| `@weslo/sdk/node` | Node | Everything above. `Weslo.connect` finds a token by itself: `WESLO_TOKEN`, then the OS keychain, then `~/.weslo/credentials`. |
+| `@weslo/sdk/websocket` | Node | `nodeWebSocket`, a WebSocket factory for Node versions without a global one. |
 
 ## Open a board
 
 ```ts
-import { Yuzie } from '@yuzie/sdk/node'
+import { Weslo } from '@weslo/sdk/node'
 
-const board = await Yuzie.connect('payments-api', {
-  baseUrl: 'https://yuzie.example.com/v1', // default: http://localhost:8787/v1 (`yuzie serve`)
+const board = await Weslo.connect('payments-api', {
+  baseUrl: 'https://weslo.example.com/v1', // default: http://localhost:8787/v1 (`weslo serve`)
 })
 
 board.on('change', (state) => console.log(Object.keys(state.cards).length, 'cards'))
@@ -41,7 +41,7 @@ anyone makes. `on(...)` returns a function that unsubscribes.
 
 ## The client
 
-`createClient(options)` (or `Yuzie.client(options)`) returns the account-level API:
+`createClient(options)` (or `Weslo.client(options)`) returns the account-level API:
 
 | Call | What it does |
 | --- | --- |
@@ -61,7 +61,7 @@ errors).
 Board options add:
 - `realtime` (default on);
 - `webSocket` (a factory);
-- `cache` (`openCache()` from `@yuzie/store` in Node);
+- `cache` (`openCache()` from `@weslo/store` in Node);
 - `offline`: `'queue'` keeps writes in an outbox while offline, `'fail'` throws;
 - `connectTimeoutMs`;
 - `reachabilityTimeoutMs`.
@@ -114,7 +114,7 @@ and `suggestedFix`:
 - `InternalError`
 
 ```ts
-import { ConflictError } from '@yuzie/sdk'
+import { ConflictError } from '@weslo/sdk'
 
 try {
   await board.cards.update(18, { title: 'Rate limits' })

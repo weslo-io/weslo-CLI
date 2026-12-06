@@ -1,5 +1,5 @@
 ---
-"@yuzie/cli": patch
+"@weslo/cli": patch
 ---
 
 Git precondition errors suggest a fix that fits. A failed `finish` says "Fix them, or pass

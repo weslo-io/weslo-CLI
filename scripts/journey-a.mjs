@@ -4,9 +4,9 @@
  * release acceptance of §18 Session 17. No workspace, no test runner: this
  * file is copied into a clean container and run there.
  *
- *   node journey-a.mjs --server http://localhost:8787 [--yuzie "npx --yes yuzie@latest"]
+ *   node journey-a.mjs --server http://localhost:8787 [--weslo "npx --yes weslo@latest"]
  *
- * It signs in through `yuzie init` (approving the device code the way the
+ * It signs in through `weslo init` (approving the device code the way the
  * server's page would), then adds a card, lists it and claims it, and checks
  * each step for real: on disk, in git, and on the server.
  */
@@ -19,12 +19,12 @@ import { parseArgs } from 'node:util'
 const { values } = parseArgs({
   options: {
     server: { type: 'string', default: 'http://localhost:8787' },
-    yuzie: { type: 'string', default: 'yuzie' },
+    weslo: { type: 'string', default: 'weslo' },
   },
 })
 const origin = values.server.replace(/\/+$/, '').replace(/\/v1$/, '')
 const api = `${origin}/v1`
-const [command, ...prefix] = values.yuzie.split(/\s+/).filter(Boolean)
+const [command, ...prefix] = values.weslo.split(/\s+/).filter(Boolean)
 // Board names are unique per server, so a second run gets a repository of its own.
 const run = Date.now().toString(36)
 const name = `payments-api-${run}`
@@ -39,9 +39,9 @@ const env = {
   ...(process.env.npm_config_registry
     ? { npm_config_registry: process.env.npm_config_registry }
     : {}),
-  YUZIE_SERVER: api,
-  YUZIE_KEYCHAIN: 'off',
-  YUZIE_NO_BROWSER: '1',
+  WESLO_SERVER: api,
+  WESLO_KEYCHAIN: 'off',
+  WESLO_NO_BROWSER: '1',
   NO_COLOR: '1',
   LANG: 'en_US.UTF-8',
 }
@@ -59,8 +59,8 @@ function check(condition, message, detail) {
   if (!condition) fail(message, detail)
 }
 
-/** Run `yuzie …args`, feeding `input`; `onOutput` sees stdout+stderr as it grows. */
-function yuzie(args, { input = '', onOutput } = {}) {
+/** Run `weslo …args`, feeding `input`; `onOutput` sees stdout+stderr as it grows. */
+function weslo(args, { input = '', onOutput } = {}) {
   return new Promise((resolve) => {
     const child = spawn(command, [...prefix, ...args], { cwd: repo, env })
     let stdout = ''
@@ -89,9 +89,9 @@ step(`server ${origin}`)
 const health = await fetch(`${origin}/healthz`).catch((error) => fail('server unreachable', error))
 check(health.ok, `GET /healthz answered ${health.status}`)
 
-step(`${values.yuzie} init`)
+step(`${values.weslo} init`)
 let approved = false
-const init = await yuzie(['init'], {
+const init = await weslo(['init'], {
   // Sign in? yes. Board name and columns: the defaults.
   input: 'y\n\n\n',
   onOutput: (text) => {
@@ -111,33 +111,33 @@ for (const line of [
   `✓ Git repository detected: ${name} (github.com/acme/${name})`,
   '✓ Default branch: main',
   `✓ Board "${name}" created`,
-  '✓ Wrote .yuzie/config.json',
-  '✓ Added .yuzie/cache/ to .gitignore',
+  '✓ Wrote .weslo/config.json',
+  '✓ Added .weslo/cache/ to .gitignore',
   '✓ Installed git hooks (post-commit, post-checkout)',
-  'Next: yuzie add "Fix GitHub OAuth"',
+  'Next: weslo add "Fix GitHub OAuth"',
 ]) {
   check(init.stdout.includes(line), `init did not print: ${line}`, init.stdout)
 }
 check(/✓ Signed in as @rahul-/.test(init.stdout), 'init did not sign in', init.stdout)
-const config = JSON.parse(readFileSync(join(repo, '.yuzie', 'config.json'), 'utf8'))
+const config = JSON.parse(readFileSync(join(repo, '.weslo', 'config.json'), 'utf8'))
 check(config.board === name && config.server === api, 'config.json is wrong', config)
 check(
-  (statSync(join(home, '.yuzie', 'credentials')).mode & 0o777) === 0o600,
+  (statSync(join(home, '.weslo', 'credentials')).mode & 0o777) === 0o600,
   'credentials are not 0600',
 )
 
 // The team shares the board through the repository: commit what init wrote.
-git('add', '.gitignore', '.yuzie/config.json')
-git('commit', '-m', 'Track work on Yuzie')
+git('add', '.gitignore', '.weslo/config.json')
+git('commit', '-m', 'Track work on Weslo')
 
-step(`${values.yuzie} add "Fix GitHub OAuth"`)
-const add = await yuzie(['add', 'Fix GitHub OAuth', '--json'])
+step(`${values.weslo} add "Fix GitHub OAuth"`)
+const add = await weslo(['add', 'Fix GitHub OAuth', '--json'])
 check(add.code === 0, `add exited ${add.code}`, add.stdout + add.stderr)
 const number = JSON.parse(add.stdout).data.number
 check(Number.isInteger(number) && number > 0, 'add returned no card number', add.stdout)
 
-step(`${values.yuzie} list --json`)
-const list = await yuzie(['list', '--json'])
+step(`${values.weslo} list --json`)
+const list = await weslo(['list', '--json'])
 check(list.code === 0, `list exited ${list.code}`, list.stdout + list.stderr)
 check(
   JSON.stringify(JSON.parse(list.stdout).data).includes('Fix GitHub OAuth'),
@@ -145,8 +145,8 @@ check(
   list.stdout,
 )
 
-step(`${values.yuzie} claim ${number}`)
-const claim = await yuzie(['claim', String(number)])
+step(`${values.weslo} claim ${number}`)
+const claim = await weslo(['claim', String(number)])
 check(claim.code === 0, `claim exited ${claim.code}`, claim.stdout + claim.stderr)
 const branch = git('branch', '--show-current')
 check(branch === `task/${number}-fix-github-oauth`, `claim left git on ${branch}`)

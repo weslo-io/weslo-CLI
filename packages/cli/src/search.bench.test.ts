@@ -1,13 +1,13 @@
 /**
  * §18 Session 14: search over a 2,000-card board from the local cache (what
- * `yuzie list --search` and the TUI's `/` do offline) in under 200 ms — opening
+ * `weslo list --search` and the TUI's `/` do offline) in under 200 ms — opening
  * the cache, reading every card and matching them all. Runs in the `bench` task.
  */
 import { mkdtempSync, realpathSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { matchesSearch, rebalance } from '@yuzie/core'
-import { openCache } from '@yuzie/store'
+import { matchesSearch, rebalance } from '@weslo/core'
+import { openCache } from '@weslo/store'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { card, column } from './tui/__tests__/fixtures.js'
 
@@ -20,8 +20,8 @@ let home = ''
 let cwd = ''
 
 beforeAll(() => {
-  home = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-search-home-')))
-  cwd = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-search-cwd-')))
+  home = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-search-home-')))
+  cwd = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-search-cwd-')))
   const cache = openCache({ boardSlug: SLUG, cwd, home, env: {} })
   const ranks = rebalance(CARDS)
   cache.columns.putMany(SLUG, [

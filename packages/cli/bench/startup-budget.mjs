@@ -1,5 +1,5 @@
 /**
- * SPEC.md §10.4 / §18 Session 16: `yuzie list --json` starts, reads a warm
+ * SPEC.md §10.4 / §18 Session 16: `weslo list --json` starts, reads a warm
  * cache, asks the server and prints — p50 under 150 ms, measured by hyperfine.
  *
  *   node bench/startup-budget.mjs            # fails without hyperfine
@@ -17,8 +17,8 @@ import { benchDirectories, benchEnv } from './stub-server.mjs'
 
 // §10.4's budget, for the machine a person uses. CI runners run our code ~1.7×
 // slower than a current laptop, so the CI workflow sets its own guard with
-// YUZIE_STARTUP_BUDGET_MS (see .github/workflows/ci.yml).
-const BUDGET_MS = Number(process.env.YUZIE_STARTUP_BUDGET_MS ?? 150)
+// WESLO_STARTUP_BUDGET_MS (see .github/workflows/ci.yml).
+const BUDGET_MS = Number(process.env.WESLO_STARTUP_BUDGET_MS ?? 150)
 const RUNS = 30
 const here = dirname(fileURLToPath(import.meta.url))
 const cli = join(here, '..', 'dist', 'index.js')
@@ -52,7 +52,7 @@ try {
     times.sort((a, b) => a - b)
     p50 = times[Math.floor(RUNS / 2)]
   } else {
-    const out = join(realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-hyperfine-'))), 'result.json')
+    const out = join(realpathSync(mkdtempSync(join(tmpdir(), 'weslo-hyperfine-'))), 'result.json')
     execFileSync(
       'hyperfine',
       [
@@ -97,7 +97,7 @@ try {
       `compile cache ${cache}`,
     ].join(' · '),
   )
-  console.log(`yuzie list --json: p50 ${p50.toFixed(1)} ms (budget ${BUDGET_MS} ms)`)
+  console.log(`weslo list --json: p50 ${p50.toFixed(1)} ms (budget ${BUDGET_MS} ms)`)
   if (p50 >= BUDGET_MS) {
     console.error(`over budget by ${(p50 - BUDGET_MS).toFixed(1)} ms`)
     process.exitCode = 1

@@ -43,22 +43,22 @@ importers:
       '@xterm/headless':
         specifier: ^6.0.0
         version: 6.0.0
-      '@yuzie/cli':
+      '@weslo/cli':
         specifier: workspace:^
         version: link:../packages/cli
-      '@yuzie/core':
+      '@weslo/core':
         specifier: workspace:^
         version: link:../packages/core
-      '@yuzie/git':
+      '@weslo/git':
         specifier: workspace:^
         version: link:../packages/git
-      '@yuzie/sdk':
+      '@weslo/sdk':
         specifier: workspace:^
         version: link:../packages/sdk
-      '@yuzie/server':
+      '@weslo/server':
         specifier: workspace:^
         version: link:../packages/server
-      '@yuzie/store':
+      '@weslo/store':
         specifier: workspace:^
         version: link:../packages/store
       esbuild:
@@ -91,22 +91,22 @@ importers:
       '@types/react':
         specifier: ^19.3.0
         version: 19.3.0
-      '@yuzie/core':
+      '@weslo/core':
         specifier: workspace:^
         version: link:../core
-      '@yuzie/git':
+      '@weslo/git':
         specifier: workspace:^
         version: link:../git
-      '@yuzie/mcp':
+      '@weslo/mcp':
         specifier: workspace:^
         version: link:../mcp
-      '@yuzie/sdk':
+      '@weslo/sdk':
         specifier: workspace:^
         version: link:../sdk
-      '@yuzie/server':
+      '@weslo/server':
         specifier: workspace:^
         version: link:../server
-      '@yuzie/store':
+      '@weslo/store':
         specifier: workspace:^
         version: link:../store
       commander:
@@ -185,13 +185,13 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.30.1
         version: 1.30.1(zod@4.6.5)
-      '@yuzie/core':
+      '@weslo/core':
         specifier: workspace:^
         version: link:../core
-      '@yuzie/git':
+      '@weslo/git':
         specifier: workspace:^
         version: link:../git
-      '@yuzie/sdk':
+      '@weslo/sdk':
         specifier: workspace:^
         version: link:../sdk
       zod:
@@ -213,7 +213,7 @@ importers:
 
   packages/sdk:
     dependencies:
-      '@yuzie/core':
+      '@weslo/core':
         specifier: workspace:^
         version: link:../core
       ws:
@@ -232,7 +232,7 @@ importers:
       '@vitest/coverage-v8':
         specifier: ^4.1.11
         version: 4.1.11(vitest@4.1.11)
-      '@yuzie/store':
+      '@weslo/store':
         specifier: workspace:^
         version: link:../store
       esbuild:
@@ -265,7 +265,7 @@ importers:
       '@prometheus-io/client':
         specifier: ^0.16.1
         version: 0.16.1
-      '@yuzie/core':
+      '@weslo/core':
         specifier: workspace:^
         version: link:../core
       drizzle-orm:
@@ -330,7 +330,7 @@ importers:
 
   packages/store:
     dependencies:
-      '@yuzie/core':
+      '@weslo/core':
         specifier: workspace:^
         version: link:../core
     devDependencies:
@@ -350,9 +350,9 @@ importers:
         specifier: ^4.1.11
         version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@22.20.4)(@vitest/coverage-v8@4.1.11)(jsdom@30.1.1)(vite@7.3.6(@types/node@22.20.4)(tsx@4.23.15)(yaml@2.9.1))
 
-  packages/yuzie:
+  packages/weslo:
     dependencies:
-      '@yuzie/cli':
+      '@weslo/cli':
         specifier: workspace:^
         version: link:../cli
 

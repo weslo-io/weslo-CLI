@@ -1,7 +1,7 @@
 /**
- * A Yuzie API that answers instantly with a fixed board (SPEC.md §18 Session 16).
+ * A Weslo API that answers instantly with a fixed board (SPEC.md §18 Session 16).
  *
- * The startup budget (`yuzie list --json` under 150 ms, §10.4) is about the
+ * The startup budget (`weslo list --json` under 150 ms, §10.4) is about the
  * CLI's own cost — starting Node, loading code, reading the cache, making its
  * requests — so it is measured against a server that costs nothing. Used by the
  * startup bench and by `bench/startup-budget.mjs` (hyperfine in CI).
@@ -10,7 +10,7 @@ import { mkdtempSync, realpathSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { rebalance } from '@yuzie/core'
+import { rebalance } from '@weslo/core'
 
 const BOARD_ID = '11111111-1111-4111-8111-111111111111'
 const T0 = '2026-08-19T09:00:00.000Z'
@@ -132,8 +132,8 @@ export async function startStub({ cards = 200 } = {}) {
 /** A HOME and a working directory for the CLI, pointed at the stub. */
 export function benchDirectories() {
   return {
-    home: realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-bench-home-'))),
-    cwd: realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-bench-cwd-'))),
+    home: realpathSync(mkdtempSync(join(tmpdir(), 'weslo-bench-home-'))),
+    cwd: realpathSync(mkdtempSync(join(tmpdir(), 'weslo-bench-cwd-'))),
   }
 }
 
@@ -141,10 +141,10 @@ export function benchEnv(baseUrl, home) {
   return {
     PATH: process.env.PATH,
     HOME: home,
-    YUZIE_SERVER: baseUrl,
-    YUZIE_TOKEN: TOKEN,
-    YUZIE_BOARD: SLUG,
-    YUZIE_KEYCHAIN: 'off',
+    WESLO_SERVER: baseUrl,
+    WESLO_TOKEN: TOKEN,
+    WESLO_BOARD: SLUG,
+    WESLO_KEYCHAIN: 'off',
     NO_COLOR: '1',
   }
 }

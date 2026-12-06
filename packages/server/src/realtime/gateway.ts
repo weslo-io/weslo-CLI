@@ -37,7 +37,7 @@ import {
   STREAM_PROTOCOL,
   type StreamCloseReason,
   type UserKind,
-} from '@yuzie/core'
+} from '@weslo/core'
 import type { FastifyBaseLogger, FastifyInstance, FastifyRequest } from 'fastify'
 import type { WebSocket } from 'ws'
 import { authenticate, type BoardAccess, resolveBoard } from '../auth/context.js'
@@ -199,7 +199,7 @@ export function createGateway(options: GatewayOptions): Gateway {
   sweeper.unref()
 
   function topicFor(boardId: string): string {
-    return `yuzie:board:${boardId}`
+    return `weslo:board:${boardId}`
   }
 
   // -------------------------------------------------------------------------
@@ -668,7 +668,7 @@ export function createGateway(options: GatewayOptions): Gateway {
     }
     const result = ClientFrameSchema.safeParse(parsed)
     if (!result.success) {
-      disconnect(connection, 'protocol_error', 'Not a yuzie.v1 client frame')
+      disconnect(connection, 'protocol_error', 'Not a weslo.v1 client frame')
       return
     }
 

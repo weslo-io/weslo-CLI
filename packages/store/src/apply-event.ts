@@ -2,12 +2,12 @@
  * Folding server events into the cache.
  *
  * The reducer is not reimplemented here. A minimal `BoardState` slice is read
- * out of the cache, `@yuzie/core`'s `applyEvent` decides what the new state is,
+ * out of the cache, `@weslo/core`'s `applyEvent` decides what the new state is,
  * and the difference is written back. That is what keeps the cached board and an
  * in-memory board identical: there is one set of semantics, in one place.
  */
-import { applyEvent, type Card, type EventEnvelope, initialState } from '@yuzie/core'
-import type { YuzieCache } from './types.js'
+import { applyEvent, type Card, type EventEnvelope, initialState } from '@weslo/core'
+import type { WesloCache } from './types.js'
 
 export type CacheChange = 'created' | 'updated' | 'deleted' | 'none'
 
@@ -35,7 +35,7 @@ function cardNumberOf(event: EventEnvelope): number | null {
  * is the realtime client's job (§12.2), not the cache's.
  */
 export function applyEventToCache(
-  cache: YuzieCache,
+  cache: WesloCache,
   boardSlug: string,
   event: EventEnvelope,
 ): ApplyResult {
@@ -72,7 +72,7 @@ export function applyEventToCache(
       }
     }
 
-    // The event log is mirrored locally so `yuzie activity` and the card Activity
+    // The event log is mirrored locally so `weslo activity` and the card Activity
     // panel stay projections over events, exactly as they are on the server (§12.3).
     cache.events.append(boardSlug, event)
     cache.sync.advance(boardSlug, next.seq)
@@ -83,7 +83,7 @@ export function applyEventToCache(
 
 /** Apply a batch in seq order, in one transaction. */
 export function applyEventsToCache(
-  cache: YuzieCache,
+  cache: WesloCache,
   boardSlug: string,
   events: readonly EventEnvelope[],
 ): ApplyResult[] {

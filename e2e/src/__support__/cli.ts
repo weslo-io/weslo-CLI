@@ -1,5 +1,5 @@
 /**
- * Drive the built `yuzie` binary as a separate process, the way a person or a
+ * Drive the built `weslo` binary as a separate process, the way a person or a
  * script does: real argv, real env, real stdin and stdout.
  */
 import { type ChildProcessWithoutNullStreams, execFileSync, spawn } from 'node:child_process'
@@ -24,16 +24,16 @@ export interface Machine {
 
 /** A fresh "computer": its own HOME, pointed at `server`, keychain off. */
 export function machine(server: string): Machine {
-  const home = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-home-')))
+  const home = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-home-')))
   return {
     home,
     env: {
       PATH: process.env.PATH,
       HOME: home,
-      YUZIE_SERVER: server,
+      WESLO_SERVER: server,
       // Never write to the developer's real keychain from a test.
-      YUZIE_KEYCHAIN: 'off',
-      YUZIE_NO_BROWSER: '1',
+      WESLO_KEYCHAIN: 'off',
+      WESLO_NO_BROWSER: '1',
       NO_COLOR: '1',
       LANG: 'en_US.UTF-8',
     },
@@ -42,7 +42,7 @@ export function machine(server: string): Machine {
 
 /** A git repository with an `origin` remote, on `main`. */
 export function repository(remote = 'git@github.com:acme/payments-api.git'): string {
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-repo-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-repo-')))
   const git = (...args: string[]) => execFileSync('git', args, { cwd: dir, stdio: 'ignore' })
   git('init', '-b', 'main')
   git('config', 'user.email', 'rahul@acme.dev')
@@ -110,7 +110,7 @@ export function start(
   }
 }
 
-export function yuzie(
+export function weslo(
   args: readonly string[],
   options: { cwd: string; env: NodeJS.ProcessEnv; input?: string },
 ): Promise<CliResult> {
@@ -118,13 +118,13 @@ export function yuzie(
 }
 
 /**
- * Put a `yuzie` on the machine's PATH that runs the built CLI — what the Git
- * hooks call (`command -v yuzie`), as an installed binary would be found.
+ * Put a `weslo` on the machine's PATH that runs the built CLI — what the Git
+ * hooks call (`command -v weslo`), as an installed binary would be found.
  */
-export function withYuzieOnPath(target: Machine): Machine {
+export function withWesloOnPath(target: Machine): Machine {
   const bin = join(target.home, 'bin')
   mkdirSync(bin, { recursive: true })
-  const shim = join(bin, 'yuzie')
+  const shim = join(bin, 'weslo')
   writeFileSync(shim, `#!/bin/sh\nexec "${process.execPath}" "${CLI}" "$@"\n`)
   chmodSync(shim, 0o755)
   return { ...target, env: { ...target.env, PATH: `${bin}:${target.env.PATH ?? ''}` } }

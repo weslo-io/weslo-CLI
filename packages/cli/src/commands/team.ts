@@ -2,8 +2,8 @@
  * Boards, columns and people (SPEC.md §7.2 "Boards", "Team & awareness"):
  * boards, columns, members, invite, who, activity, feed.
  */
-import { NotFoundError, type Role, RoleSchema, slugify } from '@yuzie/core'
-import { matchColumn } from '@yuzie/sdk'
+import { NotFoundError, type Role, RoleSchema, slugify } from '@weslo/core'
+import { matchColumn } from '@weslo/sdk'
 import type { Context } from '../context.js'
 import { parseDuration } from '../dates.js'
 import { UsageError } from '../exit.js'
@@ -45,7 +45,7 @@ export async function boardsList(context: Context): Promise<void> {
   const roles = new Map(me.memberships.map((m) => [m.boardSlug, m.role]))
   if (boards.length === 0) {
     context.output.line(
-      'No boards yet. Create one with `yuzie init` or `yuzie boards create <name>`.',
+      'No boards yet. Create one with `weslo init` or `weslo boards create <name>`.',
     )
   } else {
     context.output.line(
@@ -71,7 +71,7 @@ export async function boardsCreate(
 ): Promise<void> {
   const name = words.join(' ').trim()
   if (name.length === 0)
-    throw new UsageError('A board needs a name: `yuzie boards create "Payments API"`.')
+    throw new UsageError('A board needs a name: `weslo boards create "Payments API"`.')
   context.requireNetwork('Creating a board')
   const client = await context.client()
   const board = await client.boards.create({
@@ -91,7 +91,7 @@ async function openOther(context: Context, slug: string) {
 export async function boardsRename(context: Context, slug: string, words: string[]): Promise<void> {
   const name = words.join(' ').trim()
   if (name.length === 0)
-    throw new UsageError('`yuzie boards rename <slug> <name>` needs the new name.')
+    throw new UsageError('`weslo boards rename <slug> <name>` needs the new name.')
   const board = await openOther(context, slug)
   try {
     await board.boards.update({ name })
@@ -160,7 +160,7 @@ export async function columnsAdd(
   options: { after?: string },
 ): Promise<void> {
   const name = words.join(' ').trim()
-  if (name.length === 0) throw new UsageError('`yuzie columns add <name>` needs a name.')
+  if (name.length === 0) throw new UsageError('`weslo columns add <name>` needs a name.')
   context.requireNetwork('Adding a column')
   await withBoard(context, async (session) => {
     const after =
@@ -243,8 +243,8 @@ export async function invite(
 }
 
 /**
- * `yuzie share` (§6.1): how a teammate joins. The board and server are in the
- * committed `.yuzie/config.json`, so joining is: get invited, clone, sign in.
+ * `weslo share` (§6.1): how a teammate joins. The board and server are in the
+ * committed `.weslo/config.json`, so joining is: get invited, clone, sign in.
  */
 export async function share(context: Context): Promise<void> {
   const slug = await currentSlug(context)
@@ -253,12 +253,12 @@ export async function share(context: Context): Promise<void> {
   const remote = repo?.remote ?? null
   const steps = [
     ...(remote === null ? [] : [`git clone ${remote.url}`, `cd ${remote.name}`]),
-    'yuzie login',
-    'yuzie',
+    'weslo login',
+    'weslo',
   ]
   context.output.line(`Share ${context.output.paint('bold', slug)} with your team:`)
   context.output.line('')
-  context.output.line(`  1. Invite them:  yuzie invite <email or @handle>`)
+  context.output.line(`  1. Invite them:  weslo invite <email or @handle>`)
   context.output.line(
     remote === null
       ? '  2. They sign in and open the board, with this board in their config:'
@@ -270,8 +270,8 @@ export async function share(context: Context): Promise<void> {
     context.output.paint(
       'dim',
       remote === null
-        ? `Board ${slug} on ${server}. Commit .yuzie/config.json so teammates pick it up.`
-        : `.yuzie/config.json in the repo already points at ${slug} on ${server}.`,
+        ? `Board ${slug} on ${server}. Commit .weslo/config.json so teammates pick it up.`
+        : `.weslo/config.json in the repo already points at ${slug} on ${server}.`,
     ),
   )
   context.output.result(
@@ -320,7 +320,7 @@ export async function who(context: Context): Promise<void> {
 // ---------------------------------------------------------------------------
 
 /**
- * `yuzie activity` (§7.2, §18 Session 14): a projection over the event log,
+ * `weslo activity` (§7.2, §18 Session 14): a projection over the event log,
  * newest page first and oldest-first within a page, so the output is stable
  * and each page picks up exactly where the last one ended (`--before`).
  */
@@ -359,7 +359,7 @@ export async function activity(
     if (page.events.length === 0) context.output.line('No activity in that window.')
     if (page.next !== null) {
       const again = [
-        'yuzie activity',
+        'weslo activity',
         ...(options.card === undefined ? [] : [`--card ${options.card}`]),
         ...(options.author === undefined ? [] : [`--author ${options.author}`]),
         ...(options.since === undefined ? [] : [`--since ${options.since}`]),
@@ -377,7 +377,7 @@ export async function activity(
 }
 
 /**
- * `yuzie feed` (§7.2, §13.5): one line per event as it happens, until
+ * `weslo feed` (§7.2, §13.5): one line per event as it happens, until
  * interrupted. Under `--json`, one Event document per line.
  */
 export async function feed(context: Context): Promise<number> {

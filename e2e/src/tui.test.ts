@@ -5,7 +5,7 @@
 import { mkdtempSync, realpathSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { createClient } from '@yuzie/sdk'
+import { createClient } from '@weslo/sdk'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { machine } from './__support__/cli.js'
 import { startTui, type Tui } from './__support__/tty.js'
@@ -48,10 +48,10 @@ let cwd: string
 
 function open(args: string[] = []): Tui {
   home ??= machine(world.baseUrl)
-  cwd ??= realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-tui-')))
+  cwd ??= realpathSync(mkdtempSync(join(tmpdir(), 'weslo-tui-')))
   tui = startTui({
     cwd,
-    env: { ...home.env, YUZIE_TOKEN: rahul.token, YUZIE_BOARD: slug },
+    env: { ...home.env, WESLO_TOKEN: rahul.token, WESLO_BOARD: slug },
     args,
     cols: 100,
     rows: 24,
@@ -75,19 +75,19 @@ describe('start-up', () => {
     await new Promise((resolve) => setTimeout(resolve, 1_500))
 
     const screen = tui.screen()
-    expect(screen[0]).toMatch(/^┌ yuzie · /)
+    expect(screen[0]).toMatch(/^┌ weslo · /)
     expect(screen.at(-1)).toMatch(/^└─+┘$/)
     // …and the keys were acted on: `l` then `d` (done) queued offline.
     await tui.waitFor('⚠ offline · 1 queued', 'the queued write')
   })
 
-  it('c claims the selected card, through yuzie claim itself', async () => {
+  it('c claims the selected card, through weslo claim itself', async () => {
     const tui = open()
     await tui.waitFor('synced', 'synced')
     await tui.press('c')
     // Not in a repository here, so no branch — but assigned and moved to Doing.
     await tui.waitFor('Claiming #1', 'the claim starting')
-    // A separate `yuzie claim` process does the work; give it room on a busy machine.
+    // A separate `weslo claim` process does the work; give it room on a busy machine.
     await tui.waitFor('Claimed #1', 'the claim toast', 30_000)
     await tui.waitFor((screen) => /DOING \(2\)/.test(screen), 'the card in Doing')
   })

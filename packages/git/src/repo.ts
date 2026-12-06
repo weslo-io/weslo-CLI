@@ -143,8 +143,8 @@ export async function currentBranch(root: string): Promise<string | null> {
 
 /**
  * Paths with uncommitted changes, untracked files included (§9.3, §9.4) —
- * never Yuzie's own `.yuzie/cache/`, which is ours, not someone's work, even in
- * a checkout where `yuzie init` has not gitignored it.
+ * never Weslo's own `.weslo/cache/`, which is ours, not someone's work, even in
+ * a checkout where `weslo init` has not gitignored it.
  */
 export async function dirtyFiles(root: string): Promise<string[]> {
   // -z: NUL-separated and untrimmed, so ` M file` keeps its columns and odd
@@ -158,7 +158,7 @@ export async function dirtyFiles(root: string): Promise<string[]> {
       '--untracked-files=normal',
       '--',
       '.',
-      ':(exclude).yuzie/cache',
+      ':(exclude).weslo/cache',
     ],
     { trim: false },
   )

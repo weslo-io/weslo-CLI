@@ -9,7 +9,7 @@
  * Column widths come from that sample. A wider terminal gives the extra room to
  * TITLE (then BRANCH); a narrower one takes it from TITLE first.
  */
-import type { Card, Column, Presence } from '@yuzie/core'
+import type { Card, Column, Presence } from '@weslo/core'
 import { pad, plural, priorityLabel, shortAge, shortDate, truncate } from './text.js'
 
 export type Paint = (
@@ -115,7 +115,7 @@ export function renderCardList(cards: readonly Card[], context: ListContext): st
   const queued = [...(context.queued ?? [])].length
   lines.push('', `${plural(cards.length, 'card')} · ${online}${context.status}`)
   if (queued > 0)
-    lines.push(paint('dim', '◌ changed here, not on the server yet — `yuzie sync` sends it'))
+    lines.push(paint('dim', '◌ changed here, not on the server yet — `weslo sync` sends it'))
   return `${lines.join('\n')}\n`
 }
 
@@ -130,7 +130,7 @@ export interface DetailContext {
   readonly agents?: ReadonlySet<string>
 }
 
-/** `yuzie card <id>` — everything about one card, read-only (§7.2, §6.6). */
+/** `weslo card <id>` — everything about one card, read-only (§7.2, §6.6). */
 export function renderCardDetail(card: Card, context: DetailContext): string {
   const paint = context.paint ?? plain
   const label = (name: string) => paint('dim', pad(name, 8))

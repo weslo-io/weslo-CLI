@@ -26,9 +26,9 @@ let latest = '99.0.0'
 
 beforeAll(async () => {
   registry = createServer((request, response) => {
-    if (request.url === '/@yuzie%2Fcli/latest') {
+    if (request.url === '/@weslo%2Fcli/latest') {
       response.setHeader('content-type', 'application/json')
-      response.end(JSON.stringify({ name: '@yuzie/cli', version: latest }))
+      response.end(JSON.stringify({ name: '@weslo/cli', version: latest }))
     } else {
       response.statusCode = 404
       response.end('{}')
@@ -40,7 +40,7 @@ beforeAll(async () => {
 
 afterAll(() => new Promise<void>((resolve) => registry.close(() => resolve())))
 
-const freshHome = () => realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-update-')))
+const freshHome = () => realpathSync(mkdtempSync(join(tmpdir(), 'weslo-update-')))
 
 describe('versions (§18 Session 17)', () => {
   it('compares semver, prereleases before their release', () => {
@@ -53,20 +53,20 @@ describe('versions (§18 Session 17)', () => {
   })
 
   it('asks the configured registry, and says null when it cannot', async () => {
-    expect(await latestVersion({ YUZIE_REGISTRY_URL: url })).toBe(latest)
-    expect(await latestVersion({ YUZIE_REGISTRY_URL: `${url}/nowhere` })).toBe(null)
-    expect(await latestVersion({ YUZIE_REGISTRY_URL: 'http://127.0.0.1:1' }, 500)).toBe(null)
+    expect(await latestVersion({ WESLO_REGISTRY_URL: url })).toBe(latest)
+    expect(await latestVersion({ WESLO_REGISTRY_URL: `${url}/nowhere` })).toBe(null)
+    expect(await latestVersion({ WESLO_REGISTRY_URL: 'http://127.0.0.1:1' }, 500)).toBe(null)
   })
 
   it('knows how it was installed', () => {
-    expect(installer('/home/a/.npm/_npx/abc/node_modules/yuzie/bin.js')).toBe('npx')
+    expect(installer('/home/a/.npm/_npx/abc/node_modules/weslo/bin.js')).toBe('npx')
     expect(installer('/home/a/.local/share/pnpm/global/5/node_modules/.pnpm/x/index.js')).toBe(
       'pnpm',
     )
-    expect(installer('/home/a/.bun/install/global/node_modules/yuzie/bin.js')).toBe('bun')
-    expect(installer('/usr/local/lib/node_modules/@yuzie/cli/dist/index.js')).toBe('npm')
+    expect(installer('/home/a/.bun/install/global/node_modules/weslo/bin.js')).toBe('bun')
+    expect(installer('/usr/local/lib/node_modules/@weslo/cli/dist/index.js')).toBe('npm')
     expect(upgradeCommand('npx')).toBe(null)
-    expect(upgradeCommand('npm')).toEqual(['npm', 'install', '--global', '@yuzie/cli@latest'])
+    expect(upgradeCommand('npm')).toEqual(['npm', 'install', '--global', '@weslo/cli@latest'])
   })
 })
 
@@ -74,7 +74,7 @@ describe('the daily check and nudge', () => {
   it('stays quiet under CI, --json, --quiet, the env switch and the config switch', () => {
     expect(checksAllowed({}, {})).toBe(true)
     expect(checksAllowed({ CI: 'true' }, {})).toBe(false)
-    expect(checksAllowed({ YUZIE_NO_UPDATE_CHECK: '1' }, {})).toBe(false)
+    expect(checksAllowed({ WESLO_NO_UPDATE_CHECK: '1' }, {})).toBe(false)
     expect(checksAllowed({ NO_UPDATE_NOTIFIER: '1' }, {})).toBe(false)
     expect(checksAllowed({}, { json: true })).toBe(false)
     expect(checksAllowed({}, { quiet: true })).toBe(false)
@@ -84,12 +84,12 @@ describe('the daily check and nudge', () => {
   it('remembers what the registry said, and nudges at most once a day', async () => {
     const home = freshHome()
     const now = Date.now()
-    await updateCheck(home, { YUZIE_REGISTRY_URL: url }, now)
+    await updateCheck(home, { WESLO_REGISTRY_URL: url }, now)
     expect(readState(home)).toMatchObject({ checkedAt: now, latest })
 
     const launch = { execPath: process.execPath, script: undefined }
     const line = afterCommand(home, {}, launch, now + 1)
-    expect(line).toContain(`yuzie ${latest} is available (you have ${VERSION})`)
+    expect(line).toContain(`weslo ${latest} is available (you have ${VERSION})`)
     expect(afterCommand(home, {}, launch, now + 2)).toBe(null)
     expect(afterCommand(home, {}, launch, now + DAY_MS + 2)).toContain(latest)
   })
@@ -98,14 +98,14 @@ describe('the daily check and nudge', () => {
     const home = freshHome()
     latest = VERSION
     try {
-      await updateCheck(home, { YUZIE_REGISTRY_URL: url })
+      await updateCheck(home, { WESLO_REGISTRY_URL: url })
       expect(afterCommand(home, {}, { execPath: process.execPath, script: undefined })).toBe(null)
     } finally {
       latest = '99.0.0'
     }
   })
 
-  it('`yuzie __update-check` writes the state and prints nothing', async () => {
+  it('`weslo __update-check` writes the state and prints nothing', async () => {
     const home = freshHome()
     const stdout = new PassThrough()
     let text = ''
@@ -116,7 +116,7 @@ describe('the daily check and nudge', () => {
       stdout,
       stderr: stdout,
       stdin: new PassThrough(),
-      env: { HOME: home, YUZIE_REGISTRY_URL: url },
+      env: { HOME: home, WESLO_REGISTRY_URL: url },
       cwd: home,
     })
     expect(code).toBe(0)
@@ -125,7 +125,7 @@ describe('the daily check and nudge', () => {
   })
 })
 
-describe('yuzie upgrade', () => {
+describe('weslo upgrade', () => {
   it('--dry-run says what it would run, and runs nothing', async () => {
     const home = freshHome()
     const stdout = new PassThrough()
@@ -137,7 +137,7 @@ describe('yuzie upgrade', () => {
       stdout,
       stderr: new PassThrough(),
       stdin: new PassThrough(),
-      env: { HOME: home, YUZIE_REGISTRY_URL: url, NO_COLOR: '1' },
+      env: { HOME: home, WESLO_REGISTRY_URL: url, NO_COLOR: '1' },
       cwd: home,
     })
     expect(code).toBe(0)
@@ -156,12 +156,12 @@ describe('yuzie upgrade', () => {
       stdout: new PassThrough(),
       stderr,
       stdin: new PassThrough(),
-      env: { HOME: home, YUZIE_REGISTRY_URL: `${url}/nowhere`, NO_COLOR: '1' },
+      env: { HOME: home, WESLO_REGISTRY_URL: `${url}/nowhere`, NO_COLOR: '1' },
       cwd: home,
     })
     expect(code).toBe(7)
     expect(text).toBe(
-      '✗ Could not find the latest @yuzie/cli on the npm registry. Check the connection to the registry (YUZIE_REGISTRY_URL), then try again.\n',
+      '✗ Could not find the latest @weslo/cli on the npm registry. Check the connection to the registry (WESLO_REGISTRY_URL), then try again.\n',
     )
   })
 })

@@ -3,7 +3,7 @@
  *
  * Vitest executes TypeScript in-process; a child that must be SIGKILLed, or that
  * must resolve modules from somewhere else entirely, cannot. So the package is
- * compiled once into `.crash-test/` (inside the package, so `@yuzie/core` and
+ * compiled once into `.crash-test/` (inside the package, so `@weslo/core` and
  * `better-sqlite3` still resolve the way they would for a real dependant) and
  * the suites spawn plain `node` against it.
  *

@@ -1,7 +1,7 @@
 /**
  * The event catalogue (SPEC.md §12.3) as a discriminated union.
  *
- * Everything except presence is persisted, which is why `yuzie activity` and the
+ * Everything except presence is persisted, which is why `weslo activity` and the
  * card Activity panel are projections over this union rather than a second audit
  * log. `seq` is strictly monotonic per board and is the entire basis of sync.
  */
@@ -301,7 +301,7 @@ export const EventsReplayResponseSchema = z.object({
 export type EventsReplayResponse = z.infer<typeof EventsReplayResponseSchema>
 
 /**
- * `yuzie activity` (§18 Session 14): the log read backwards, a page at a time,
+ * `weslo activity` (§18 Session 14): the log read backwards, a page at a time,
  * narrowed to a card, an author or a window. Each page is in `seq` order; pass
  * `next` as `before` for the page before it.
  */

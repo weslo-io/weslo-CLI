@@ -14,7 +14,7 @@ describe('findRepoRoot', () => {
   let root: string
 
   beforeAll(() => {
-    root = mkdtempSync(join(tmpdir(), 'yuzie-repo-'))
+    root = mkdtempSync(join(tmpdir(), 'weslo-repo-'))
     mkdirSync(join(root, 'repo', 'packages', 'api', 'src'), { recursive: true })
     mkdirSync(join(root, 'repo', '.git'))
     mkdirSync(join(root, 'not-a-repo', 'deep'), { recursive: true })
@@ -60,7 +60,7 @@ describe('resolveCacheLocation', () => {
   let root: string
 
   beforeAll(() => {
-    root = mkdtempSync(join(tmpdir(), 'yuzie-loc-'))
+    root = mkdtempSync(join(tmpdir(), 'weslo-loc-'))
     mkdirSync(join(root, 'repo', 'src'), { recursive: true })
     mkdirSync(join(root, 'repo', '.git'))
     mkdirSync(join(root, 'elsewhere'), { recursive: true })
@@ -77,7 +77,7 @@ describe('resolveCacheLocation', () => {
       env: {},
     })
     expect(location.scope).toBe('repo')
-    expect(location.path).toBe(join(root, 'repo', '.yuzie', 'cache', REPO_CACHE_FILE))
+    expect(location.path).toBe(join(root, 'repo', '.weslo', 'cache', REPO_CACHE_FILE))
   })
 
   it('falls back to the home directory outside a repo', () => {
@@ -88,7 +88,7 @@ describe('resolveCacheLocation', () => {
       env: {},
     })
     expect(location.scope).toBe('home')
-    expect(location.path).toBe(join(root, 'home', '.yuzie', 'cache', 'payments-api.db'))
+    expect(location.path).toBe(join(root, 'home', '.weslo', 'cache', 'payments-api.db'))
   })
 
   it('honours an explicit override ahead of everything else', () => {
@@ -114,7 +114,7 @@ describe('resolveCacheLocation', () => {
   it('falls back to the real process and home when nothing is injected', () => {
     const location = resolveCacheLocation({ boardSlug: 'payments-api' })
     expect(location.path.startsWith('/')).toBe(true)
-    expect(location.path.includes('.yuzie')).toBe(true)
+    expect(location.path.includes('.weslo')).toBe(true)
   })
 
   it('always reports an absolute directory', () => {

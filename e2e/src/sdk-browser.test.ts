@@ -9,7 +9,7 @@
  * and `WebSocket` is the window's. It then talks to a real server.
  */
 import { readFileSync } from 'node:fs'
-import type * as SdkModule from '@yuzie/sdk'
+import type * as SdkModule from '@weslo/sdk'
 import { JSDOM } from 'jsdom'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createBoard, eventually, signIn, startWorld, type World } from './__support__/world.js'
@@ -25,18 +25,18 @@ beforeAll(async () => {
   const bundle = process.env.SDK_BROWSER_BUNDLE
   if (bundle === undefined) throw new Error('SDK_BROWSER_BUNDLE is not set; see global-setup.ts')
 
-  dom = new JSDOM('<!doctype html><title>yuzie</title>', {
+  dom = new JSDOM('<!doctype html><title>weslo</title>', {
     url: 'http://localhost/',
     runScripts: 'dangerously',
   })
-  const window = dom.window as unknown as { fetch: typeof fetch; YuzieSDK: Sdk }
+  const window = dom.window as unknown as { fetch: typeof fetch; WesloSDK: Sdk }
   // Every browser has fetch; jsdom does not implement it, so it is supplied.
   window.fetch = fetch
   // Loaded the way a page loads it: a <script> element, run in the window's context.
   const script = dom.window.document.createElement('script')
   script.textContent = readFileSync(bundle, 'utf8')
   dom.window.document.head.appendChild(script)
-  sdk = window.YuzieSDK
+  sdk = window.WesloSDK
 })
 
 afterAll(async () => {
@@ -49,7 +49,7 @@ describe('the SDK in a browser-like environment', () => {
     expect(dom.window.eval('typeof process')).toBe('undefined')
     expect(dom.window.eval('typeof require')).toBe('undefined')
     expect(dom.window.eval('typeof WebSocket')).toBe('function')
-    expect(typeof sdk.Yuzie.connect).toBe('function')
+    expect(typeof sdk.Weslo.connect).toBe('function')
   })
 
   it('connects, writes, and receives another client’s write live', async () => {
@@ -57,13 +57,13 @@ describe('the SDK in a browser-like environment', () => {
     const bob = await signIn(world.baseUrl)
     const slug = await createBoard(world.baseUrl, alice, [bob])
 
-    const board = await sdk.Yuzie.connect(slug, { baseUrl: world.baseUrl, token: alice.token })
+    const board = await sdk.Weslo.connect(slug, { baseUrl: world.baseUrl, token: alice.token })
     try {
       expect(board.status).toBe('live')
       const created = await board.cards.create({ title: 'From the browser' })
       expect(board.state.cards[created.number]?.title).toBe('From the browser')
 
-      const other = await sdk.Yuzie.connect(slug, {
+      const other = await sdk.Weslo.connect(slug, {
         baseUrl: world.baseUrl,
         token: bob.token,
         realtime: false,

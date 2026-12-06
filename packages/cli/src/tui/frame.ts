@@ -6,7 +6,7 @@
  * exactly `height` lines, each exactly `width` characters wide before escapes,
  * so the terminal never wraps or shears whatever size it is.
  */
-import type { Card, Presence } from '@yuzie/core'
+import type { Card, Presence } from '@weslo/core'
 import { shortAge } from '../render/text.js'
 import { cardBody } from './card.js'
 import {
@@ -173,7 +173,7 @@ function header(
   view: BoardView,
   width: number,
   theme: Theme,
-  title: Line = [seg('yuzie', 'title'), seg(` · ${view.slug} `)],
+  title: Line = [seg('weslo', 'title'), seg(` · ${view.slug} `)],
   extra: Line = [],
 ): Line {
   const g = theme.glyphs
@@ -791,7 +791,7 @@ export function frameLines(view: BoardView, nav: NavState, theme: Theme): Line[]
 
   if (isTooSmall(width, height)) {
     const notice = fitLine(
-      [seg(`yuzie needs at least 30×12 (this is ${width}×${height})`)],
+      [seg(`weslo needs at least 30×12 (this is ${width}×${height})`)],
       width,
       g.ellipsis,
     )
@@ -821,7 +821,7 @@ export function frameLines(view: BoardView, nav: NavState, theme: Theme): Line[]
         [
           [seg('No cards yet.', 'title')],
           [],
-          [seg('Create the first one: '), seg('yuzie add "Your first card"', 'accent')],
+          [seg('Create the first one: '), seg('weslo add "Your first card"', 'accent')],
           [seg('or press ', 'dim'), seg('n', 'accent'), seg(' here.', 'dim')],
         ],
         bodyRows,

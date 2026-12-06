@@ -1,9 +1,9 @@
 {
-  "name": "@yuzie/sdk",
+  "name": "@weslo/sdk",
   "version": "0.1.0",
-  "description": "Typed programmatic client for the Yuzie API — HTTP, realtime, and offline queue.",
+  "description": "Typed programmatic client for the Weslo API — HTTP, realtime, and offline queue.",
   "keywords": [
-    "yuzie",
+    "weslo",
     "kanban",
     "sdk",
     "client",
@@ -70,7 +70,7 @@
     "@types/node": "^22.10.0",
     "@types/ws": "^8.18.1",
     "@vitest/coverage-v8": "^4.1.11",
-    "@yuzie/store": "workspace:^",
+    "@weslo/store": "workspace:^",
     "esbuild": "^0.28.2",
     "jsdom": "^30.1.1",
     "tsd": "^0.33.0",
@@ -83,7 +83,7 @@
     "provenance": true
   },
   "dependencies": {
-    "@yuzie/core": "workspace:^",
+    "@weslo/core": "workspace:^",
     "ws": "^8.21.3",
     "zod": "^4.6.5"
   },
@@ -92,11 +92,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ApurvChoudhary18/Yuzzie.git",
+    "url": "git+https://github.com/weslo-io/weslo-CLI.git",
     "directory": "packages/sdk"
   },
-  "homepage": "https://github.com/ApurvChoudhary18/Yuzzie#readme",
+  "homepage": "https://github.com/weslo-io/weslo-CLI#readme",
   "bugs": {
-    "url": "https://github.com/ApurvChoudhary18/Yuzzie/issues"
+    "url": "https://github.com/weslo-io/weslo-CLI/issues"
   }
 }

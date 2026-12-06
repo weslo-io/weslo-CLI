@@ -116,14 +116,14 @@ export function loadConfig(
     databaseUrl: env.DATABASE_URL,
     host: env.HOST,
     port: optionalInt(env.PORT),
-    publicUrl: env.YUZIE_PUBLIC_URL,
-    signupMode: env.YUZIE_SIGNUP as ServerConfigInput['signupMode'],
+    publicUrl: env.WESLO_PUBLIC_URL,
+    signupMode: env.WESLO_SIGNUP as ServerConfigInput['signupMode'],
     logLevel: env.LOG_LEVEL as ServerConfigInput['logLevel'],
     redisUrl: env.REDIS_URL,
-    githubClientId: env.YUZIE_GITHUB_CLIENT_ID,
-    githubClientSecret: env.YUZIE_GITHUB_CLIENT_SECRET,
-    githubUrl: env.YUZIE_GITHUB_URL,
-    githubApiUrl: env.YUZIE_GITHUB_API_URL,
+    githubClientId: env.WESLO_GITHUB_CLIENT_ID,
+    githubClientSecret: env.WESLO_GITHUB_CLIENT_SECRET,
+    githubUrl: env.WESLO_GITHUB_URL,
+    githubApiUrl: env.WESLO_GITHUB_API_URL,
   }
 
   const merged: Record<string, unknown> = {}
@@ -146,7 +146,7 @@ export function loadConfig(
     (parsed.data.githubClientId === undefined) !== (parsed.data.githubClientSecret === undefined)
   ) {
     throw new Error(
-      'Invalid server configuration:\n  GitHub sign-in needs both YUZIE_GITHUB_CLIENT_ID and YUZIE_GITHUB_CLIENT_SECRET.',
+      'Invalid server configuration:\n  GitHub sign-in needs both WESLO_GITHUB_CLIENT_ID and WESLO_GITHUB_CLIENT_SECRET.',
     )
   }
   if (!parsed.success) {

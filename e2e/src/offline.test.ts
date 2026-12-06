@@ -8,13 +8,13 @@
  *     three attempts, reported, and does not hold up the rest;
  *   - two clients edit the same card offline: one wins, the other is told
  *     exactly what happened;
- *   - `yuzie list` with the server down, labelled as cached with its age.
+ *   - `weslo list` with the server down, labelled as cached with its age.
  */
 import { mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { type Card, type OutputKind, parseOutput } from '@yuzie/core'
-import { createClient } from '@yuzie/sdk'
+import { type Card, type OutputKind, parseOutput } from '@weslo/core'
+import { createClient } from '@weslo/sdk'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import {
   type CliResult,
@@ -22,7 +22,7 @@ import {
   machine,
   repository,
   start,
-  yuzie,
+  weslo,
 } from './__support__/cli.js'
 import { Link, startWorld, unique, type World } from './__support__/world.js'
 
@@ -57,7 +57,7 @@ function run(
   options: { cwd?: string; env?: NodeJS.ProcessEnv; as?: Machine } = {},
 ): Promise<CliResult> {
   const who = options.as ?? rahul
-  return yuzie(args, { cwd: options.cwd ?? repo, env: { ...who.env, ...options.env } })
+  return weslo(args, { cwd: options.cwd ?? repo, env: { ...who.env, ...options.env } })
 }
 
 async function timed(args: string[]): Promise<CliResult & { ms: number }> {
@@ -98,10 +98,10 @@ beforeAll(async () => {
   const init = await run(['init', '--yes'])
   if (init.code !== 0) throw new Error(`init failed: ${init.stdout}${init.stderr}`)
   slug = (
-    JSON.parse(readFileSync(join(repo, '.yuzie', 'config.json'), 'utf8')) as { board: string }
+    JSON.parse(readFileSync(join(repo, '.weslo', 'config.json'), 'utf8')) as { board: string }
   ).board
   const credentials = JSON.parse(
-    readFileSync(join(rahul.home, '.yuzie', 'credentials'), 'utf8'),
+    readFileSync(join(rahul.home, '.weslo', 'credentials'), 'utf8'),
   ) as {
     servers: Record<string, { token: string }>
   }
@@ -247,11 +247,11 @@ describe('two clients, one card, both offline (§18 Session 13)', () => {
 
     // Priya, on her own machine, with her own cache, signed in and caught up.
     const priya = machine(world.baseUrl)
-    const priyaDir = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-priya-')))
+    const priyaDir = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-priya-')))
     cleanup.push(priya.home, priyaDir)
     await signInAs(priya, priyaDir, 'priya')
     await run(['invite', '@priya'])
-    const env = { YUZIE_BOARD: slug }
+    const env = { WESLO_BOARD: slug }
     expect((await run(['list'], { as: priya, cwd: priyaDir, env })).code).toBe(0)
 
     // Both change the priority while offline.
@@ -286,7 +286,7 @@ describe('two clients, one card, both offline (§18 Session 13)', () => {
 })
 
 describe('reads with the server down (§18 Session 13)', () => {
-  it('yuzie list works, and says the data is cached and how old it is', async () => {
+  it('weslo list works, and says the data is cached and how old it is', async () => {
     await run(['add', 'Visible offline'])
     await run(['list'])
     for (const down of [() => link.cut(), () => link.blackhole()]) {

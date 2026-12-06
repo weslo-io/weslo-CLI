@@ -12,7 +12,7 @@ import type { Pool } from 'pg'
 
 export type Dialect = 'postgres' | 'sqlite'
 
-export const MIGRATIONS_TABLE = '_yuzie_migrations'
+export const MIGRATIONS_TABLE = '_weslo_migrations'
 
 export interface MigrationFile {
   readonly version: number

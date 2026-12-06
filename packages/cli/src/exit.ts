@@ -1,7 +1,7 @@
 /**
  * Exit codes (SPEC.md §7.4), decided in exactly one place.
  *
- * Every failure is either a `BoardError` from `@yuzie/core` — which already
+ * Every failure is either a `BoardError` from `@weslo/core` — which already
  * knows its exit code — or a {@link UsageError}. Anything else is a bug, and
  * exits 1.
  */
@@ -13,7 +13,7 @@ import {
   EXIT_USAGE,
   isBoardError,
   OfflineError,
-} from '@yuzie/core'
+} from '@weslo/core'
 
 export { EXIT_INTERRUPTED, EXIT_OK, EXIT_RUNTIME, EXIT_USAGE }
 
@@ -24,7 +24,7 @@ export class UsageError extends Error {
   readonly code = 'validation_failed'
   constructor(
     message: string,
-    readonly fix = 'Run `yuzie --help`.',
+    readonly fix = 'Run `weslo --help`.',
   ) {
     super(message)
     this.name = 'UsageError'
@@ -57,7 +57,7 @@ export function fixFor(error: unknown): string | undefined {
     error instanceof OfflineError &&
     /Cannot reach https?:\/\/(localhost|127\.0\.0\.1)[:/]/.test(error.message)
   )
-    return 'Start a server with `yuzie serve`, or set YUZIE_SERVER to your team’s server.'
+    return 'Start a server with `weslo serve`, or set WESLO_SERVER to your team’s server.'
   if (error instanceof BoardError) return error.suggestedFix
   if (error instanceof UsageError) return error.fix
   if (error instanceof RuntimeError) return error.fix

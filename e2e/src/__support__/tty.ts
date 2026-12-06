@@ -1,5 +1,5 @@
 /**
- * The real `yuzie` TUI in a real pseudo-terminal, read back as a screen.
+ * The real `weslo` TUI in a real pseudo-terminal, read back as a screen.
  *
  * A few lines of Python's `pty` give the binary a terminal of a fixed size, so
  * Ink gets raw-mode input exactly as in a person's terminal; a headless xterm

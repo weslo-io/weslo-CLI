@@ -20,21 +20,21 @@ async function bundleSdkForBrowser(): Promise<string> {
   // The workspace link to the built SDK. (Its `exports` map offers only `import`,
   // and vitest rewrites `import.meta`, so neither resolver is available here.)
   const entry = fileURLToPath(
-    new URL('../../node_modules/@yuzie/sdk/dist/index.js', import.meta.url),
+    new URL('../../node_modules/@weslo/sdk/dist/index.js', import.meta.url),
   )
   const bundle = await build({
     entryPoints: [entry],
     bundle: true,
     platform: 'browser',
-    // A classic script exposing `YuzieSDK`, so it can be evaluated inside a jsdom
+    // A classic script exposing `WesloSDK`, so it can be evaluated inside a jsdom
     // window's own context, where Node's globals do not exist.
     format: 'iife',
-    globalName: 'YuzieSDK',
+    globalName: 'WesloSDK',
     write: false,
     logLevel: 'silent',
   })
   // Inside the package, because vite refuses to load modules from outside it.
-  workspace = fileURLToPath(new URL('../../node_modules/.cache/yuzie-browser/', import.meta.url))
+  workspace = fileURLToPath(new URL('../../node_modules/.cache/weslo-browser/', import.meta.url))
   mkdirSync(workspace, { recursive: true })
   const file = join(workspace, 'sdk.browser.js')
   writeFileSync(file, bundle.outputFiles[0]?.text ?? '')
@@ -43,11 +43,11 @@ async function bundleSdkForBrowser(): Promise<string> {
 
 export async function setup(): Promise<void> {
   // Against a server someone else runs (self-hosted.test.ts): no database of our own.
-  if (process.env.YUZIE_E2E_SERVER !== undefined) return
+  if (process.env.WESLO_E2E_SERVER !== undefined) return
   container = await new PostgreSqlContainer('postgres:16-alpine')
-    .withDatabase('yuzie')
-    .withUsername('yuzie')
-    .withPassword('yuzie')
+    .withDatabase('weslo')
+    .withUsername('weslo')
+    .withPassword('weslo')
     .start()
   process.env.TEST_DATABASE_URL = container.getConnectionUri()
   process.env.SDK_BROWSER_BUNDLE = await bundleSdkForBrowser()

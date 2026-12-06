@@ -3,11 +3,11 @@
  * `claim` assigns you even when the server cannot be reached; §9.6 rule 4
  * finds "your" in-progress card from a git hook without a network call).
  *
- * `~/.yuzie/identity.json` holds handles only — never a token.
+ * `~/.weslo/identity.json` holds handles only — never a token.
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { serverKey } from '@yuzie/sdk/node'
+import { serverKey } from '@weslo/sdk/node'
 
 interface IdentityFile {
   readonly version: 1
@@ -15,7 +15,7 @@ interface IdentityFile {
 }
 
 export function identityPath(home: string): string {
-  return join(home, '.yuzie', 'identity.json')
+  return join(home, '.weslo', 'identity.json')
 }
 
 async function read(home: string): Promise<IdentityFile> {

@@ -3,12 +3,12 @@
  *
  * Presence is transient: it is never written to the event log and a restart
  * forgets it. Entries are kept per *connection*, because one person may have the
- * TUI open and a `yuzie watch` running, and are merged per *handle* when shown,
+ * TUI open and a `weslo watch` running, and are merged per *handle* when shown,
  * so they appear once with whatever they are most engaged in.
  *
  * Time is passed in rather than read, so expiry can be tested to the second.
  */
-import type { ClientPresenceFrame, Presence, PresenceState, UserKind } from '@yuzie/core'
+import type { ClientPresenceFrame, Presence, PresenceState, UserKind } from '@weslo/core'
 
 export interface PresenceUser {
   readonly handle: string

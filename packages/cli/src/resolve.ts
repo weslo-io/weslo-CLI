@@ -6,7 +6,7 @@
  * One match is used; several prompt for a choice — or, under `--json`/`--yes`
  * where nobody can answer, exit 4 listing the candidates.
  */
-import { type BoardState, type Card, NotFoundError } from '@yuzie/core'
+import { type BoardState, type Card, NotFoundError } from '@weslo/core'
 import type { Prompter } from './prompt.js'
 
 export interface Resolver {

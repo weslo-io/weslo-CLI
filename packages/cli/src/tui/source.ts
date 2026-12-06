@@ -6,8 +6,8 @@
  * them at most once per frame, 20 times a second (§18 Session 10). Keys never
  * wait on this — navigation lives in the reducer and repaints at once.
  */
-import type { EventEnvelope } from '@yuzie/core'
-import type { Board } from '@yuzie/sdk'
+import type { EventEnvelope } from '@weslo/core'
+import type { Board } from '@weslo/sdk'
 import { actor, describeEvent } from '../render/events.js'
 import type { BoardSource } from './App.js'
 import { ACTIVITY_LIMIT } from './card.js'
@@ -154,7 +154,7 @@ export class SdkSource implements BoardSource {
   private notifyOs(title: string, message: string): void {
     if (this.notify === null) return
     try {
-      this.notify(`yuzie · ${this.slug} ${title}`, message)
+      this.notify(`weslo · ${this.slug} ${title}`, message)
     } catch {
       // A missing or broken notifier never disturbs the board.
     }

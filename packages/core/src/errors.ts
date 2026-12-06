@@ -56,22 +56,22 @@ interface CodeFacts {
 }
 
 const CODE_TABLE: Readonly<Record<ErrorCode, CodeFacts>> = {
-  unauthenticated: { status: 401, exitCode: EXIT_UNAUTHENTICATED, fix: 'Run `yuzie login`.' },
+  unauthenticated: { status: 401, exitCode: EXIT_UNAUTHENTICATED, fix: 'Run `weslo login`.' },
   forbidden: { status: 403, exitCode: EXIT_FORBIDDEN, fix: 'Ask a board owner for access.' },
   card_not_found: {
     status: 404,
     exitCode: EXIT_NOT_FOUND,
-    fix: 'Run `yuzie list` to see card ids.',
+    fix: 'Run `weslo list` to see card ids.',
   },
   board_not_found: {
     status: 404,
     exitCode: EXIT_NOT_FOUND,
-    fix: 'Run `yuzie boards` to see your boards.',
+    fix: 'Run `weslo boards` to see your boards.',
   },
   column_not_found: {
     status: 404,
     exitCode: EXIT_NOT_FOUND,
-    fix: 'Run `yuzie columns` to see column names.',
+    fix: 'Run `weslo columns` to see column names.',
   },
   version_conflict: { status: 409, exitCode: EXIT_CONFLICT, fix: 'Re-read the card and retry.' },
   validation_failed: { status: 400, exitCode: EXIT_USAGE, fix: 'Check the command with `--help`.' },
@@ -88,7 +88,7 @@ const CODE_TABLE: Readonly<Record<ErrorCode, CodeFacts>> = {
   offline_network_required: {
     status: 0,
     exitCode: EXIT_OFFLINE,
-    fix: 'Reconnect, or run `yuzie sync` later.',
+    fix: 'Reconnect, or run `weslo sync` later.',
   },
   git_precondition_failed: {
     status: 0,
@@ -98,7 +98,7 @@ const CODE_TABLE: Readonly<Record<ErrorCode, CodeFacts>> = {
   internal: {
     status: 500,
     exitCode: EXIT_RUNTIME,
-    fix: 'Retry; if it persists run `yuzie doctor --bundle`.',
+    fix: 'Retry; if it persists run `weslo doctor --bundle`.',
   },
 }
 
@@ -136,7 +136,7 @@ export interface BoardErrorOptions {
   readonly fix?: string
 }
 
-/** Base class for every error that crosses a Yuzie boundary. */
+/** Base class for every error that crosses a Weslo boundary. */
 export class BoardError extends Error {
   readonly code: ErrorCode
   readonly status: number

@@ -1,14 +1,14 @@
 /**
  * The event log is the source of truth for every client (SPEC.md §11.4, §12.3).
  *
- * A client that folds `GET /events` through `@yuzie/core`'s reducer must end up
+ * A client that folds `GET /events` through `@weslo/core`'s reducer must end up
  * with exactly the cards `GET /cards` returns — every field, including versions
  * and timestamps. If a route stores something its events do not carry, or
  * stamps a row with a different clock reading than its event, clients drift from
  * the server one millisecond or one version at a time. This test exercises every
  * card mutation and demands equality.
  */
-import { applyEvents, type Card, type EventEnvelope, initialState } from '@yuzie/core'
+import { applyEvents, type Card, type EventEnvelope, initialState } from '@weslo/core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
   addMember,

@@ -1,18 +1,18 @@
-# @yuzie/sdk
+# @weslo/sdk
 
-The typed client for a [Yuzie](https://github.com/ApurvChoudhary18/Yuzzie) board. The `yuzie`
+The typed client for a [Weslo](https://github.com/weslo-io/weslo-CLI) board. The `weslo`
 CLI, its board and its MCP server are all built on it. So can a CI job, an editor extension or a
 dashboard be.
 
 ```sh
-npm install @yuzie/sdk
+npm install @weslo/sdk
 ```
 
 ```ts
-import { Yuzie } from '@yuzie/sdk/node'
+import { Weslo } from '@weslo/sdk/node'
 
-const board = await Yuzie.connect('payments-api', {
-  baseUrl: 'https://yuzie.example.com/v1', // default: http://localhost:8787/v1 (`yuzie serve`)
+const board = await Weslo.connect('payments-api', {
+  baseUrl: 'https://weslo.example.com/v1', // default: http://localhost:8787/v1 (`weslo serve`)
 })
 board.on('change', (state) => console.log(Object.keys(state.cards).length, 'cards'))
 
@@ -26,11 +26,11 @@ await board.close()
 - **Typed.** Requests and responses are validated against the same schemas the server uses.
   Errors are classes with a stable `code` (`NotFoundError`, `ConflictError` and so on).
 - **Safe to retry.** Every write carries an idempotency key.
-- **Anywhere.** `@yuzie/sdk` runs wherever `fetch` and `WebSocket` exist, browsers included.
-  `@yuzie/sdk/node` also finds the signed-in token: `YUZIE_TOKEN`, then the OS keychain, then
-  `~/.yuzie/credentials`.
+- **Anywhere.** `@weslo/sdk` runs wherever `fetch` and `WebSocket` exist, browsers included.
+  `@weslo/sdk/node` also finds the signed-in token: `WESLO_TOKEN`, then the OS keychain, then
+  `~/.weslo/credentials`.
 - **Both module systems.** ESM and CommonJS, with types for each.
 
-The full reference is [docs/sdk.md](https://github.com/ApurvChoudhary18/Yuzzie/blob/main/docs/sdk.md).
+The full reference is [docs/sdk.md](https://github.com/weslo-io/weslo-CLI/blob/main/docs/sdk.md).
 
 MIT licensed.

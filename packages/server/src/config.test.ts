@@ -3,12 +3,12 @@ import { loadConfig } from './config.js'
 
 describe('loadConfig', () => {
   it('reads the database url from the environment', () => {
-    const config = loadConfig({ DATABASE_URL: 'postgres://localhost/yuzie' })
-    expect(config.databaseUrl).toBe('postgres://localhost/yuzie')
+    const config = loadConfig({ DATABASE_URL: 'postgres://localhost/weslo' })
+    expect(config.databaseUrl).toBe('postgres://localhost/weslo')
   })
 
   it('applies the defaults from §12.1 and §13.2', () => {
-    const config = loadConfig({ DATABASE_URL: 'postgres://localhost/yuzie' })
+    const config = loadConfig({ DATABASE_URL: 'postgres://localhost/weslo' })
     expect(config.port).toBe(8787)
     expect(config.readRateLimit).toBe(600)
     expect(config.writeRateLimit).toBe(120)
@@ -28,13 +28,13 @@ describe('loadConfig', () => {
   })
 
   it('points the device page at the port the server listens on, unless told otherwise', () => {
-    const db = 'postgres://localhost/yuzie'
+    const db = 'postgres://localhost/weslo'
     expect(loadConfig({ DATABASE_URL: db }).publicUrl).toBe('http://localhost:8787')
     expect(loadConfig({ DATABASE_URL: db, PORT: '8788' }).publicUrl).toBe('http://localhost:8788')
     expect(
-      loadConfig({ DATABASE_URL: db, PORT: '8788', YUZIE_PUBLIC_URL: 'https://yuzie.acme.dev' })
+      loadConfig({ DATABASE_URL: db, PORT: '8788', WESLO_PUBLIC_URL: 'https://weslo.acme.dev' })
         .publicUrl,
-    ).toBe('https://yuzie.acme.dev')
+    ).toBe('https://weslo.acme.dev')
   })
 
   it('explains what is wrong instead of failing cryptically', () => {
@@ -49,13 +49,13 @@ describe('loadConfig', () => {
   })
 
   it('rejects an unknown signup mode', () => {
-    expect(() => loadConfig({ DATABASE_URL: 'postgres://x/y', YUZIE_SIGNUP: 'whoever' })).toThrow(
+    expect(() => loadConfig({ DATABASE_URL: 'postgres://x/y', WESLO_SIGNUP: 'whoever' })).toThrow(
       /Invalid server configuration/,
     )
   })
 
   it('applies the realtime defaults from §12.2 and §14.1', () => {
-    const config = loadConfig({ DATABASE_URL: 'postgres://localhost/yuzie' })
+    const config = loadConfig({ DATABASE_URL: 'postgres://localhost/weslo' })
     expect(config.redisUrl).toBeUndefined()
     expect(config.wsMaxConnectionsPerUser).toBe(2)
     expect(config.wsReplayLimit).toBe(500)
@@ -66,7 +66,7 @@ describe('loadConfig', () => {
 
   it('reads REDIS_URL for multi-node fan-out', () => {
     const config = loadConfig({
-      DATABASE_URL: 'postgres://localhost/yuzie',
+      DATABASE_URL: 'postgres://localhost/weslo',
       REDIS_URL: 'redis://localhost:6379',
     })
     expect(config.redisUrl).toBe('redis://localhost:6379')

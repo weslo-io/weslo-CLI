@@ -62,7 +62,7 @@ describe('over a real socket', () => {
   it('serves prometheus text at /metrics', async () => {
     const response = await call('GET', '/metrics')
     expect(response.status).toBe(200)
-    expect(response.raw).toContain('yuzie_http_duration_seconds')
+    expect(response.raw).toContain('weslo_http_duration_seconds')
   })
 
   it('accepts a POST with a JSON content-type and no body', async () => {

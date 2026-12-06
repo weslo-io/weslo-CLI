@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { BOARD, makeCard, makeChecklistItem, makeComment, makeGit } from './__fixtures__/cards.js'
 import { openSqliteCache } from './sqlite-driver.js'
-import type { YuzieCache } from './types.js'
+import type { WesloCache } from './types.js'
 
 const CARD_COUNT = 2000
 const BUDGET_MS = 20
@@ -37,10 +37,10 @@ function measure(work: () => unknown): Sample {
 
 describe(`reading ${CARD_COUNT} cards (SPEC.md §18 Session 2)`, () => {
   let workspace: string
-  let cache: YuzieCache
+  let cache: WesloCache
 
   beforeAll(() => {
-    workspace = mkdtempSync(join(tmpdir(), 'yuzie-bench-'))
+    workspace = mkdtempSync(join(tmpdir(), 'weslo-bench-'))
     cache = openSqliteCache({ location: join(workspace, 'bench.db') })
 
     // A realistic board, not 2,000 bare rows: a third of the cards carry

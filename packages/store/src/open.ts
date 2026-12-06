@@ -2,16 +2,16 @@
  * Choosing and opening a cache.
  *
  * SQLite is preferred and the JSON driver is the safety net, so a machine where
- * the native module will not build still gets a working `npx yuzie` (SPEC.md
- * §17, §20). Selection can be forced with `YUZIE_CACHE_DRIVER=sqlite|json`,
+ * the native module will not build still gets a working `npx weslo` (SPEC.md
+ * §17, §20). Selection can be forced with `WESLO_CACHE_DRIVER=sqlite|json`,
  * which is also how the conformance suite runs the same tests twice.
  */
 import { openJsonCache } from './json-driver.js'
 import { resolveCacheLocation } from './location.js'
 import { isSqliteAvailable, openSqliteCache, SqliteUnavailableError } from './sqlite-driver.js'
-import type { CacheDriverKind, YuzieCache } from './types.js'
+import type { CacheDriverKind, WesloCache } from './types.js'
 
-export const CACHE_DRIVER_ENV = 'YUZIE_CACHE_DRIVER'
+export const CACHE_DRIVER_ENV = 'WESLO_CACHE_DRIVER'
 
 export interface OpenCacheOptions {
   readonly boardSlug: string
@@ -33,7 +33,7 @@ function requestedDriver(options: OpenCacheOptions): CacheDriverKind | 'auto' {
   return 'auto'
 }
 
-export function openCache(options: OpenCacheOptions): YuzieCache {
+export function openCache(options: OpenCacheOptions): WesloCache {
   const location =
     options.location ??
     resolveCacheLocation({

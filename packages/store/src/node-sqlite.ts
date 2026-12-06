@@ -3,14 +3,14 @@
  * part of better-sqlite3 the cache driver uses (SPEC.md §18 Session 16).
  *
  * Built in means no native module to download or compile: the CLI installs in a
- * fraction of the size, and `npx yuzie` never waits on a build. It is
+ * fraction of the size, and `npx weslo` never waits on a build. It is
  * synchronous, like better-sqlite3, so opening the cache and painting the board
  * still happen without an event-loop turn in between.
  *
  * Loaded through `createRequire` so opening stays synchronous and a Node without
  * it is a catchable error (the JSON driver takes over). Node 22 marks the module
  * experimental and says so on stderr; that one warning is swallowed, because a
- * person running `yuzie list` did not ask about it.
+ * person running `weslo list` did not ask about it.
  */
 import { createRequire } from 'node:module'
 
@@ -56,7 +56,7 @@ type NodeSqlite = {
 }
 
 /**
- * How long a write waits for another process's (the board, `yuzie feed`, a
+ * How long a write waits for another process's (the board, `weslo feed`, a
  * hook) — better-sqlite3's default, which node:sqlite does not have: without it
  * a second process fails at once with "database is locked".
  */
@@ -110,7 +110,7 @@ export function openNodeSqlite(location: string): Database {
     },
     transaction<T>(fn: () => T): () => T {
       return () => {
-        const savepoint = depth > 0 || db.isTransaction ? `yuzie_${depth}` : null
+        const savepoint = depth > 0 || db.isTransaction ? `weslo_${depth}` : null
         // IMMEDIATE: take the write lock at the start, where the busy timeout
         // applies. A deferred BEGIN that reads, then writes, cannot wait for
         // another process's lock — SQLite refuses the upgrade at once.

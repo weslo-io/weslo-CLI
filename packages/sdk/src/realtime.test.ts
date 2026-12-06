@@ -1,4 +1,4 @@
-import type { EventEnvelope, Presence } from '@yuzie/core'
+import type { EventEnvelope, Presence } from '@weslo/core'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { WebSocketLike } from './platform.js'
 import {
@@ -124,8 +124,8 @@ describe('reconnectDelayMs', () => {
 
 describe('streamUrl', () => {
   it('switches the scheme and appends the stream path', () => {
-    expect(streamUrl('https://api.yuzie.dev/v1/', 'payments-api')).toBe(
-      'wss://api.yuzie.dev/v1/boards/payments-api/stream',
+    expect(streamUrl('https://api.weslo.dev/v1/', 'payments-api')).toBe(
+      'wss://api.weslo.dev/v1/boards/payments-api/stream',
     )
     expect(streamUrl('http://localhost:8787/v1', 'b')).toBe(
       'ws://localhost:8787/v1/boards/b/stream',
@@ -139,7 +139,7 @@ describe('RealtimeClient', () => {
     client.start()
     const socket = sockets[0] as FakeSocket
     expect(socket.url).toBe('wss://api.example.test/v1/boards/payments-api/stream')
-    expect(socket.protocols).toEqual(['yuzie.v1', 'bearer.yz_token'])
+    expect(socket.protocols).toEqual(['weslo.v1', 'bearer.yz_token'])
 
     socket.open()
     expect(socket.sent[0]).toEqual({
@@ -267,11 +267,11 @@ describe('RealtimeClient', () => {
     const { client, sockets, statuses, errors } = harness()
     client.start()
     sockets[0]?.open()
-    sockets[0]?.drop(4000, 'Not a yuzie.v1 client frame')
+    sockets[0]?.drop(4000, 'Not a weslo.v1 client frame')
     vi.advanceTimersByTime(60_000)
     expect(sockets).toHaveLength(1)
     expect(statuses).toEqual(['closed'])
-    expect(errors[0]?.message).toMatch(/Not a yuzie.v1 client frame/)
+    expect(errors[0]?.message).toMatch(/Not a weslo.v1 client frame/)
   })
 
   it('reports a frame it cannot parse instead of throwing', () => {

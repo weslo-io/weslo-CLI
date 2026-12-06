@@ -52,7 +52,7 @@ describe('GitHub sign-in (§6.1)', () => {
   beforeAll(async () => {
     github = await fakeGitHub()
     server = await startTestServer({
-      publicUrl: 'https://yuzie.example.com',
+      publicUrl: 'https://weslo.example.com',
       githubClientId: 'client-id',
       githubClientSecret: 'client-secret',
       githubUrl: github.url,
@@ -65,7 +65,7 @@ describe('GitHub sign-in (§6.1)', () => {
     await new Promise<void>((resolve) => github?.server.close(() => resolve()))
   })
 
-  /** Start `yuzie login`, and walk the browser through GitHub as `login`. */
+  /** Start `weslo login`, and walk the browser through GitHub as `login`. */
   async function signInAs(
     login: string,
   ): Promise<{ status: number; body: string; deviceCode: string }> {
@@ -106,7 +106,7 @@ describe('GitHub sign-in (§6.1)', () => {
     expect(`${location.origin}${location.pathname}`).toBe(`${github.url}/login/oauth/authorize`)
     expect(location.searchParams.get('client_id')).toBe('client-id')
     expect(location.searchParams.get('redirect_uri')).toBe(
-      'https://yuzie.example.com/v1/auth/github/callback',
+      'https://weslo.example.com/v1/auth/github/callback',
     )
     expect(decodeState('client-secret', location.searchParams.get('state') as string)).toBe(
       started.body.userCode,
@@ -205,8 +205,8 @@ describe('GitHub sign-in (§6.1)', () => {
 describe('GitHub sign-in settings', () => {
   it('needs both the client id and the secret', () => {
     expect(() =>
-      loadConfig({ DATABASE_URL: 'postgres://x', YUZIE_GITHUB_CLIENT_ID: 'id' }),
-    ).toThrow('YUZIE_GITHUB_CLIENT_SECRET')
+      loadConfig({ DATABASE_URL: 'postgres://x', WESLO_GITHUB_CLIENT_ID: 'id' }),
+    ).toThrow('WESLO_GITHUB_CLIENT_SECRET')
   })
 
   it('is off without them: no GitHub routes, and the handle form stays', async () => {

@@ -1,12 +1,12 @@
 # Weslo
 
-**A real-time, Git-aware kanban board for your team, in your terminal. `npx yuzie`.**
+**A real-time, Git-aware kanban board for your team, in your terminal. `npx weslo`.**
 
 > Weslo is Trello for developers who never leave the terminal — except it knows what
 > branch you're on.
 
 <p align="center">
-  <img src="docs/demo.svg" alt="The yuzie board in a terminal: a teammate's card move arrives live, a card opens with its branch, commits and checklist, and is moved to Review." width="100%">
+  <img src="docs/demo.svg" alt="The weslo board in a terminal: a teammate's card move arrives live, a card opens with its branch, commits and checklist, and is moved to Review." width="100%">
 </p>
 
 <sub>Recorded from the real TUI in a real terminal against a real server
@@ -27,40 +27,40 @@ Weslo takes the opposite position. It is **multiplayer first** and **Git-aware f
   assignments, comments, and who is currently working on what.
 - Cards are bound to real repository state. A card knows its branch, its commit count, its
   changed files, its PR, and the exact file and line where the work lives.
-- `yuzie claim 18` assigns the card, creates `task/18-fix-github-oauth`, checks it out, and
+- `weslo claim 18` assigns the card, creates `task/18-fix-github-oauth`, checks it out, and
   broadcasts "@rahul is working on #18" to everyone else's terminal.
 
 It ships as a **CLI first, TUI second**. Every operation is available as a one-shot command
-that composes with shell pipelines and scripts (`yuzie list --json | jq`). Running `yuzie`
+that composes with shell pipelines and scripts (`weslo list --json | jq`). Running `weslo`
 with no arguments opens the full interactive board.
 
-Underneath both is a typed SDK (`@yuzie/sdk`), so a VS Code extension, a web dashboard, a CI
+Underneath both is a typed SDK (`@weslo/sdk`), so a VS Code extension, a web dashboard, a CI
 job, or an AI agent can all drive the same board.
 
 ## Sixty seconds
 
-You need Node 22+ and git, and a server. There is no hosted Yuzie: run `yuzie serve` on your
+You need Node 22+ and git, and a server. There is no hosted Weslo: run `weslo serve` on your
 machine to try it (the CLI looks there by default), or [self-host one](docs/self-hosting.md) for
 your team in two minutes with Docker. Then, in any repository:
 
 ```console
-$ npm install -g yuzie                  # or put `npx yuzie@latest` wherever `yuzie` appears
-$ export YUZIE_SERVER=https://yuzie.example.com/v1   # your team's server; leave unset for `yuzie serve` here
-$ yuzie init
+$ npm install -g weslo                  # or put `npx weslo@latest` wherever `weslo` appears
+$ export WESLO_SERVER=https://weslo.example.com/v1   # your team's server; leave unset for `weslo serve` here
+$ weslo init
 ✓ Git repository detected: payments-api (github.com/acme/payments-api)
 ✓ Signed in as @rahul
 ✓ Board "payments-api" created
 ✓ Installed git hooks (post-commit, post-checkout)
-$ git add .yuzie .gitignore && git commit -m "Track work on Yuzie"
+$ git add .weslo .gitignore && git commit -m "Track work on Weslo"
 
-$ yuzie add "Fix GitHub OAuth"          # → #1
-$ yuzie claim 1                         # assigns you, creates task/1-fix-github-oauth, checks it out
+$ weslo add "Fix GitHub OAuth"          # → #1
+$ weslo claim 1                         # assigns you, creates task/1-fix-github-oauth, checks it out
 $ git commit -am "Keep state per attempt (#1)"   # the hook links it to the card
-$ yuzie                                 # the live board; ? for keys
+$ weslo                                 # the live board; ? for keys
 ```
 
-`yuzie` and `yz` are the same program, and so are the `yuzie` and `@yuzie/cli` packages. For
-Tab completion, add `eval "$(yuzie completion zsh)"` to your shell's startup file (or `bash`,
+`weslo` and `wl` are the same program, and so are the `weslo` and `@weslo/cli` packages. For
+Tab completion, add `eval "$(weslo completion zsh)"` to your shell's startup file (or `bash`,
 or `fish`).
 
 ## Commands
@@ -86,17 +86,17 @@ The full reference — every flag of every command, generated from the program i
 - [Keys in the board](docs/keybindings.md)
 - [Self-hosting](docs/self-hosting.md): one compose file
 - [Agents and MCP](docs/agents.md): an AI agent as a board member
-- [SDK](docs/sdk.md): `@yuzie/sdk`, for your own tools
+- [SDK](docs/sdk.md): `@weslo/sdk`, for your own tools
 - [Privacy](docs/privacy.md)
 - [FAQ](docs/faq.md)
 
 ## Agents
 
 An AI coding agent joins the board as a member, marked `(agent)`. Issue it a scoped token with
-`yuzie token create`, then give it the MCP server:
+`weslo token create`, then give it the MCP server:
 
 ```sh
-claude mcp add yuzie -e YUZIE_TOKEN=yz_… -- yuzie mcp --board payments-api
+claude mcp add weslo -e WESLO_TOKEN=yz_… -- weslo mcp --board payments-api
 ```
 
 It can list, create, move and comment on cards, and tick checklists. Claiming (git) and deleting
@@ -112,17 +112,17 @@ explicitly linked. There is no telemetry. Self-hosting is a first-class, documen
 
 ## When something goes wrong
 
-- `yuzie doctor` checks node, git, sign-in, the server, hooks and the cache, and says the command
+- `weslo doctor` checks node, git, sign-in, the server, hooks and the cache, and says the command
   that fixes each problem.
-- `yuzie doctor --bundle` also writes a diagnostic file to attach to an issue. It contains:
+- `weslo doctor --bundle` also writes a diagnostic file to attach to an issue. It contains:
   - versions and the checks;
   - config and environment, with every token, password and your home directory redacted;
   - the last 200 log lines;
   - facts about your git repository.
 
   Read it before you share it.
-- `~/.yuzie/logs/yuzie.log` holds a JSON line for every command. It is rotated at 5 MB, keeps three
-  old files, and is also redacted. Set `YUZIE_LOG=off` to turn it off.
+- `~/.weslo/logs/weslo.log` holds a JSON line for every command. It is rotated at 5 MB, keeps three
+  old files, and is also redacted. Set `WESLO_LOG=off` to turn it off.
 - Every error is one line saying what went wrong and what to do about it, with the exit code set by
   §7.4. A stack trace appears only with `--verbose`.
 
@@ -150,14 +150,14 @@ yet.
 
 ```
 packages/
-  core/     @yuzie/core    types, zod schemas, events, reducer, rank, slug
-  store/    @yuzie/store   local SQLite cache + offline outbox
-  sdk/      @yuzie/sdk     typed client: http, realtime, offline queue
-  git/      @yuzie/git     repo introspection, branches, commits, hooks
-  cli/      @yuzie/cli     the `yuzie` binary and Ink TUI
-  server/   @yuzie/server  Fastify REST API + WebSocket gateway (and its Dockerfile)
-  mcp/      @yuzie/mcp     MCP stdio server for AI agents
-  yuzie/    yuzie          the unscoped alias, so `npx yuzie` works
+  core/     @weslo/core    types, zod schemas, events, reducer, rank, slug
+  store/    @weslo/store   local SQLite cache + offline outbox
+  sdk/      @weslo/sdk     typed client: http, realtime, offline queue
+  git/      @weslo/git     repo introspection, branches, commits, hooks
+  cli/      @weslo/cli     the `weslo` binary and Ink TUI
+  server/   @weslo/server  Fastify REST API + WebSocket gateway (and its Dockerfile)
+  mcp/      @weslo/mcp     MCP stdio server for AI agents
+  weslo/    weslo          the unscoped alias, so `npx weslo` works
 deploy/                    the self-hosting compose file
 docs/                      user documentation
 e2e/                       cross-package end-to-end tests (journeys §6)
@@ -173,9 +173,9 @@ pnpm install
 pnpm turbo build test lint typecheck    # the full pipeline
 node packages/cli/dist/index.js --version
 pnpm turbo bench --concurrency=1        # timing budgets, run alone (includes the load test)
-pnpm --filter @yuzie/server load        # 25 clients × 2,000 cards × 100 events/s, on its own
-pnpm --filter @yuzie/cli budget         # install size < 4 MB; `list --json` p50 < 150 ms (needs hyperfine)
-pnpm --filter @yuzie/cli run docs:commands   # regenerate docs/commands.md after changing a command
+pnpm --filter @weslo/server load        # 25 clients × 2,000 cards × 100 events/s, on its own
+pnpm --filter @weslo/cli budget         # install size < 4 MB; `list --json` p50 < 150 ms (needs hyperfine)
+pnpm --filter @weslo/cli run docs:commands   # regenerate docs/commands.md after changing a command
 node scripts/check-packages.mjs         # every export loads under import and require; arethetypeswrong
 ```
 
@@ -183,19 +183,19 @@ Local service dependencies for the server (from Session 3 onwards):
 
 ```sh
 docker compose up -d postgres           # postgres 16 (add redis for multi-node)
-DATABASE_URL=postgres://yuzie:yuzie@127.0.0.1:5432/yuzie \
-  pnpm --filter @yuzie/server start     # http://127.0.0.1:8787, after a build
-YUZIE_SERVER=http://127.0.0.1:8787/v1 node packages/cli/dist/index.js login
+DATABASE_URL=postgres://weslo:weslo@127.0.0.1:5432/weslo \
+  pnpm --filter @weslo/server start     # http://127.0.0.1:8787, after a build
+WESLO_SERVER=http://127.0.0.1:8787/v1 node packages/cli/dist/index.js login
 ```
 
 With no GitHub app configured, sign-in is approved by posting the code and a handle to
-`POST /v1/auth/device/approve`; `YUZIE_PUBLIC_URL` sets the address the device page is
+`POST /v1/auth/device/approve`; `WESLO_PUBLIC_URL` sets the address the device page is
 advertised at (it defaults to this server's own port).
 
 Redis is optional. Without `REDIS_URL` the realtime gateway fans out in-process, which is all
 a single node needs; set it when running more than one server node behind a load balancer.
 
-`@yuzie/server`'s tests run against a real Postgres through
+`@weslo/server`'s tests run against a real Postgres through
 [testcontainers](https://node.testcontainers.org/), so they need a Docker runtime. Docker
 Desktop, colima and Rancher all work — the suite reads your active `docker context`, so no
 environment variables are required.

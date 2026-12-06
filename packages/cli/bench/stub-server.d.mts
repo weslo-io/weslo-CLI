@@ -1,4 +1,4 @@
-import type { Card, Column } from '@yuzie/core'
+import type { Card, Column } from '@weslo/core'
 
 export declare const SLUG: string
 export declare const TOKEN: string

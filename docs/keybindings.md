@@ -1,6 +1,6 @@
 # Keys
 
-`yuzie` with no arguments opens the board. Press `?` there to see these keys.
+`weslo` with no arguments opens the board. Press `?` there to see these keys.
 
 ## Board
 

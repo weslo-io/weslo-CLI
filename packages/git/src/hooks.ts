@@ -1,12 +1,12 @@
 /**
  * Git hooks (SPEC.md §9.5, §14.1).
  *
- * Each hook gets a small marked block that calls the installed `yuzie` binary.
+ * Each hook gets a small marked block that calls the installed `weslo` binary.
  * The rules, all enforced here:
  *
  *   - **Never fail a Git operation.** The block ends in `|| true`, discards all
  *     output unless the hook itself chooses to print, and does nothing when
- *     `yuzie` is not on PATH.
+ *     `weslo` is not on PATH.
  *   - **Preserve what is already there.** An existing hook keeps its content;
  *     the block is appended, and uninstall removes only the block.
  *   - **Idempotent.** Installing twice leaves one block; the content is fixed,
@@ -19,16 +19,16 @@ import { hooksDirectory } from './repo.js'
 export const HOOK_NAMES = ['post-commit', 'post-checkout', 'pre-push'] as const
 export type HookName = (typeof HOOK_NAMES)[number]
 
-const BEGIN = '# >>> yuzie >>>'
-const END = '# <<< yuzie <<<'
+const BEGIN = '# >>> weslo >>>'
+const END = '# <<< weslo <<<'
 
 /** The exact block written for `name`. */
 export function hookBlock(name: HookName): string {
   return [
     BEGIN,
-    '# Managed by `yuzie hooks install`; remove with `yuzie hooks uninstall`.',
-    '# It only calls the yuzie binary on your PATH, and can never fail this git command.',
-    `command -v yuzie >/dev/null 2>&1 && yuzie __hook ${name} "$@" </dev/null || true`,
+    '# Managed by `weslo hooks install`; remove with `weslo hooks uninstall`.',
+    '# It only calls the weslo binary on your PATH, and can never fail this git command.',
+    `command -v weslo >/dev/null 2>&1 && weslo __hook ${name} "$@" </dev/null || true`,
     END,
   ].join('\n')
 }

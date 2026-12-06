@@ -6,9 +6,9 @@
 
 import { appendFile } from 'node:fs/promises'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
-import { type AuditEntry, createYuzieMcpServer, type YuzieMcpOptions } from './server.js'
+import { type AuditEntry, createWesloMcpServer, type WesloMcpOptions } from './server.js'
 
-export interface StdioOptions extends Omit<YuzieMcpOptions, 'audit'> {
+export interface StdioOptions extends Omit<WesloMcpOptions, 'audit'> {
   readonly stdin?: NodeJS.ReadableStream
   readonly stdout?: NodeJS.WritableStream
   readonly stderr?: NodeJS.WritableStream
@@ -20,11 +20,11 @@ export interface StdioOptions extends Omit<YuzieMcpOptions, 'audit'> {
 export async function serveStdio(options: StdioOptions): Promise<void> {
   const stderr = options.stderr ?? process.stderr
   const audit = (entry: AuditEntry) => {
-    const line = `${JSON.stringify({ audit: 'yuzie-mcp', ...entry })}\n`
+    const line = `${JSON.stringify({ audit: 'weslo-mcp', ...entry })}\n`
     stderr.write(line)
     if (options.auditFile !== undefined) void appendFile(options.auditFile, line).catch(() => {})
   }
-  const server = createYuzieMcpServer({ ...options, audit })
+  const server = createWesloMcpServer({ ...options, audit })
   const transport = new StdioServerTransport(
     (options.stdin ?? process.stdin) as never,
     (options.stdout ?? process.stdout) as never,

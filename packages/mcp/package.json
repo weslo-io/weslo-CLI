@@ -1,9 +1,9 @@
 {
-  "name": "@yuzie/mcp",
+  "name": "@weslo/mcp",
   "version": "0.1.0",
-  "description": "Model Context Protocol server exposing a Yuzie board to AI agents.",
+  "description": "Model Context Protocol server exposing a Weslo board to AI agents.",
   "keywords": [
-    "yuzie",
+    "weslo",
     "mcp",
     "model-context-protocol",
     "ai-agent",
@@ -55,18 +55,18 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.1",
-    "@yuzie/core": "workspace:^",
-    "@yuzie/git": "workspace:^",
-    "@yuzie/sdk": "workspace:^",
+    "@weslo/core": "workspace:^",
+    "@weslo/git": "workspace:^",
+    "@weslo/sdk": "workspace:^",
     "zod": "^4.6.5"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ApurvChoudhary18/Yuzzie.git",
+    "url": "git+https://github.com/weslo-io/weslo-CLI.git",
     "directory": "packages/mcp"
   },
-  "homepage": "https://github.com/ApurvChoudhary18/Yuzzie#readme",
+  "homepage": "https://github.com/weslo-io/weslo-CLI#readme",
   "bugs": {
-    "url": "https://github.com/ApurvChoudhary18/Yuzzie/issues"
+    "url": "https://github.com/weslo-io/weslo-CLI/issues"
   }
 }

@@ -1,15 +1,15 @@
 ---
-"@yuzie/sdk": minor
-"@yuzie/store": minor
-"@yuzie/cli": minor
-"@yuzie/core": minor
+"@weslo/sdk": minor
+"@weslo/store": minor
+"@weslo/cli": minor
+"@weslo/core": minor
 ---
 
 Session 13: offline mode and the sync engine. The tool is never blocked by the network.
 
-- **`@yuzie/store`**: outbox quarantine (schema 2, migrating existing caches): set aside, list,
+- **`@weslo/store`**: outbox quarantine (schema 2, migrating existing caches): set aside, list,
   release, remove.
-- **`@yuzie/sdk`**
+- **`@weslo/sdk`**
   - A reachability probe (`reachabilityTimeoutMs`, 250 ms in the CLI): a dead or black-holed
     network costs the budget, not a timeout. Once the server is known to be unreachable, no
     request is attempted.
@@ -21,13 +21,13 @@ Session 13: offline mode and the sync engine. The tool is never blocked by the n
   - `board.open()` sends queued writes first when the server is reachable. `sync()` is push,
     then pull. New: `board.quarantine`, `retryQuarantined()` and `discardQuarantined()`.
   - Adding a checklist item is optimistic, so it works offline.
-- **`@yuzie/cli`**
+- **`@weslo/cli`**
   - Every board command works with the server down. Reads come from the cache, labelled
     `offline · cached 5m ago`. Writes queue and say so, including in `--json` meta.
-  - `yuzie list` marks changes not yet sent with `◌`.
-  - `yuzie sync [--rebuild] [--retry-set-aside] [--drop-set-aside]` pushes, pulls, re-scans git
+  - `weslo list` marks changes not yet sent with `◌`.
+  - `weslo sync [--rebuild] [--retry-set-aside] [--drop-set-aside]` pushes, pulls, re-scans git
     and attributes buffered commits, and prints a reconciliation report.
-  - `yuzie doctor` reports queued and set-aside changes.
+  - `weslo doctor` reports queued and set-aside changes.
   - Any command that finds queued writes sends them first and reports the outcome.
-- **`@yuzie/core`**: `SyncReport` and `QueuedCard` envelopes. Cards created offline appear in
+- **`@weslo/core`**: `SyncReport` and `QueuedCard` envelopes. Cards created offline appear in
   `--json` as `QueuedCard` (`list` puts them in `meta.provisional`).

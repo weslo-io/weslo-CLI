@@ -1,5 +1,5 @@
 /**
- * `yuzie edit` (SPEC.md §7.2): the card as YAML front matter plus a markdown
+ * `weslo edit` (SPEC.md §7.2): the card as YAML front matter plus a markdown
  * body, opened in `$EDITOR`, turned back into the smallest PATCH that says what
  * changed.
  *
@@ -16,7 +16,7 @@ import { spawn } from 'node:child_process'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { Card, CardUpdateRequest } from '@yuzie/core'
+import type { Card, CardUpdateRequest } from '@weslo/core'
 import { Document, isSeq, parse } from 'yaml'
 import { parseDue, parsePriority } from './dates.js'
 import { UsageError } from './exit.js'
@@ -158,7 +158,7 @@ export async function editText(
   initial: string,
   name: string,
 ): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'yuzie-'))
+  const dir = await mkdtemp(join(tmpdir(), 'weslo-'))
   const path = join(dir, name)
   try {
     await writeFile(path, initial, 'utf8')

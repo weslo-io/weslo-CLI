@@ -1,19 +1,19 @@
 /**
- * `yuzie init` — Journey A (SPEC.md §6.1), line for line:
+ * `weslo init` — Journey A (SPEC.md §6.1), line for line:
  *
- *     yuzie · collaborative git-aware kanban
+ *     weslo · collaborative git-aware kanban
  *
  *     ✓ Git repository detected: payments-api (github.com/acme/payments-api)
  *     ✓ Default branch: main
  *     ? Sign in with GitHub? (Y/n) y
- *     → Opening https://yuzie.dev/device and waiting…
+ *     → Opening https://weslo.dev/device and waiting…
  *       Code: WXYZ-4821
  *     ✓ Signed in as @rahul
  *     ? Board name: (payments-api)
  *     ? Columns: (Todo, Doing, Review, Done)
  *     ✓ Board "payments-api" created
- *     ✓ Wrote .yuzie/config.json
- *     ✓ Added .yuzie/cache/ to .gitignore
+ *     ✓ Wrote .weslo/config.json
+ *     ✓ Added .weslo/cache/ to .gitignore
  *     ✓ Installed git hooks (post-commit, post-checkout)
  *
  * Idempotent: running it again signs in only if needed, links the board it
@@ -22,9 +22,9 @@
  */
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { AuthenticationError, type Board, slugify, type User, ValidationError } from '@yuzie/core'
-import { type HookName, installHooks } from '@yuzie/git'
-import type { YuzieClient } from '@yuzie/sdk'
+import { AuthenticationError, type Board, slugify, type User, ValidationError } from '@weslo/core'
+import { type HookName, installHooks } from '@weslo/git'
+import type { WesloClient } from '@weslo/sdk'
 import { CACHE_IGNORE, type ConfigLayer, repoConfigPath, writeLayer } from '../config.js'
 import type { Context } from '../context.js'
 import { UsageError } from '../exit.js'
@@ -39,7 +39,7 @@ export interface InitOptions {
   readonly hooks?: boolean
 }
 
-/** Add `.yuzie/cache/` to `.gitignore` unless something already ignores it. */
+/** Add `.weslo/cache/` to `.gitignore` unless something already ignores it. */
 export async function ignoreCache(root: string): Promise<boolean> {
   const path = join(root, '.gitignore')
   let current = ''
@@ -53,13 +53,13 @@ export async function ignoreCache(root: string): Promise<boolean> {
     .map((line) => line.trim())
     .some((line) =>
       [
-        '.yuzie/cache/',
-        '.yuzie/cache',
-        '/.yuzie/cache/',
-        '/.yuzie/cache',
-        '.yuzie/',
-        '.yuzie',
-        '/.yuzie/',
+        '.weslo/cache/',
+        '.weslo/cache',
+        '/.weslo/cache/',
+        '/.weslo/cache',
+        '.weslo/',
+        '.weslo',
+        '/.weslo/',
       ].includes(line),
     )
   if (covered) return false
@@ -68,7 +68,7 @@ export async function ignoreCache(root: string): Promise<boolean> {
   return true
 }
 
-async function currentUser(context: Context): Promise<{ user: User; client: YuzieClient } | null> {
+async function currentUser(context: Context): Promise<{ user: User; client: WesloClient } | null> {
   if ((await context.token()) === undefined) return null
   const client = await context.client()
   try {
@@ -84,7 +84,7 @@ export async function init(context: Context, options: InitOptions): Promise<void
   const { output, prompter } = context
 
   output.line()
-  output.line(output.paint('bold', 'yuzie · collaborative git-aware kanban'))
+  output.line(output.paint('bold', 'weslo · collaborative git-aware kanban'))
   output.line()
 
   const repo = await requireRepo(context)
@@ -98,14 +98,14 @@ export async function init(context: Context, options: InitOptions): Promise<void
     if (output.json) {
       throw new AuthenticationError(
         'unauthenticated',
-        'Not signed in. Run `yuzie login`, then `yuzie init --json`.',
+        'Not signed in. Run `weslo login`, then `weslo init --json`.',
       )
     }
     const proceed = await prompter.confirm('Sign in with GitHub?', true)
     if (!proceed) {
       throw new AuthenticationError(
         'unauthenticated',
-        'A board needs an account. Run `yuzie login` when ready.',
+        'A board needs an account. Run `weslo login` when ready.',
       )
     }
     const { user } = await signIn(context)
@@ -146,7 +146,7 @@ export async function init(context: Context, options: InitOptions): Promise<void
           if (error instanceof ValidationError && error.details.boardSlug !== undefined)
             throw new UsageError(
               `Someone on this server already has a board named "${error.details.boardSlug}".`,
-              'Run `yuzie init` again and give the board another name, or ask its owner to invite you.',
+              'Run `weslo init` again and give the board another name, or ask its owner to invite you.',
             )
           throw error
         })
@@ -172,7 +172,7 @@ export async function init(context: Context, options: InitOptions): Promise<void
   }
   const wroteConfig = await writeLayer(path, layer)
   context.reloadConfig()
-  output.success(wroteConfig ? 'Wrote .yuzie/config.json' : '.yuzie/config.json is up to date')
+  output.success(wroteConfig ? 'Wrote .weslo/config.json' : '.weslo/config.json is up to date')
 
   const ignored = await ignoreCache(repo.root)
   output.success(
@@ -196,7 +196,7 @@ export async function init(context: Context, options: InitOptions): Promise<void
   }
 
   // --- self-check: say something only if something is wrong -----------------
-  // (The terminal check is left to `yuzie doctor`: it describes this shell, not this setup.)
+  // (The terminal check is left to `weslo doctor`: it describes this shell, not this setup.)
   const problems = (await runChecks(context)).filter(
     (c) => (c.status === 'warn' || c.status === 'fail') && c.name !== 'terminal',
   )
@@ -204,10 +204,10 @@ export async function init(context: Context, options: InitOptions): Promise<void
 
   output.line()
   output.line('Invite your team:')
-  output.line('  yuzie invite adarsh@acme.dev')
-  output.line(`  yuzie share          ${output.paint('dim', '# prints a join link')}`)
+  output.line('  weslo invite adarsh@acme.dev')
+  output.line(`  weslo share          ${output.paint('dim', '# prints a join link')}`)
   output.line()
-  output.line('Next: yuzie add "Fix GitHub OAuth"')
+  output.line('Next: weslo add "Fix GitHub OAuth"')
 
   output.result('Init', {
     repo: {

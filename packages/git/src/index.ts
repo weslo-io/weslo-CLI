@@ -1,11 +1,11 @@
 /**
- * @yuzie/git — Git repository introspection: branches, commits, hooks, and editor resolution.
+ * @weslo/git — Git repository introspection: branches, commits, hooks, and editor resolution.
  *
- * Session 6 adds what `yuzie init` needs: finding the repository, reading its
+ * Session 6 adds what `weslo init` needs: finding the repository, reading its
  * remote and default branch, and installing hooks. Branches, commits and the
  * derived git summary arrive in Session 11 (SPEC.md §18).
  */
-export const PACKAGE_NAME = '@yuzie/git' as const
+export const PACKAGE_NAME = '@weslo/git' as const
 
 export { AnchorError, anchorStale, type NormalisedAnchor, normaliseAnchor } from './anchor.js'
 

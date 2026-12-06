@@ -1,11 +1,11 @@
 ---
-"@yuzie/cli": minor
-"@yuzie/sdk": minor
+"@weslo/cli": minor
+"@weslo/sdk": minor
 ---
 
 Session 9: the TUI card view, overlays and editing (SPEC.md §8.3, §8.4).
 
-- **`@yuzie/cli`**
+- **`@weslo/cli`**
   - `Enter` opens the card view: status, assignees (with presence), priority, watchers, labels,
     due date, description, code anchor, branch and git stats, checklist and activity. It scrolls
     with `j`/`k`, and `esc` goes back.
@@ -17,4 +17,4 @@ Session 9: the TUI card view, overlays and editing (SPEC.md §8.3, §8.4).
     and comes back to a clean redraw, even when the editor exits non-zero.
   - Changes paint immediately with a `◌` marker until the server confirms them. A change the
     server refuses reverts on screen with a `⚠` marker and an explanation.
-- **`@yuzie/sdk`**: `board.pendingCards` — the cards with an optimistic write not yet confirmed.
+- **`@weslo/sdk`**: `board.pendingCards` — the cards with an optimistic write not yet confirmed.

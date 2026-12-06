@@ -6,7 +6,7 @@
  *   3. the branch name, matched against the configured template;
  *   4. the one card this user has claimed that is in progress, if exactly one.
  *
- * Otherwise the commit is unattributed (the caller buffers it for `yuzie sync`).
+ * Otherwise the commit is unattributed (the caller buffers it for `weslo sync`).
  */
 
 export type ResolutionRule = 'trailer' | 'mention' | 'branch' | 'claimed'

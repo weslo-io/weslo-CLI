@@ -1,14 +1,14 @@
 /**
  * Records docs/demo.svg, the README's animated demo (SPEC.md §18 Session 17):
  * the real TUI in a real pseudo-terminal, against a real server, while a
- * teammate works through the SDK. Skipped unless YUZIE_RECORD_DEMO=1:
+ * teammate works through the SDK. Skipped unless WESLO_RECORD_DEMO=1:
  *
- *   YUZIE_RECORD_DEMO=1 pnpm --filter @yuzie/e2e exec vitest run src/demo.record.test.ts
+ *   WESLO_RECORD_DEMO=1 pnpm --filter @weslo/e2e exec vitest run src/demo.record.test.ts
  */
 import { mkdtempSync, realpathSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { createClient } from '@yuzie/sdk'
+import { createClient } from '@weslo/sdk'
 import { afterAll, describe, it } from 'vitest'
 import { machine } from './__support__/cli.js'
 import { animatedSvg, capture, type Frame } from './__support__/svg.js'
@@ -26,7 +26,7 @@ afterAll(async () => {
 
 const settle = (ms = 250) => new Promise((resolve) => setTimeout(resolve, ms))
 
-describe.skipIf(process.env.YUZIE_RECORD_DEMO !== '1')('the README demo', () => {
+describe.skipIf(process.env.WESLO_RECORD_DEMO !== '1')('the README demo', () => {
   it('records docs/demo.svg', async () => {
     world = await startWorld({ devicePollIntervalSeconds: 1 })
     const { baseUrl } = world
@@ -82,9 +82,9 @@ describe.skipIf(process.env.YUZIE_RECORD_DEMO !== '1')('the README demo', () => 
     reviewer.setPresence({ state: 'viewing' })
 
     const computer = machine(baseUrl)
-    const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-demo-')))
+    const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-demo-')))
     const { NO_COLOR: _plain, ...colourful } = computer.env
-    const env = { ...colourful, YUZIE_TOKEN: rahul.token, YUZIE_BOARD: 'payments-api' }
+    const env = { ...colourful, WESLO_TOKEN: rahul.token, WESLO_BOARD: 'payments-api' }
     tui = startTui({ cwd, env: { ...env, COLORTERM: 'truecolor' }, cols: 110, rows: 26 })
     const frames: Frame[] = []
     const shot = async (ms: number, wait?: string | RegExp) => {
@@ -118,9 +118,9 @@ describe.skipIf(process.env.YUZIE_RECORD_DEMO !== '1')('the README demo', () => 
     await tui.press('x')
     await shot(1200)
 
-    writeFileSync(OUT, animatedSvg(frames, 'yuzie — payments-api'))
-    // YUZIE_DEMO_FRAMES=<dir> also writes each frame on its own, to look at.
-    const each = process.env.YUZIE_DEMO_FRAMES
+    writeFileSync(OUT, animatedSvg(frames, 'weslo — payments-api'))
+    // WESLO_DEMO_FRAMES=<dir> also writes each frame on its own, to look at.
+    const each = process.env.WESLO_DEMO_FRAMES
     if (each !== undefined)
       for (const [index, frame] of frames.entries())
         writeFileSync(join(each, `frame-${index}.svg`), animatedSvg([frame], `frame ${index}`))

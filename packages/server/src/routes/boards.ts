@@ -14,7 +14,7 @@ import {
   rebalance,
   slugify,
   TokenCreateRequestSchema,
-} from '@yuzie/core'
+} from '@weslo/core'
 import { and, asc, eq, isNull, or } from 'drizzle-orm'
 import type { FastifyInstance } from 'fastify'
 import { z } from 'zod'
@@ -184,7 +184,7 @@ export function registerBoardRoutes(app: FastifyInstance, context: AppContext): 
             name,
             rank: ranks[index] ?? rankBetween(),
             // A custom list that uses the standard names still means the standard
-            // things: without this, "Done" in `yuzie init --columns` is not done.
+            // things: without this, "Done" in `weslo init --columns` is not done.
             semantics:
               body.columns === undefined
                 ? (DEFAULT_COLUMNS[index]?.semantics ?? null)
@@ -286,7 +286,7 @@ export function registerBoardRoutes(app: FastifyInstance, context: AppContext): 
     })
   })
 
-  // §7.2 requires `yuzie columns add|rm`; §12.1 omits the endpoints, so they are
+  // §7.2 requires `weslo columns add|rm`; §12.1 omits the endpoints, so they are
   // added here using the ColumnCreateRequest schema already defined in core.
   app.post<{ Params: { slug: string } }>('/boards/:slug/columns', async (request, reply) => {
     const { auth, access } = await requireBoard(context, request, request.params.slug)

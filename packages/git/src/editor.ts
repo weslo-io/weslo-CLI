@@ -1,7 +1,7 @@
 /**
  * Which editor to open, and how to ask it for a line (SPEC.md §9.7).
  *
- * `$YUZIE_EDITOR` → `$VISUAL` → `$EDITOR` → the first of `code`, `cursor`,
+ * `$WESLO_EDITOR` → `$VISUAL` → `$EDITOR` → the first of `code`, `cursor`,
  * `subl`, `nvim`, `vim` on PATH → a helpful error. Each editor spells "open
  * at line N" its own way; the table below knows how.
  */
@@ -18,13 +18,13 @@ export interface EditorCommand {
   /** Everything after it: the configured flags, then the file (and line). */
   readonly args: readonly string[]
   /** Where the choice came from. */
-  readonly source: 'YUZIE_EDITOR' | 'VISUAL' | 'EDITOR' | 'detected'
+  readonly source: 'WESLO_EDITOR' | 'VISUAL' | 'EDITOR' | 'detected'
 }
 
 export class EditorNotFoundError extends Error {
   constructor() {
     super(
-      'No editor found. Set $YUZIE_EDITOR or $EDITOR (e.g. `export EDITOR="code --wait"`), or install one of: code, cursor, subl, nvim, vim.',
+      'No editor found. Set $WESLO_EDITOR or $EDITOR (e.g. `export EDITOR="code --wait"`), or install one of: code, cursor, subl, nvim, vim.',
     )
   }
 }
@@ -86,7 +86,7 @@ export function resolveEditor(
   line: number | null,
   available: (program: string) => boolean = (program) => onPath(program, env),
 ): EditorCommand {
-  for (const source of ['YUZIE_EDITOR', 'VISUAL', 'EDITOR'] as const) {
+  for (const source of ['WESLO_EDITOR', 'VISUAL', 'EDITOR'] as const) {
     const configured = env[source]?.trim()
     if (configured === undefined || configured.length === 0) continue
     const [program, ...flags] = splitCommand(configured)

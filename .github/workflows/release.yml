@@ -1,5 +1,5 @@
 # Releases (SPEC.md §18 Session 17): changesets versions and publishes every
-# package — the libraries, @yuzie/cli and the unscoped `yuzie` alias — to npm
+# package — the libraries, @weslo/cli and the unscoped `weslo` alias — to npm
 # with provenance, then the server image goes to GHCR. RELEASE.md is the checklist.
 #
 # Off until the repository variable RELEASES_ENABLED is "true" (Settings →
@@ -12,7 +12,7 @@
 #
 # The `next` channel (§17) is a manual run (Actions → Release → Run workflow →
 # channel: next): a snapshot of main, versioned like 0.2.0-next-20261004120000,
-# published under the npm `next` tag. `npx yuzie@next` gets it; `latest` is
+# published under the npm `next` tag. `npx weslo@next` gets it; `latest` is
 # untouched, and nothing is committed or tagged.
 name: Release
 
@@ -103,7 +103,7 @@ jobs:
   image:
     name: server image → GHCR
     needs: npm
-    if: needs.npm.outputs.published == 'true' && contains(needs.npm.outputs.packages, '"@yuzie/server"')
+    if: needs.npm.outputs.published == 'true' && contains(needs.npm.outputs.packages, '"@weslo/server"')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -132,14 +132,14 @@ jobs:
           provenance: mode=max
           sbom: true
           tags: |
-            ghcr.io/apurvchoudhary18/yuzie-server:${{ steps.version.outputs.version }}
-            ghcr.io/apurvchoudhary18/yuzie-server:latest
+            ghcr.io/weslo-io/weslo-server:${{ steps.version.outputs.version }}
+            ghcr.io/weslo-io/weslo-server:latest
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.version=${{ steps.version.outputs.version }}
             org.opencontainers.image.licenses=MIT
       - uses: actions/attest-build-provenance@v2
         with:
-          subject-name: ghcr.io/apurvchoudhary18/yuzie-server
+          subject-name: ghcr.io/weslo-io/weslo-server
           subject-digest: ${{ steps.push.outputs.digest }}
           push-to-registry: true

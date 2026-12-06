@@ -1,4 +1,4 @@
-import { type Card, initialState, NotFoundError } from '@yuzie/core'
+import { type Card, initialState, NotFoundError } from '@weslo/core'
 import { describe, expect, it } from 'vitest'
 import { parseAnchor } from './commands/cards.js'
 import { parseDue, parseDuration, parsePriority } from './dates.js'
@@ -88,7 +88,7 @@ function card(overrides: Partial<Card> = {}): Card {
   }
 }
 
-describe('yuzie edit round-trip', () => {
+describe('weslo edit round-trip', () => {
   it('an untouched document produces no PATCH at all', () => {
     const original = card()
     expect(diffCard(original, parseDocument(toDocument(original)), NOW)).toEqual({})

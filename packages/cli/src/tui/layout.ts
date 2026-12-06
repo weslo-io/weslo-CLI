@@ -4,7 +4,7 @@
  *
  * Board mode, from the top:
  *
- *     ┌ yuzie · slug ───────── status ─┐   header
+ *     ┌ weslo · slug ───────── status ─┐   header
  *     │                                │   spacer
  *     │ ┌──── TODO (3) ────┬─── … ───┐ │   column titles
  *     │ │                  │         │ │   ↑ n more, when scrolled
@@ -24,7 +24,7 @@ import {
   isStale,
   matchesSearch,
   type Presence,
-} from '@yuzie/core'
+} from '@weslo/core'
 
 export const NARROW_WIDTH = 100
 export const MIN_COLUMN_WIDTH = 24

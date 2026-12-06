@@ -51,14 +51,14 @@ describe('repository states', () => {
     expect((await dirtyFiles(r.root)).sort()).toEqual(['README.md', 'new.ts'])
   })
 
-  it('Yuzie’s own cache never counts as uncommitted work; its config does', async () => {
+  it('Weslo’s own cache never counts as uncommitted work; its config does', async () => {
     const r = repo()
-    r.write('.yuzie/cache/yuzie.db', 'sqlite')
-    r.write('.yuzie/cache/unattributed.json', '[]')
+    r.write('.weslo/cache/weslo.db', 'sqlite')
+    r.write('.weslo/cache/unattributed.json', '[]')
     expect(await dirtyFiles(r.root)).toEqual([])
     // An uncommitted config is real work; git names the untracked directory.
-    r.write('.yuzie/config.json', '{}')
-    expect(await dirtyFiles(r.root)).toEqual(['.yuzie/'])
+    r.write('.weslo/config.json', '{}')
+    expect(await dirtyFiles(r.root)).toEqual(['.weslo/'])
   })
 
   it('detached HEAD: no current branch', async () => {
@@ -228,12 +228,12 @@ describe('commit → card resolution (§9.6)', () => {
 describe('editor resolution (§9.7)', () => {
   const nothing = () => false
 
-  it('YUZIE_EDITOR, then VISUAL, then EDITOR', () => {
-    const env = { YUZIE_EDITOR: 'code --wait', VISUAL: 'vim', EDITOR: 'nano' }
+  it('WESLO_EDITOR, then VISUAL, then EDITOR', () => {
+    const env = { WESLO_EDITOR: 'code --wait', VISUAL: 'vim', EDITOR: 'nano' }
     expect(resolveEditor(env, 'a.ts', 42, nothing)).toEqual({
       program: 'code',
       args: ['--wait', '-g', 'a.ts:42'],
-      source: 'YUZIE_EDITOR',
+      source: 'WESLO_EDITOR',
     })
     expect(resolveEditor({ VISUAL: 'nvim', EDITOR: 'nano' }, 'a.ts', 42, nothing)).toMatchObject({
       program: 'nvim',

@@ -1,19 +1,19 @@
 /**
  * Where the cache file lives (SPEC.md §18 Session 2).
  *
- *   inside a Git repo -> <repoRoot>/.yuzie/cache/yuzie.db
- *   anywhere else     -> ~/.yuzie/cache/<slug>.db
+ *   inside a Git repo -> <repoRoot>/.weslo/cache/weslo.db
+ *   anywhere else     -> ~/.weslo/cache/<slug>.db
  *
  * The in-repo path is preferred because a board is usually one repo, and because
- * `yuzie init` gitignores `.yuzie/cache/` (§6.1), so the cache travels with the
+ * `weslo init` gitignores `.weslo/cache/` (§6.1), so the cache travels with the
  * checkout and disappears with it.
  */
 import { existsSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, isAbsolute, join, parse, resolve } from 'node:path'
 
-export const CACHE_DIR_ENV = 'YUZIE_CACHE_DIR'
-export const REPO_CACHE_FILE = 'yuzie.db'
+export const CACHE_DIR_ENV = 'WESLO_CACHE_DIR'
+export const REPO_CACHE_FILE = 'weslo.db'
 
 export type CacheScope = 'repo' | 'home' | 'override'
 
@@ -77,10 +77,10 @@ export function resolveCacheLocation(options: CacheLocationOptions): CacheLocati
 
   const repoRoot = findRepoRoot(options.cwd ?? process.cwd())
   if (repoRoot !== null) {
-    const directory = join(repoRoot, '.yuzie', 'cache')
+    const directory = join(repoRoot, '.weslo', 'cache')
     return { directory, path: join(directory, REPO_CACHE_FILE), scope: 'repo' }
   }
 
-  const directory = join(options.home ?? homedir(), '.yuzie', 'cache')
+  const directory = join(options.home ?? homedir(), '.weslo', 'cache')
   return { directory, path: join(directory, cacheFileNameFor(options.boardSlug)), scope: 'home' }
 }

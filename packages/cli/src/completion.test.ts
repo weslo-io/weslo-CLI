@@ -3,7 +3,7 @@ import { chmodSync, mkdirSync, mkdtempSync, realpathSync, writeFileSync } from '
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
-import { openCache } from '@yuzie/store'
+import { openCache } from '@weslo/store'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { completionScript } from './commands/completion.js'
 import { run } from './program.js'
@@ -11,11 +11,11 @@ import { card, column } from './tui/__tests__/fixtures.js'
 
 let home = ''
 let cwd = ''
-const env = () => ({ HOME: home, YUZIE_BOARD: 'demo', NO_COLOR: '1', PATH: process.env.PATH })
+const env = () => ({ HOME: home, WESLO_BOARD: 'demo', NO_COLOR: '1', PATH: process.env.PATH })
 
 beforeAll(() => {
-  home = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-complete-home-')))
-  cwd = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-complete-cwd-')))
+  home = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-complete-home-')))
+  cwd = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-complete-cwd-')))
   const cache = openCache({ boardSlug: 'demo', cwd, home, env: {} })
   cache.columns.putMany('demo', [
     column('todo', 'Todo', 0, 'backlog'),
@@ -46,7 +46,7 @@ async function complete(...words: string[]): Promise<string[]> {
   return text.split('\n').filter(Boolean)
 }
 
-describe('yuzie __complete (§18 Session 17)', () => {
+describe('weslo __complete (§18 Session 17)', () => {
   it('offers commands, with descriptions, filtered by what is typed', async () => {
     const all = await complete('')
     expect(all.map((line) => line.split('\t')[0])).toEqual(
@@ -110,21 +110,21 @@ describe('yuzie __complete (§18 Session 17)', () => {
 })
 
 describe('the bash script, in bash (§18 Session 17)', () => {
-  it('completes card numbers through `yuzie __complete`', () => {
-    // A `yuzie` on PATH that runs this source tree's program in-process.
+  it('completes card numbers through `weslo __complete`', () => {
+    // A `weslo` on PATH that runs this source tree's program in-process.
     const bin = join(home, 'bin')
     mkdirSync(bin, { recursive: true })
     const cli = new URL('../dist/index.js', import.meta.url).pathname
-    writeFileSync(join(bin, 'yuzie'), `#!/bin/sh\nexec "${process.execPath}" "${cli}" "$@"\n`)
-    chmodSync(join(bin, 'yuzie'), 0o755)
+    writeFileSync(join(bin, 'weslo'), `#!/bin/sh\nexec "${process.execPath}" "${cli}" "$@"\n`)
+    chmodSync(join(bin, 'weslo'), 0o755)
     const out = execFileSync(
       'bash',
       [
         '-c',
         `${completionScript('bash')}
-COMP_WORDS=(yuzie move "")
+COMP_WORDS=(weslo move "")
 COMP_CWORD=2
-_yuzie
+_weslo
 printf '%s\\n' "\${COMPREPLY[@]}"`,
       ],
       { cwd, env: { ...env(), PATH: `${bin}:${process.env.PATH}` }, encoding: 'utf8' },
@@ -134,7 +134,7 @@ printf '%s\\n' "\${COMPREPLY[@]}"`,
 
   it('prints a script for each shell, and refuses others', async () => {
     for (const shell of ['bash', 'zsh', 'fish'] as const)
-      expect(completionScript(shell)).toContain('yuzie __complete')
+      expect(completionScript(shell)).toContain('weslo __complete')
     const code = await run(['completion', 'powershell'], {
       stdout: new PassThrough(),
       stderr: new PassThrough(),

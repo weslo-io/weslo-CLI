@@ -1,5 +1,5 @@
 /**
- * The one place `@yuzie/core` touches a runtime capability.
+ * The one place `@weslo/core` touches a runtime capability.
  *
  * `globalThis.crypto` rather than `node:crypto` keeps the package importable in a
  * browser, which SPEC.md §13.1 requires of everything the SDK depends on. Node 22+

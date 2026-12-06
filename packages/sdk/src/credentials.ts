@@ -1,8 +1,8 @@
 /**
  * Credential resolution (SPEC.md §13.3). Node only.
  *
- * Precedence: `YUZIE_TOKEN` → OS keychain entry `yuzie:<server>` → the file
- * `~/.yuzie/credentials` (mode 0600). Tokens are keyed by server so one machine
+ * Precedence: `WESLO_TOKEN` → OS keychain entry `weslo:<server>` → the file
+ * `~/.weslo/credentials` (mode 0600). Tokens are keyed by server so one machine
  * can be logged in to the hosted service and a self-hosted one at once.
  *
  * The keychain is reached through the platform's own CLI (`security` on macOS,
@@ -15,8 +15,8 @@ import { chmod, mkdir, readFile, rename, stat, writeFile } from 'node:fs/promise
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 
-export const TOKEN_ENV = 'YUZIE_TOKEN'
-export const KEYCHAIN_ACCOUNT = 'yuzie'
+export const TOKEN_ENV = 'WESLO_TOKEN'
+export const KEYCHAIN_ACCOUNT = 'weslo'
 
 export type CredentialSource = 'env' | 'keychain' | 'file'
 
@@ -53,17 +53,17 @@ interface CredentialsFile {
   readonly servers: Record<string, { readonly token: string }>
 }
 
-/** `https://api.yuzie.dev/v1/` and `https://api.yuzie.dev/v1` are one server. */
+/** `https://api.weslo.dev/v1/` and `https://api.weslo.dev/v1` are one server. */
 export function serverKey(baseUrl: string): string {
   return baseUrl.trim().replace(/\/+$/, '')
 }
 
 export function keychainService(baseUrl: string): string {
-  return `yuzie:${serverKey(baseUrl)}`
+  return `weslo:${serverKey(baseUrl)}`
 }
 
 export function credentialsPath(home: string = homedir()): string {
-  return join(home, '.yuzie', 'credentials')
+  return join(home, '.weslo', 'credentials')
 }
 
 // ---------------------------------------------------------------------------
@@ -143,7 +143,7 @@ export function systemKeychain(
       async set(service, token) {
         const result = await run(
           'secret-tool',
-          ['store', `--label=Yuzie (${service})`, 'service', service],
+          ['store', `--label=Weslo (${service})`, 'service', service],
           token,
         )
         return result.code === 0

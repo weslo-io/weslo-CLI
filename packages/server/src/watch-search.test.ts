@@ -6,7 +6,7 @@ import {
   type Card,
   CardListResponseSchema,
   type EventEnvelope,
-} from '@yuzie/core'
+} from '@weslo/core'
 import { and, eq } from 'drizzle-orm'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {

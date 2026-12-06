@@ -9,7 +9,7 @@
  * toast still says it.
  */
 import { spawn } from 'node:child_process'
-import { printable } from '@yuzie/core'
+import { printable } from '@weslo/core'
 import type { Notify } from './source.js'
 
 type Env = Readonly<Record<string, string | undefined>>
@@ -42,7 +42,7 @@ export function notifyCommand(
         args: ['-e', `display notification ${appleScript(m)} with title ${appleScript(t)}`],
       }
     case 'linux':
-      return { program: 'notify-send', args: ['--app-name=yuzie', '--', t, m] }
+      return { program: 'notify-send', args: ['--app-name=weslo', '--', t, m] }
     case 'win32':
       return {
         program: 'powershell.exe',
@@ -54,7 +54,7 @@ export function notifyCommand(
             '[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] > $null',
             '$xml = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent(1)',
             `$text = $xml.GetElementsByTagName('text'); $text[0].AppendChild($xml.CreateTextNode(${powerShell(t)})) > $null; $text[1].AppendChild($xml.CreateTextNode(${powerShell(m)})) > $null`,
-            "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('yuzie').Show([Windows.UI.Notifications.ToastNotification]::new($xml))",
+            "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('weslo').Show([Windows.UI.Notifications.ToastNotification]::new($xml))",
           ].join('; '),
         ],
       }
@@ -68,7 +68,7 @@ export async function osNotifier(
   env: Env,
   platform: NodeJS.Platform = process.platform,
 ): Promise<Notify | null> {
-  if (!enabled || env.YUZIE_NO_NOTIFY === '1' || env.CI !== undefined) return null
+  if (!enabled || env.WESLO_NO_NOTIFY === '1' || env.CI !== undefined) return null
   if (notifyCommand(platform, '', '') === null) return null
   return (title, message) => {
     const command = notifyCommand(platform, title, message)

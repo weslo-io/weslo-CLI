@@ -18,7 +18,7 @@ import type {
   EventEnvelope,
   GitSummary,
   Priority,
-} from '@yuzie/core'
+} from '@weslo/core'
 import { backoffDelayMs } from './backoff.js'
 import { type Database, loadNodeSqlite, openNodeSqlite, type Statement } from './node-sqlite.js'
 import { MIGRATIONS, SCHEMA_VERSION } from './schema.js'
@@ -35,7 +35,7 @@ import type {
   OutboxOp,
   SyncState,
   SyncStateStore,
-  YuzieCache,
+  WesloCache,
 } from './types.js'
 
 export interface SqliteCacheOptions {
@@ -416,7 +416,7 @@ function groupBy<T>(rows: readonly T[], key: (row: T) => number): Map<number, T[
 // Driver
 // ---------------------------------------------------------------------------
 
-export function openSqliteCache(options: SqliteCacheOptions): YuzieCache {
+export function openSqliteCache(options: SqliteCacheOptions): WesloCache {
   loadSqlite()
   if (options.location !== ':memory:') {
     mkdirSync(dirname(options.location), { recursive: true })

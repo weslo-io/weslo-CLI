@@ -3,7 +3,7 @@
  * optional style. Widths are measured before any escape codes are added, so
  * every line is exactly as wide as the terminal no matter which theme paints it.
  */
-import { printable } from '@yuzie/core'
+import { printable } from '@weslo/core'
 import { cells, glyphs, head, sliceCells } from '../cells.js'
 import type { Style, Theme } from './theme.js'
 

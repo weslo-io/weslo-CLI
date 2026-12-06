@@ -11,7 +11,7 @@ import {
   STREAM_PROTOCOL,
   streamProtocols,
   type WelcomeFrame,
-} from '@yuzie/core'
+} from '@weslo/core'
 import { WebSocket } from 'ws'
 import type { TestServer } from './harness.js'
 

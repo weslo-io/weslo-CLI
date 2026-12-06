@@ -2,9 +2,9 @@
  * Just enough of the REST API for a real SDK board to open against, with
  * routes a test can replace — to hold a write open, or answer it with a 409.
  */
-import type { Card, Column } from '@yuzie/core'
-import type { FetchLike, RequestInitLike, ResponseLike } from '@yuzie/sdk'
-import { type Board, createClient } from '@yuzie/sdk'
+import type { Card, Column } from '@weslo/core'
+import type { FetchLike, RequestInitLike, ResponseLike } from '@weslo/sdk'
+import { type Board, createClient } from '@weslo/sdk'
 
 const BOARD_ID = '11111111-1111-4111-8111-111111111111'
 const T = '2026-08-19T09:00:00.000Z'

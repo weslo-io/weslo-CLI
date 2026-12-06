@@ -15,9 +15,9 @@ let redis: StartedRedisContainer | undefined
 export async function setup(): Promise<void> {
   ;[postgres, redis] = await Promise.all([
     new PostgreSqlContainer('postgres:16-alpine')
-      .withDatabase('yuzie')
-      .withUsername('yuzie')
-      .withPassword('yuzie')
+      .withDatabase('weslo')
+      .withUsername('weslo')
+      .withPassword('weslo')
       .start(),
     new RedisContainer('redis:7-alpine').start(),
   ])

@@ -4,7 +4,7 @@
  * REST replay (`GET /events`) and the realtime gateway's resume both read
  * through here, so a client sees the same envelope whichever path delivered it.
  */
-import type { BoardSnapshot, EventEnvelope } from '@yuzie/core'
+import type { BoardSnapshot, EventEnvelope } from '@weslo/core'
 import { and, asc, desc, eq, gt, gte, lt, lte } from 'drizzle-orm'
 import type { Database } from '../db/client.js'
 import { boards, columns, events, labels, users } from '../db/schema.js'
@@ -81,7 +81,7 @@ export async function loadEvents(
 
 type LogRow = { event: typeof events.$inferSelect; actor: string | null }
 
-// Every payload was validated against @yuzie/core before it was stored
+// Every payload was validated against @weslo/core before it was stored
 // (services/mutate.ts), so it is not parsed a second time on the way out.
 function toEnvelope({ event, actor }: LogRow): EventEnvelope {
   return {

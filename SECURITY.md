@@ -7,14 +7,14 @@ Please don't report a security problem in a public issue.
 Report it privately instead: on this repository, go to Security → **Report a
 vulnerability**. Only the maintainer sees it.
 
-Include what an attacker can do, the version (`yuzie --version`), and how to reproduce it. You'll
+Include what an attacker can do, the version (`weslo --version`), and how to reproduce it. You'll
 get an answer within a week. A fix is released before the details are made public.
 
 ## In scope
 
-- the `yuzie` CLI, the board, and the MCP server (`yuzie mcp`);
-- the server (`@yuzie/server` and its Docker image);
-- the SDK and the other `@yuzie/*` packages.
+- the `weslo` CLI, the board, and the MCP server (`weslo mcp`);
+- the server (`@weslo/server` and its Docker image);
+- the SDK and the other `@weslo/*` packages.
 
 For example:
 - a token or other secret leaking (to logs, diagnostic bundles, the terminal or another user);
@@ -24,4 +24,4 @@ For example:
 
 ## Supported versions
 
-Fixes go into the latest release. Upgrade with `yuzie upgrade`, or pull the newest server image.
+Fixes go into the latest release. Upgrade with `weslo upgrade`, or pull the newest server image.

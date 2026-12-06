@@ -1,5 +1,5 @@
 ---
-"@yuzie/cli": patch
+"@weslo/cli": patch
 ---
 
 Under `--json`, a missing argument or an unknown option prints one `Error` document on stdout,

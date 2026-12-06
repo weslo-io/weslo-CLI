@@ -1,5 +1,5 @@
 ---
-"@yuzie/server": patch
+"@weslo/server": patch
 ---
 
 A card number in a URL must be digits: `/cards/1e3` and `/cards/1.5` are a 400 instead of card #1,

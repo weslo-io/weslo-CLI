@@ -1,12 +1,12 @@
-# Yuzie — Product & Engineering Specification
+# Weslo — Product & Engineering Specification
 
 **A collaborative, Git-aware project board for the terminal**
 
 Product & Engineering Spec · v1.0 · 19 August 2026
 
 > This file is the normative build contract for the project. It is the markdown
-> conversion of `yuzie-product-spec-v1.pdf`, which is kept alongside it in the repo
-> root. Every Claude Code session prompt in §18 begins by naming the sections to read.
+> conversion of the original v1 product spec. Every Claude Code session prompt in
+> §18 begins by naming the sections to read.
 
 ---
 
@@ -14,10 +14,10 @@ Product & Engineering Spec · v1.0 · 19 August 2026
 
 | Field | Value |
 | --- | --- |
-| Product name | Yuzie |
-| CLI binary | `yuzie` (alias `yz`) |
-| Distribution | npm package, runnable via `npx yuzie` |
-| Package scope | `@yuzie/*` on npm |
+| Product name | Weslo |
+| CLI binary | `weslo` (alias `wl`) |
+| Distribution | npm package, runnable via `npx weslo` |
+| Package scope | `@weslo/*` on npm |
 | Spec version | 1.0 |
 | Date | 19 August 2026 |
 | Status | Approved for build |
@@ -36,7 +36,7 @@ that both humans and the coding agent should treat as normative.
 
 ## 2. Executive Summary
 
-Yuzie is a collaborative kanban board that lives in the terminal and understands your Git
+Weslo is a collaborative kanban board that lives in the terminal and understands your Git
 repository.
 
 Developers spend their day in the terminal and the editor. Project tracking lives
@@ -44,34 +44,34 @@ somewhere else — a browser tab that costs a context switch every time. Existin
 task tools solve this by being single-player and Git-ignorant: a local TODO file with
 nicer rendering. They break the moment a second person joins.
 
-Yuzie takes the opposite position. It is **multiplayer first** and **Git-aware first**:
+Weslo takes the opposite position. It is **multiplayer first** and **Git-aware first**:
 
 - Every teammate connected to the same board sees changes instantly — card moves,
   assignments, comments, and who is currently working on what.
 - Cards are bound to real repository state. A card knows its branch, its commit count, its
   changed files, its PR, and the exact file and line where the work lives.
-- `yuzie claim 18` assigns the card, creates `task/18-fix-github-oauth`, checks it out, and
+- `weslo claim 18` assigns the card, creates `task/18-fix-github-oauth`, checks it out, and
   broadcasts "@rahul is working on #18" to everyone else's terminal.
 
 It ships as a **CLI first, TUI second**. Every operation is available as a one-shot command
-that composes with shell pipelines and scripts (`yuzie list --json | jq`). Running `yuzie`
+that composes with shell pipelines and scripts (`weslo list --json | jq`). Running `weslo`
 with no arguments opens the full interactive board for people who want to browse, drag, and
 read.
 
-Underneath both is a typed SDK (`@yuzie/sdk`) published alongside the CLI, so a VS Code
+Underneath both is a typed SDK (`@weslo/sdk`) published alongside the CLI, so a VS Code
 extension, a web dashboard, a CI job, or an AI agent can all drive the same board.
 
-**Positioning statement.** Yuzie is Trello for developers who never leave the terminal —
+**Positioning statement.** Weslo is Trello for developers who never leave the terminal —
 except it knows what branch you're on.
 
 **One-line pitch for the README.** A real-time, Git-aware kanban board for your team, in
-your terminal. `npx yuzie`.
+your terminal. `npx weslo`.
 
 ### 2.1 What success looks like for v1
 
 | Dimension | Target |
 | --- | --- |
-| Time to first board | < 60 seconds from `npx yuzie init` for a new user |
+| Time to first board | < 60 seconds from `npx weslo init` for a new user |
 | Latency of a change appearing on a teammate's screen | < 250 ms p95 on a normal connection |
 | Cold start of the TUI | < 400 ms to first paint |
 | Team size supported per board | 25 concurrent connections without degradation |
@@ -105,7 +105,7 @@ The common workarounds are all bad:
 | Chat-driven standups | Ephemeral, unstructured, not linked to code. |
 | Full web trackers | Correct feature set, wrong surface for the user we're targeting. |
 
-The gap Yuzie fills is a tool that is simultaneously **terminal-native, multiplayer, and
+The gap Weslo fills is a tool that is simultaneously **terminal-native, multiplayer, and
 repository-aware**. None of the three alone is novel. The combination is the product.
 
 ### 3.3 Why now
@@ -113,7 +113,7 @@ repository-aware**. None of the three alone is novel. The combination is the pro
 - Terminal UIs are cheap to build well (Ink, modern truecolor terminals, wide Nerd Font adoption).
 - `npx` makes zero-install distribution to developers trivial.
 - AI coding agents have become a new class of board participant — an agent that can claim a
-  card, open a branch, and report progress needs exactly this API surface. Yuzie is designed
+  card, open a branch, and report progress needs exactly this API surface. Weslo is designed
   so an agent is a first-class assignee, not a bolt-on.
 
 ---
@@ -140,7 +140,7 @@ repository-aware**. None of the three alone is novel. The combination is the pro
 - Designer, PM, or part-time contributor who doesn't live in the terminal.
 - Needs read access and the ability to file and comment.
 - **Job to be done:** "Let me drop a task into the team's board without learning their tooling."
-- Served by the SDK-backed web read view (v2) and by `yuzie` running in its simplest interactive mode.
+- Served by the SDK-backed web read view (v2) and by `weslo` running in its simplest interactive mode.
 
 ### 4.4 Fourth participant — the agent
 
@@ -153,7 +153,7 @@ repository-aware**. None of the three alone is novel. The combination is the pro
 ### 4.5 Anti-persona
 
 Enterprise program managers who need epics, portfolios, story points, burndown charts, custom
-workflows, and permission matrices. Yuzie will never serve them well and should not try.
+workflows, and permission matrices. Weslo will never serve them well and should not try.
 
 ---
 
@@ -164,8 +164,8 @@ workflows, and permission matrices. Yuzie will never serve them well and should 
 1. **CLI is the product; the TUI is a client.** Every capability must be reachable
    non-interactively. If a feature can only be done by arrow keys, it's a design bug.
 2. **Scriptable by default.** Every read command supports `--json`. Every write command
-   returns a meaningful exit code. `yuzie` composes with `jq`, `fzf`, git hooks, and CI.
-3. **The repository is the source of truth for code state.** Yuzie never asks a human to type
+   returns a meaningful exit code. `weslo` composes with `jq`, `fzf`, git hooks, and CI.
+3. **The repository is the source of truth for code state.** Weslo never asks a human to type
    what Git already knows: branch, commits, files changed, PR status.
 4. **Optimistic and local-first.** Actions apply instantly to the local view and reconcile with
    the server. Latency is never a reason to hesitate before pressing a key.
@@ -173,7 +173,7 @@ workflows, and permission matrices. Yuzie will never serve them well and should 
    notification feed.
 6. **Boring, legible protocol.** JSON over HTTP and WebSocket, an append-only event log,
    monotonic sequence numbers. No CRDT unless the data model demands it (it doesn't — see §11.4).
-7. **Zero-config first run.** `npx yuzie` in a Git repo should produce something useful before
+7. **Zero-config first run.** `npx weslo` in a Git repo should produce something useful before
    the user reads any docs.
 8. **Agents are users.** Anything a human can do over the API, a scoped token can do.
 
@@ -189,9 +189,9 @@ workflows, and permission matrices. Yuzie will never serve them well and should 
   attribution, changed-file counts, PR link (§9).
 - Code anchors (`file:line`) and open-in-editor / open-in-browser.
 - Offline read + queued writes with reconciliation.
-- Typed SDK `@yuzie/sdk`.
+- Typed SDK `@weslo/sdk`.
 - Self-hostable server (Docker Compose) and a hosted default.
-- Agent tokens + a `yuzie mcp` server so coding agents can drive the board.
+- Agent tokens + a `weslo mcp` server so coding agents can drive the board.
 
 ### 5.3 Explicitly out of scope for v1.0
 
@@ -199,7 +199,7 @@ workflows, and permission matrices. Yuzie will never serve them well and should 
 | --- | --- |
 | Web UI | Terminal is the wedge. SDK makes it cheap later. |
 | Swimlanes, epics, sprints, story points | Trello-clone trap. Adds model complexity, serves the anti-persona. |
-| Custom workflow engines / automation builder | v2 at the earliest; `yuzie hooks` covers 80% of it. |
+| Custom workflow engines / automation builder | v2 at the earliest; `weslo hooks` covers 80% of it. |
 | File attachments (binary upload) | Links only in v1. Storage cost and scope. |
 | Two-way GitHub Issues sync | One-way link only in v1. Bidirectional sync is a product on its own. |
 | Time tracking | Derivable from events later. |
@@ -209,7 +209,7 @@ workflows, and permission matrices. Yuzie will never serve them well and should 
 ### 5.4 Version horizon
 
 - **v1.0** — everything in §5.2.
-- **v1.1** — GitHub Issues one-way import, saved filters, board templates, `yuzie stats`.
+- **v1.1** — GitHub Issues one-way import, saved filters, board templates, `weslo stats`.
 - **v1.5** — read-only web view generated from SDK, VS Code extension.
 - **v2.0** — bidirectional issue sync, automation rules, multi-repo boards.
 
@@ -224,37 +224,37 @@ work end-to-end before v1.0 ships.
 
 ```console
 $ cd ~/code/payments-api
-$ npx yuzie init
+$ npx weslo init
 
-yuzie · collaborative git-aware kanban
+weslo · collaborative git-aware kanban
 
 ✓ Git repository detected: payments-api (github.com/acme/payments-api)
 ✓ Default branch: main
 ? Sign in with GitHub? (Y/n) y
-→ Opening https://yuzie.dev/device and waiting…
+→ Opening https://weslo.dev/device and waiting…
   Code: WXYZ-4821
 ✓ Signed in as @rahul
 ? Board name: (payments-api)
 ? Columns: (Todo, Doing, Review, Done)
 ✓ Board "payments-api" created
-✓ Wrote .yuzie/config.json
-✓ Added .yuzie/cache/ to .gitignore
+✓ Wrote .weslo/config.json
+✓ Added .weslo/cache/ to .gitignore
 ✓ Installed git hooks (post-commit, post-checkout)
 
 Invite your team:
-  yuzie invite adarsh@acme.dev
-  yuzie share          # prints a join link
+  weslo invite adarsh@acme.dev
+  weslo share          # prints a join link
 
-Next: yuzie add "Fix GitHub OAuth"
+Next: weslo add "Fix GitHub OAuth"
 ```
 
 ### 6.2 Journey B — Daily loop for an engineer
 
 ```console
-$ yuzie                     # opens the TUI, sees the board
+$ weslo                     # opens the TUI, sees the board
 # arrow to #18, presses `c` to claim
 
-$ yuzie claim 18
+$ weslo claim 18
 ✓ #18 assigned to @rahul
 ✓ Moved to Doing
 ✓ Created branch task/18-fix-github-oauth
@@ -263,13 +263,13 @@ $ yuzie claim 18
 
 # ... writes code, commits normally ...
 $ git commit -m "fix: handle oauth callback state mismatch"
-[yuzie] linked commit a3f9c21 → #18
+[weslo] linked commit a3f9c21 → #18
 
-$ yuzie comment 18 "Callback was dropping the state param. Fixed."
-$ yuzie move 18 review
+$ weslo comment 18 "Callback was dropping the state param. Fixed."
+$ weslo move 18 review
 ✓ #18 → Review · @priya notified (watching)
 
-$ yuzie finish 18
+$ weslo finish 18
 ⚠ Branch task/18-fix-github-oauth has 2 uncommitted files
 ? Continue anyway? (y/N)
 ```
@@ -277,18 +277,18 @@ $ yuzie finish 18
 ### 6.3 Journey C — Lead checking the board's true state
 
 ```console
-$ yuzie list --status doing --json | jq '.[] | {id, title, assignee, staleDays}'
+$ weslo list --status doing --json | jq '.[] | {id, title, assignee, staleDays}'
 
-$ yuzie list --stale 2d
+$ weslo list --stale 2d
 #21  Fix websocket reconnect   @rahul   Doing   claimed 3d ago · 0 commits
 #24  Rate limiter              @adarsh  Doing   claimed 2d ago · 1 commit · no push
 
-$ yuzie card 21
+$ weslo card 21
 ```
 
 ### 6.4 Journey D — Two people, live
 
-Rahul's terminal, TUI open. Priya, elsewhere, runs `yuzie move 15 done`.
+Rahul's terminal, TUI open. Priya, elsewhere, runs `weslo move 15 done`.
 
 Within ~200 ms Rahul's board re-renders: card #15 slides to Done, and a transient toast
 appears at the bottom:
@@ -300,14 +300,14 @@ appears at the bottom:
 ### 6.5 Journey E — Agent claims a card
 
 ```console
-$ yuzie assign 27 @claude
+$ weslo assign 27 @claude
 ✓ #27 assigned to @claude (agent)
 
 # Agent, running elsewhere with an agent token:
-#   yuzie claim 27 --agent
-#   yuzie comment 27 "Starting. Plan: 3 steps…"
-#   yuzie check 27 1 --done
-#   yuzie move 27 review
+#   weslo claim 27 --agent
+#   weslo comment 27 "Starting. Plan: 3 steps…"
+#   weslo check 27 1 --done
+#   weslo move 27 review
 
 # Rahul sees, live:
 ● @claude ● working on #27 · 4 commits · 12 files
@@ -316,13 +316,13 @@ $ yuzie assign 27 @claude
 ### 6.6 Journey F — Jumping straight into the code
 
 ```console
-$ yuzie card 18
+$ weslo card 18
 …
 Code    src/auth/oauth.ts:42
 Branch  task/18-fix-github-oauth
 
-$ yuzie open 18              # opens $EDITOR at src/auth/oauth.ts:42
-$ yuzie open 18 --github     # opens the PR / branch compare view in browser
+$ weslo open 18              # opens $EDITOR at src/auth/oauth.ts:42
+$ weslo open 18 --github     # opens the PR / branch compare view in browser
 ```
 
 ---
@@ -332,9 +332,9 @@ $ yuzie open 18 --github     # opens the PR / branch compare view in browser
 ### 7.1 Invocation model
 
 ```
-yuzie                              # no args → launch TUI on the current board
-yuzie <command> [args] [flags]
-yz <command> [args] [flags]        # `yz` is installed as a short alias
+weslo                              # no args → launch TUI on the current board
+weslo <command> [args] [flags]
+wl <command> [args] [flags]        # `wl` is installed as a short alias
 ```
 
 Global flags available on every command:
@@ -342,7 +342,7 @@ Global flags available on every command:
 | Flag | Effect |
 | --- | --- |
 | `--json` | Machine-readable output. Suppresses all colour/spinners. |
-| `--board <slug>` | Target a board other than the one in `.yuzie/config.json`. |
+| `--board <slug>` | Target a board other than the one in `.weslo/config.json`. |
 | `--no-color` | Disable ANSI colour (also honours `NO_COLOR`). |
 | `--quiet`, `-q` | Only errors. |
 | `--verbose`, `-v` | Debug logging to stderr. |
@@ -357,86 +357,86 @@ Global flags available on every command:
 
 | Command | Description |
 | --- | --- |
-| `yuzie init` | Detect repo, authenticate, create or link a board, write config, install hooks. |
-| `yuzie login` | Device-code auth flow; stores token in OS keychain (fallback: `~/.yuzie/credentials`). |
-| `yuzie logout` | Revoke local token. |
-| `yuzie whoami` | Print current user, workspace, board, connection state. |
-| `yuzie link <board-slug>` | Attach the current repo to an existing board. |
-| `yuzie unlink` | Detach repo from board (keeps board on server). |
+| `weslo init` | Detect repo, authenticate, create or link a board, write config, install hooks. |
+| `weslo login` | Device-code auth flow; stores token in OS keychain (fallback: `~/.weslo/credentials`). |
+| `weslo logout` | Revoke local token. |
+| `weslo whoami` | Print current user, workspace, board, connection state. |
+| `weslo link <board-slug>` | Attach the current repo to an existing board. |
+| `weslo unlink` | Detach repo from board (keeps board on server). |
 
 **Boards**
 
 | Command | Description |
 | --- | --- |
-| `yuzie boards` | List boards you're a member of. |
-| `yuzie boards create <name>` | Create a board. |
-| `yuzie boards rename <slug> <name>` | Rename. |
-| `yuzie boards archive <slug>` | Archive (soft delete). |
-| `yuzie columns` | List columns for the current board. |
-| `yuzie columns add <name> [--after <name>]` | Add a column. |
-| `yuzie columns rm <name>` | Remove a column (must be empty). |
+| `weslo boards` | List boards you're a member of. |
+| `weslo boards create <name>` | Create a board. |
+| `weslo boards rename <slug> <name>` | Rename. |
+| `weslo boards archive <slug>` | Archive (soft delete). |
+| `weslo columns` | List columns for the current board. |
+| `weslo columns add <name> [--after <name>]` | Add a column. |
+| `weslo columns rm <name>` | Remove a column (must be empty). |
 
 **Cards — the core**
 
 | Command | Description |
 | --- | --- |
-| `yuzie add <title> [flags]` | Create a card. Flags: `--desc`, `--assign @u`, `--column <c>`, `--label <l>`, `--due <date>`, `--anchor <file:line>`, `--priority <p>`. |
-| `yuzie list [flags]` | List cards. Flags: `--status`/`--column`, `--assignee @u`, `--label`, `--mine`, `--watching`, `--stale <dur>`, `--search <q>`, `--limit`, `--sort`. |
-| `yuzie card <id>` | Full card detail view (read-only render). |
-| `yuzie move <id> <column>` | Move a card. Column matched case-insensitively by prefix. |
-| `yuzie assign <id> @user [@user…]` | Assign one or more people/agents. `--clear` to unassign. |
-| `yuzie claim <id>` | Assign to self + move to Doing + create/checkout branch (§9.3). |
-| `yuzie start <id>` | Like `claim` but does not create a branch (or reuses an existing one). |
-| `yuzie finish <id>` | Pre-flight checks, then move to the "done-ward" column. |
-| `yuzie done <id>` | Move directly to the final column. |
-| `yuzie comment <id> <text>` | Add a comment. `-` reads from stdin, `--editor` opens `$EDITOR`. |
-| `yuzie edit <id>` | Open card in `$EDITOR` as YAML front-matter + markdown; save to apply a diff. |
-| `yuzie rm <id>` | Delete a card (confirmation required). |
-| `yuzie watch <id>` / `yuzie unwatch <id>` | Subscribe to a card's activity. |
-| `yuzie check <id> <n> [--done\|--undone]` | Toggle checklist item n. |
-| `yuzie check <id> add <text>` | Append a checklist item. |
-| `yuzie label <id> <label…>` | Add labels. `--rm` to remove. |
-| `yuzie due <id> <date>` | Set/clear due date (natural language accepted: `friday`, `+3d`). |
-| `yuzie priority <id> <p0..p3>` | Set priority. |
+| `weslo add <title> [flags]` | Create a card. Flags: `--desc`, `--assign @u`, `--column <c>`, `--label <l>`, `--due <date>`, `--anchor <file:line>`, `--priority <p>`. |
+| `weslo list [flags]` | List cards. Flags: `--status`/`--column`, `--assignee @u`, `--label`, `--mine`, `--watching`, `--stale <dur>`, `--search <q>`, `--limit`, `--sort`. |
+| `weslo card <id>` | Full card detail view (read-only render). |
+| `weslo move <id> <column>` | Move a card. Column matched case-insensitively by prefix. |
+| `weslo assign <id> @user [@user…]` | Assign one or more people/agents. `--clear` to unassign. |
+| `weslo claim <id>` | Assign to self + move to Doing + create/checkout branch (§9.3). |
+| `weslo start <id>` | Like `claim` but does not create a branch (or reuses an existing one). |
+| `weslo finish <id>` | Pre-flight checks, then move to the "done-ward" column. |
+| `weslo done <id>` | Move directly to the final column. |
+| `weslo comment <id> <text>` | Add a comment. `-` reads from stdin, `--editor` opens `$EDITOR`. |
+| `weslo edit <id>` | Open card in `$EDITOR` as YAML front-matter + markdown; save to apply a diff. |
+| `weslo rm <id>` | Delete a card (confirmation required). |
+| `weslo watch <id>` / `weslo unwatch <id>` | Subscribe to a card's activity. |
+| `weslo check <id> <n> [--done\|--undone]` | Toggle checklist item n. |
+| `weslo check <id> add <text>` | Append a checklist item. |
+| `weslo label <id> <label…>` | Add labels. `--rm` to remove. |
+| `weslo due <id> <date>` | Set/clear due date (natural language accepted: `friday`, `+3d`). |
+| `weslo priority <id> <p0..p3>` | Set priority. |
 
 **Git & code**
 
 | Command | Description |
 | --- | --- |
-| `yuzie branch <id>` | Print (and optionally create) the branch for a card. |
-| `yuzie anchor <id> <file:line>` | Attach a code location to a card. |
-| `yuzie open <id>` | Open the anchor in `$EDITOR`. `--github`, `--browser`, `--pr` variants. |
-| `yuzie commits <id>` | List commits linked to a card. |
-| `yuzie sync` | Force a full reconcile (push queued writes, pull latest, re-scan Git). |
-| `yuzie hooks install\|uninstall` | Manage the Git hooks. |
+| `weslo branch <id>` | Print (and optionally create) the branch for a card. |
+| `weslo anchor <id> <file:line>` | Attach a code location to a card. |
+| `weslo open <id>` | Open the anchor in `$EDITOR`. `--github`, `--browser`, `--pr` variants. |
+| `weslo commits <id>` | List commits linked to a card. |
+| `weslo sync` | Force a full reconcile (push queued writes, pull latest, re-scan Git). |
+| `weslo hooks install\|uninstall` | Manage the Git hooks. |
 
 **Team & awareness**
 
 | Command | Description |
 | --- | --- |
-| `yuzie invite <email\|@github>` | Invite to the current board. `--role viewer\|member\|owner`. |
-| `yuzie members` | List members with roles and last-seen. |
-| `yuzie who` | Show presence: who's online, viewing, working on what. |
-| `yuzie activity [--since <dur>] [--card <id>]` | Activity feed. |
-| `yuzie feed` | Stream live events to stdout (blocking; great for a tmux pane). |
+| `weslo invite <email\|@github>` | Invite to the current board. `--role viewer\|member\|owner`. |
+| `weslo members` | List members with roles and last-seen. |
+| `weslo who` | Show presence: who's online, viewing, working on what. |
+| `weslo activity [--since <dur>] [--card <id>]` | Activity feed. |
+| `weslo feed` | Stream live events to stdout (blocking; great for a tmux pane). |
 
 **Automation & integration**
 
 | Command | Description |
 | --- | --- |
-| `yuzie token create --name <n> --role <r>` | Mint a scoped token (for CI/agents). |
-| `yuzie mcp` | Run an MCP server over stdio exposing board tools to an AI agent. |
-| `yuzie serve` | Run the board server locally (self-host / dev). |
-| `yuzie export [--format json\|md\|csv]` | Export the board. |
-| `yuzie import <file>` | Import cards from JSON/CSV/markdown checklist. |
-| `yuzie completion <shell>` | Emit shell completion script. |
+| `weslo token create --name <n> --role <r>` | Mint a scoped token (for CI/agents). |
+| `weslo mcp` | Run an MCP server over stdio exposing board tools to an AI agent. |
+| `weslo serve` | Run the board server locally (self-host / dev). |
+| `weslo export [--format json\|md\|csv]` | Export the board. |
+| `weslo import <file>` | Import cards from JSON/CSV/markdown checklist. |
+| `weslo completion <shell>` | Emit shell completion script. |
 
 ### 7.3 Output contract
 
 **Human mode.** Colour, aligned columns, relative timestamps ("2m ago"), truncation to
 terminal width, symbols: `●` working, `○` idle, `✓` done, `⚠` warning, `→` transition.
 
-Example `yuzie list`:
+Example `weslo list`:
 
 ```
 #    TITLE                     ASSIGNEE   COLUMN    BRANCH                 ACT
@@ -452,7 +452,7 @@ Example `yuzie list`:
 
 ```json
 {
-  "apiVersion": "yuzie/v1",
+  "apiVersion": "weslo/v1",
   "kind": "CardList",
   "data": [
     {
@@ -493,7 +493,7 @@ Example `yuzie list`:
 ### 7.5 Card ID resolution
 
 Card IDs are per-board monotonic integers shown as `#18`. Every command accepts `18`, `#18`,
-or a unique title prefix in interactive contexts. `yuzie move oauth doing` resolves fuzzily
+or a unique title prefix in interactive contexts. `weslo move oauth doing` resolves fuzzily
 and asks for disambiguation if ambiguous (or fails with exit 4 under `--yes`/`--json`).
 
 ---
@@ -510,7 +510,7 @@ and asks for disambiguation if ambiguous (or fails with exit 4 under `--yes`/`--
 ### 8.2 Board view
 
 ```
-┌ yuzie · payments-api ─────────────────────────────────── ● 4 online · synced ─┐
+┌ weslo · payments-api ─────────────────────────────────── ● 4 online · synced ─┐
 │                                                                               │
 │ ┌──────── TODO (3) ────────┬─────── DOING (2) ───────┬────── REVIEW (1) ─────┐ │
 │ │                          │                         │                       │ │
@@ -539,7 +539,7 @@ Layout rules:
 
 ### 8.3 Card detail view
 
-Opened with `Enter` or `yuzie card <id>`.
+Opened with `Enter` or `weslo card <id>`.
 
 ```
 ┌ #18 Fix GitHub OAuth ─────────────────────────────────────────────────────────┐
@@ -624,14 +624,14 @@ Vim-style `gg` / `G` jump to first/last card in a column. `1`–`9` jump to the 
 
 ## 9. Git Integration — The Differentiator
 
-This is the feature that makes Yuzie a developer tool rather than a Trello skin. It must feel
+This is the feature that makes Weslo a developer tool rather than a Trello skin. It must feel
 like the board already knew.
 
 ### 9.1 What a card derives from Git
 
 | Field | Derivation |
 | --- | --- |
-| `branch` | Explicit link stored on the card, created by `claim`/`start` or attached by `yuzie branch <id> --link <name>` |
+| `branch` | Explicit link stored on the card, created by `claim`/`start` or attached by `weslo branch <id> --link <name>` |
 | `commits` | `git log <base>..<branch>` plus any commit whose message or trailer references `#<id>` |
 | `filesChanged` | `git diff --name-only <merge-base> <branch>` |
 | `additions` / `deletions` | `git diff --shortstat` |
@@ -647,7 +647,7 @@ and avoids asking for repo scopes.
 
 ### 9.2 Branch naming
 
-Default template, configurable in `.yuzie/config.json`:
+Default template, configurable in `.weslo/config.json`:
 
 ```
 task/{id}-{slugified-title}
@@ -662,10 +662,10 @@ with `{id}`, `{slug}`, `{user}`, `{column}`.
 If the branch already exists locally, `claim` checks it out instead of creating it. If it
 exists remotely, it fetches and tracks it.
 
-### 9.3 `yuzie claim` — precise semantics
+### 9.3 `weslo claim` — precise semantics
 
 ```
-yuzie claim <id> [--no-branch] [--from <base>] [--force]
+weslo claim <id> [--no-branch] [--from <base>] [--force]
 ```
 
 1. Resolve card; fail with exit 4 if not found.
@@ -683,10 +683,10 @@ yuzie claim <id> [--no-branch] [--from <base>] [--force]
 8. If any server step fails, the Git branch is still created; the CLI queues the writes and
    reports `⚠ queued (offline)`. Git is never rolled back silently.
 
-### 9.4 `yuzie finish` — pre-flight
+### 9.4 `weslo finish` — pre-flight
 
 ```
-yuzie finish <id> [--skip-checks] [--push]
+weslo finish <id> [--skip-checks] [--push]
 ```
 
 Checks, in order, each reported as `✓` / `⚠`:
@@ -695,7 +695,7 @@ Checks, in order, each reported as `✓` / `⚠`:
 2. Branch has at least one commit beyond base.
 3. Branch pushed to upstream (offer `--push`).
 4. All checklist items complete.
-5. Tests: if `checks.test` is configured in `.yuzie/config.json`, run it and surface pass/fail.
+5. Tests: if `checks.test` is configured in `.weslo/config.json`, run it and surface pass/fail.
 6. PR exists (informational).
 
 Any `⚠` prompts for confirmation. `--skip-checks` bypasses. Then move the card to the
@@ -703,12 +703,12 @@ configured `finishColumn` (default `Review`, or `Done` if no review column exist
 
 ### 9.5 Git hooks
 
-`yuzie hooks install` writes (or appends to, preserving existing content) three hooks in
-`.git/hooks`, each a thin shell shim calling `yuzie __hook <name>`:
+`weslo hooks install` writes (or appends to, preserving existing content) three hooks in
+`.git/hooks`, each a thin shell shim calling `weslo __hook <name>`:
 
 | Hook | Behaviour |
 | --- | --- |
-| `post-commit` | Parse commit message for `#<id>`; else infer card from current branch name. Attach commit to card (async, non-blocking, 300 ms timeout). Print `[yuzie] linked commit <sha> → #<id>`. |
+| `post-commit` | Parse commit message for `#<id>`; else infer card from current branch name. Attach commit to card (async, non-blocking, 300 ms timeout). Print `[weslo] linked commit <sha> → #<id>`. |
 | `post-checkout` | If the new branch maps to a card, update presence to "working on #id"; if leaving, clear. |
 | `pre-push` | Refresh the card's git summary (commit count, files) so teammates see accurate numbers. Never blocks the push; failures are silent with `--verbose` exceptions. |
 
@@ -721,19 +721,19 @@ and exits 0 unconditionally.
 2. `#18` anywhere in the subject or body.
 3. Branch name matching `{id}` in the configured template.
 4. Card currently claimed by this user and in an in-progress column, if exactly one.
-5. Otherwise: unattributed (still recorded in a local buffer so `yuzie sync` can attribute later).
+5. Otherwise: unattributed (still recorded in a local buffer so `weslo sync` can attribute later).
 
 ### 9.7 Code anchors
 
 A card may hold one primary anchor and any number of secondary references:
 
 ```console
-$ yuzie anchor 18 src/auth/oauth.ts:42
-$ yuzie anchor 18 src/auth/oauth.ts:42-88   # range
-$ yuzie open 18                             # $EDITOR at that line
+$ weslo anchor 18 src/auth/oauth.ts:42
+$ weslo anchor 18 src/auth/oauth.ts:42-88   # range
+$ weslo open 18                             # $EDITOR at that line
 ```
 
-Editor command resolution: `$YUZIE_EDITOR` → `$VISUAL` → `$EDITOR` → detect (`code`, `cursor`,
+Editor command resolution: `$WESLO_EDITOR` → `$VISUAL` → `$EDITOR` → detect (`code`, `cursor`,
 `subl`, `nvim`, `vim`) → fail with a helpful message. Line-jump syntax is per-editor and lives
 in a small table (`code -g path:line`, `nvim +line path`, etc.).
 
@@ -756,7 +756,7 @@ stale anchor can be reported as `⚠ anchor may be stale (file changed since)`.
 │          └───────────┬───────┴─────────────────────┘                 │
 │                      ▼                                               │
 │           ┌──────────────────┐        ┌──────────────────┐           │
-│           │   @yuzie/sdk     │◄──────►│   @yuzie/git     │           │
+│           │   @weslo/sdk     │◄──────►│   @weslo/git     │           │
 │           │  api + ws + queue│        │  repo introspect │           │
 │           └────────┬─────────┘        └──────────────────┘           │
 │                    ▼                                                 │
@@ -767,7 +767,7 @@ stale anchor can be reported as `⚠ anchor may be stale (file changed since)`.
                         │  HTTPS (REST) + WSS (events)
                         ▼
 ┌──────────────────────────────────────────────────────────────────────┐
-│                    SERVER (@yuzie/server — Fastify)                  │
+│                    SERVER (@weslo/server — Fastify)                  │
 │  ┌────────────┐  ┌────────────┐  ┌───────────┐  ┌──────────────────┐ │
 │  │  REST API  │  │ WS gateway │  │  presence │  │ event log writer │ │
 │  └─────┬──────┘  └─────┬──────┘  └─────┬─────┘  └────────┬─────────┘ │
@@ -787,43 +787,43 @@ the Drizzle schema targets both.
 ### 10.2 Monorepo layout
 
 ```
-yuzie/
+weslo/
 ├─ package.json              # pnpm workspace root
 ├─ pnpm-workspace.yaml
 ├─ turbo.json                # task pipeline (build, test, lint, typecheck)
 ├─ .changeset/               # release management
 ├─ packages/
-│  ├─ core/                  # @yuzie/core — types, zod schemas, events, reducer
+│  ├─ core/                  # @weslo/core — types, zod schemas, events, reducer
 │  │  ├─ src/types.ts
 │  │  ├─ src/schema.ts
 │  │  ├─ src/events.ts
 │  │  ├─ src/reducer.ts
 │  │  ├─ src/rank.ts         # fractional index ordering
 │  │  └─ src/errors.ts
-│  ├─ sdk/                   # @yuzie/sdk — public programmatic client
+│  ├─ sdk/                   # @weslo/sdk — public programmatic client
 │  │  ├─ src/client.ts
 │  │  ├─ src/http.ts
 │  │  ├─ src/realtime.ts
 │  │  ├─ src/outbox.ts
 │  │  └─ src/resources/{cards,boards,comments,members}.ts
-│  ├─ git/                   # @yuzie/git — repo introspection
+│  ├─ git/                   # @weslo/git — repo introspection
 │  │  ├─ src/repo.ts
 │  │  ├─ src/branch.ts
 │  │  ├─ src/commits.ts
 │  │  ├─ src/hooks.ts
 │  │  └─ src/editor.ts
-│  ├─ store/                 # @yuzie/store — local SQLite cache + outbox
-│  ├─ cli/                   # @yuzie/cli — the `yuzie` binary
+│  ├─ store/                 # @weslo/store — local SQLite cache + outbox
+│  ├─ cli/                   # @weslo/cli — the `weslo` binary
 │  │  ├─ src/index.ts
 │  │  ├─ src/commands/*.ts
 │  │  ├─ src/render/*.ts     # human + json formatters
 │  │  └─ src/tui/            # Ink components
-│  ├─ server/                # @yuzie/server — Fastify API + WS
+│  ├─ server/                # @weslo/server — Fastify API + WS
 │  │  ├─ src/routes/*.ts
 │  │  ├─ src/ws/gateway.ts
 │  │  ├─ src/db/{schema,migrations}
 │  │  └─ src/auth/*.ts
-│  └─ mcp/                   # @yuzie/mcp — MCP server for agents
+│  └─ mcp/                   # @weslo/mcp — MCP server for agents
 ├─ apps/
 │  └─ docs/                  # documentation site (v1.1)
 └─ e2e/                      # cross-package end-to-end tests
@@ -1057,7 +1057,7 @@ CREATE TABLE api_tokens (
 );
 ```
 
-### 11.3 Local cache schema (SQLite, `.yuzie/cache/yuzie.db`)
+### 11.3 Local cache schema (SQLite, `.weslo/cache/weslo.db`)
 
 Mirrors `cards`, `columns`, `comments`, `checklist_items`, `git_links` as denormalised tables,
 plus two client-only tables:
@@ -1104,9 +1104,9 @@ event log is worth far more here than automatic merge.
 
 ## 12. API Specification
 
-Base URL `https://api.yuzie.dev/v1` (self-host: `http://localhost:8787/v1`). All requests carry
+Base URL `https://api.weslo.dev/v1` (self-host: `http://localhost:8787/v1`). All requests carry
 `Authorization: Bearer <token>`. All bodies are JSON. All schemas are defined once in
-`@yuzie/core` with zod and reused by the server (validation) and SDK (types).
+`@weslo/core` with zod and reused by the server (validation) and SDK (types).
 
 ### 12.1 REST endpoints
 
@@ -1165,7 +1165,7 @@ Codes: `unauthenticated`, `forbidden`, `card_not_found`, `board_not_found`,
 
 ### 12.2 WebSocket protocol
 
-Connect: `wss://api.yuzie.dev/v1/boards/:slug/stream?since=<lastSeq>`, authorization via
+Connect: `wss://api.weslo.dev/v1/boards/:slug/stream?since=<lastSeq>`, authorization via
 `Sec-WebSocket-Protocol` bearer sub-protocol.
 
 **Frames — client → server**
@@ -1220,21 +1220,21 @@ Connect: `wss://api.yuzie.dev/v1/boards/:slug/stream?since=<lastSeq>`, authoriza
 | `board.updated` | changed fields |
 | `presence.*` | transient, not persisted to the event log |
 
-Everything except `presence.*` is persisted, which means `yuzie activity` and the card Activity
+Everything except `presence.*` is persisted, which means `weslo activity` and the card Activity
 panel are simply projections over the event table. There is no separate audit log to maintain.
 
 ---
 
 ## 13. SDK, Configuration, and Extensibility
 
-### 13.1 `@yuzie/sdk`
+### 13.1 `@weslo/sdk`
 
 ```ts
-import { Yuzie } from "@yuzie/sdk";
+import { Weslo } from "@weslo/sdk";
 
-const board = await Yuzie.connect("payments-api", {
-  token: process.env.YUZIE_TOKEN,          // or reads the local credential store
-  baseUrl: "https://api.yuzie.dev/v1",     // optional
+const board = await Weslo.connect("payments-api", {
+  token: process.env.WESLO_TOKEN,          // or reads the local credential store
+  baseUrl: "https://api.weslo.dev/v1",     // optional
   offline: "queue",                        // "queue" | "fail"
 });
 
@@ -1269,7 +1269,7 @@ await board.close();
 
 Design rules for the SDK:
 
-- Fully typed from the zod schemas in `@yuzie/core`; no `any` in the public surface.
+- Fully typed from the zod schemas in `@weslo/core`; no `any` in the public surface.
 - Works in Node and (with `fetch`/`WebSocket` globals) in the browser — this is what makes the
   future web UI and VS Code extension cheap.
 - No CLI-specific concerns leak in (no chalk, no `process.exit`, no prompts).
@@ -1277,14 +1277,14 @@ Design rules for the SDK:
   `PermissionError`.
 - **The CLI must consume only the SDK.** If the CLI needs a raw HTTP call, that's a missing SDK method.
 
-### 13.2 `.yuzie/config.json` (per repo, committed)
+### 13.2 `.weslo/config.json` (per repo, committed)
 
 ```json
 {
   "version": 1,
   "board": "payments-api",
   "workspace": "acme",
-  "server": "https://api.yuzie.dev/v1",
+  "server": "https://api.weslo.dev/v1",
   "git": {
     "baseBranch": "main",
     "branchTemplate": "task/{id}-{slug}",
@@ -1309,15 +1309,15 @@ Design rules for the SDK:
 }
 ```
 
-Secrets never go here. `.yuzie/cache/` is gitignored automatically by `yuzie init`.
+Secrets never go here. `.weslo/cache/` is gitignored automatically by `weslo init`.
 
 ### 13.3 Credentials
 
-Precedence: `YUZIE_TOKEN` env var → OS keychain entry (`yuzie:<server>`) → `~/.yuzie/credentials`
-(mode 0600). `yuzie whoami --token` never prints the token; `yuzie token create` prints it
+Precedence: `WESLO_TOKEN` env var → OS keychain entry (`weslo:<server>`) → `~/.weslo/credentials`
+(mode 0600). `weslo whoami --token` never prints the token; `weslo token create` prints it
 exactly once.
 
-### 13.4 MCP server for agents (`yuzie mcp`)
+### 13.4 MCP server for agents (`weslo mcp`)
 
 Exposes the board to an AI coding agent over stdio using the Model Context Protocol. Tools exposed:
 
@@ -1338,10 +1338,10 @@ machine-driven.
 
 ### 13.5 Shell integration
 
-- `yuzie completion bash|zsh|fish` emits completion including dynamic card IDs and column names
+- `weslo completion bash|zsh|fish` emits completion including dynamic card IDs and column names
   from cache.
 - A suggested starship/prompt snippet shows the current card when on a `task/*` branch.
-- `yuzie feed` is designed to be run in a dedicated tmux pane as an ambient team activity ticker.
+- `weslo feed` is designed to be run in a dedicated tmux pane as an ambient team activity ticker.
 
 ---
 
@@ -1354,7 +1354,7 @@ machine-driven.
 | Board content | Unauthorised read by non-member | Every query scoped by membership; no board is public in v1 |
 | Auth token on disk | Local exfiltration | OS keychain first; file fallback 0600; token is board-scoped and revocable |
 | Agent token | Over-privileged automation | Tokens carry a role and an optional board scope; destructive ops gated |
-| Git hooks | Supply-chain via injected shell | Hooks are generated shims that only call the installed `yuzie` binary; content is idempotent and printed before writing |
+| Git hooks | Supply-chain via injected shell | Hooks are generated shims that only call the installed `weslo` binary; content is idempotent and printed before writing |
 | Server | Injection / mass assignment | zod validation on every route; Drizzle parameterised queries; explicit field allow-lists on PATCH |
 | Transport | MITM | TLS enforced; `http://` allowed only for localhost |
 | Replay | Duplicated writes | Idempotency keys with 24 h retention |
@@ -1377,36 +1377,36 @@ machine-driven.
 
 - **No repository code is ever sent to the server.** Only derived numbers (commit count, file
   count, branch name, file path of the anchor) and commit SHAs/messages that the user has
-  explicitly linked. This is stated plainly in the README and in `yuzie init`.
-- Telemetry is opt-in (`yuzie config set telemetry true`), anonymous, and never includes card
+  explicitly linked. This is stated plainly in the README and in `weslo init`.
+- Telemetry is opt-in (`weslo config set telemetry true`), anonymous, and never includes card
   titles, branch names, or paths. Off by default.
-- `yuzie export` produces a complete dump; account deletion removes all rows within 30 days.
+- `weslo export` produces a complete dump; account deletion removes all rows within 30 days.
 - Self-hosting is a first-class path, documented with a one-file `docker-compose.yml`.
 
 ---
 
 ## 15. Observability
 
-**Client.** Structured logs to `~/.yuzie/logs/yuzie.log` (rotated, 5 MB). `--verbose` mirrors to
-stderr. Crash reports write a redacted diagnostic bundle (`yuzie doctor --bundle`) containing
+**Client.** Structured logs to `~/.weslo/logs/weslo.log` (rotated, 5 MB). `--verbose` mirrors to
+stderr. Crash reports write a redacted diagnostic bundle (`weslo doctor --bundle`) containing
 versions, config with secrets stripped, last 200 log lines, and Git environment facts.
 
-`yuzie doctor` self-check, run by `init` and available anytime:
+`weslo doctor` self-check, run by `init` and available anytime:
 
 ```console
-$ yuzie doctor
+$ weslo doctor
 ✓ node v22.4.0 (supported)
 ✓ git 2.45.1
 ✓ terminal supports truecolor + unicode
 ✓ authenticated as @rahul
 ✓ server reachable (48 ms)
-⚠ hooks: post-commit not installed → run `yuzie hooks install`
+⚠ hooks: post-commit not installed → run `weslo hooks install`
 ✓ cache healthy (312 cards, last sync 12s ago)
 ```
 
 **Server.** Pino JSON logs, OpenTelemetry traces on HTTP + WS handlers, Prometheus metrics at
-`/metrics`: `yuzie_events_total`, `yuzie_ws_connections`, `yuzie_event_lag_seconds`,
-`yuzie_http_duration_seconds`, `yuzie_conflicts_total`.
+`/metrics`: `weslo_events_total`, `weslo_ws_connections`, `weslo_event_lag_seconds`,
+`weslo_http_duration_seconds`, `weslo_conflicts_total`.
 
 ---
 
@@ -1414,7 +1414,7 @@ $ yuzie doctor
 
 | Layer | Tooling | What it covers | Gate |
 | --- | --- | --- | --- |
-| Unit | vitest | reducer, rank algebra, slugify, commit parsing, date parsing, formatters | ≥ 90% on `@yuzie/core` |
+| Unit | vitest | reducer, rank algebra, slugify, commit parsing, date parsing, formatters | ≥ 90% on `@weslo/core` |
 | Contract | vitest + zod | Every request/response validates against the shared schema; server and SDK share fixtures | 100% of endpoints |
 | DB | vitest + testcontainers (pg) | Migrations up/down, constraint behaviour, seq monotonicity | all migrations |
 | TUI | ink-testing-library | Snapshot of board and card views at 80×24, 120×40; keybinding dispatch | all views |
@@ -1431,10 +1431,10 @@ tests that fail before the change and pass after.
 
 ## 17. Packaging & Distribution
 
-Published packages: `@yuzie/cli` (bin `yuzie`), `@yuzie/sdk`, `@yuzie/core`, `@yuzie/git`,
-`@yuzie/mcp`. `yuzie` on npm is an alias package that depends on `@yuzie/cli` so `npx yuzie`
-works. (Name availability to be confirmed at Session 0; fallback names: `yuzie-cli`, `yuziehq`,
-`getyuzie`.)
+Published packages: `@weslo/cli` (bin `weslo`), `@weslo/sdk`, `@weslo/core`, `@weslo/git`,
+`@weslo/mcp`. `weslo` on npm is an alias package that depends on `@weslo/cli` so `npx weslo`
+works. (Name availability to be confirmed at Session 0; fallback names: `weslo-cli`, `weslohq`,
+`getweslo`.)
 
 Single-file bundles via tsup, `engines.node >= 20`, no native deps in the default install path
 (`better-sqlite3` is an optional dependency with a WASM/JSON fallback so `npx` never fails on a
@@ -1443,9 +1443,9 @@ compile error).
 Versioning: changesets, semver. The `apiVersion` in JSON output and the WS protocol version are
 versioned independently of the package.
 
-Release channels: `latest` and `next`. `yuzie upgrade` self-checks and prints the install command.
+Release channels: `latest` and `next`. `weslo upgrade` self-checks and prints the install command.
 
-Server ships as `ghcr.io/<org>/yuzie-server` plus a `docker-compose.yml` with Postgres and
+Server ships as `ghcr.io/<org>/weslo-server` plus a `docker-compose.yml` with Postgres and
 optional Redis.
 
 ---
@@ -1486,7 +1486,7 @@ S0 ─► S1 ─┬─► S2 ─► S3 ─► S4 ─┬─► S5 ─┬─► S6
 - Root `tsconfig.base.json` with `strict: true`, `noUncheckedIndexedAccess`, ESM
   (`"type": "module"`), `moduleResolution: bundler`.
 - `turbo.json` pipeline: build → test → lint → typecheck.
-- tsup config per package; `@yuzie/cli` emits a shebanged single-file bin.
+- tsup config per package; `@weslo/cli` emits a shebanged single-file bin.
 - Biome config, `.editorconfig`, `.nvmrc` (Node 22).
 - Changesets initialised.
 - GitHub Actions: matrix Node 22/24 × ubuntu/macos, running install → build → test → lint → typecheck.
@@ -1520,7 +1520,7 @@ pipeline and showing me the output.
 
 ---
 
-### Session 1 — `@yuzie/core`: types, schemas, events, reducer
+### Session 1 — `@weslo/core`: types, schemas, events, reducer
 
 **Goal.** The single source of truth for the domain, with no I/O.
 
@@ -1541,7 +1541,7 @@ pipeline and showing me the output.
 
 **Acceptance**
 
-- `pnpm --filter @yuzie/core test` ≥ 90% line coverage.
+- `pnpm --filter @weslo/core test` ≥ 90% line coverage.
 - Property test: 1,000 random `rankBetween` insertions preserve ordering and never produce duplicates.
 - Property test: applying a shuffled-but-sequential event log yields the same state as applying
   it in order after sorting by seq.
@@ -1567,7 +1567,7 @@ coverage and show me the coverage report at the end.
 
 ---
 
-### Session 2 — `@yuzie/store`: local SQLite cache and outbox
+### Session 2 — `@weslo/store`: local SQLite cache and outbox
 
 **Goal.** Fast local persistence so the CLI can render before the network answers.
 
@@ -1576,9 +1576,9 @@ coverage and show me the coverage report at the end.
 - `better-sqlite3` (optional dep) with a pure-JSON fallback driver behind the same interface.
 - Schema + migrations for the tables in §11.3.
 - `CardStore`, `EventStore`, `SyncState`, `Outbox` repositories with typed methods.
-- `applyEventToCache(event)` reusing `@yuzie/core`'s reducer semantics.
+- `applyEventToCache(event)` reusing `@weslo/core`'s reducer semantics.
 - Outbox: `enqueue(op)`, `drain(fn)`, retry/backoff bookkeeping, idempotency keys.
-- Cache location resolution: `.yuzie/cache/yuzie.db` in-repo, `~/.yuzie/cache/<slug>.db` otherwise.
+- Cache location resolution: `.weslo/cache/weslo.db` in-repo, `~/.weslo/cache/<slug>.db` otherwise.
 
 **Acceptance**
 
@@ -1594,7 +1594,7 @@ Read SPEC.md §11.3 and §18 Session 2.
 
 Implement packages/store: a local cache over better-sqlite3 (optional
 dependency) with a JSON-file fallback driver implementing the same
-interface, so `npx yuzie` never fails when native compilation is
+interface, so `npx weslo` never fails when native compilation is
 unavailable. Include migrations, repositories (cards, columns, comments,
 checklist, git, events, sync_state, outbox), WAL mode, and transactional
 writes.
@@ -1606,7 +1606,7 @@ on the sqlite driver.
 
 ---
 
-### Session 3 — `@yuzie/server`: REST API and persistence
+### Session 3 — `@weslo/server`: REST API and persistence
 
 **Goal.** The authoritative service, without realtime yet.
 
@@ -1626,7 +1626,7 @@ on the sqlite driver.
 
 **Acceptance**
 
-- Contract tests: every endpoint validates against `@yuzie/core` schemas in both directions.
+- Contract tests: every endpoint validates against `@weslo/core` schemas in both directions.
 - Concurrency test: 50 parallel card creations produce 50 distinct card numbers and 50 gapless seq values.
 - Conflict test: two PATCHes with the same version → one 200, one 409 carrying current state.
 - Idempotency test: the same key replayed 10× creates one card.
@@ -1638,7 +1638,7 @@ on the sqlite driver.
 Read SPEC.md §11.2, §12.1, §14.2, and §18 Session 3.
 
 Implement packages/server: Fastify + drizzle-orm + postgres. All routes in
-§12.1 except the WebSocket stream. Use the zod schemas from @yuzie/core for
+§12.1 except the WebSocket stream. Use the zod schemas from @weslo/core for
 validation — do not redefine them. Every mutation appends to the events
 table in the same transaction and allocates a strictly monotonic per-board
 seq. Implement device-code auth, hashed bearer tokens, role-based
@@ -1695,18 +1695,18 @@ soak test.
 
 ---
 
-### Session 5 — `@yuzie/sdk`
+### Session 5 — `@weslo/sdk`
 
 **Goal.** A clean, typed client that the CLI and every future client consume.
 
 **Deliverables**
 
-- `Yuzie.connect(slug, opts)` returning a client with `cards`, `boards`, `members`, `comments`
+- `Weslo.connect(slug, opts)` returning a client with `cards`, `boards`, `members`, `comments`
   resources exactly as §13.1.
 - HTTP layer: typed fetch wrapper, auth injection, retries with backoff on 5xx/429, typed error mapping.
 - Realtime layer: WS connection management, reconnect with jitter, `on(type, handler)`,
   `onPresence`, `close()`.
-- Optimistic local state driven by `@yuzie/core`'s reducer and `@yuzie/store`'s cache;
+- Optimistic local state driven by `@weslo/core`'s reducer and `@weslo/store`'s cache;
   `board.state` is always readable synchronously.
 - Offline mode: when `offline: "queue"`, writes go to the outbox and resolve locally; `sync()`
   drains them with idempotency keys.
@@ -1728,10 +1728,10 @@ Read SPEC.md §13.1, §13.3, §12, and §18 Session 5.
 Implement packages/sdk exactly to the API shown in §13.1. Layers: http.ts
 (typed fetch, auth, retry/backoff, error mapping to typed classes),
 realtime.ts (WS lifecycle, reconnect with jittered backoff, event
-subscription), outbox integration with @yuzie/store for offline queueing,
+subscription), outbox integration with @weslo/store for offline queueing,
 and resource modules for cards/boards/comments/members.
 
-Local state must be maintained via @yuzie/core's reducer so board.state is
+Local state must be maintained via @weslo/core's reducer so board.state is
 synchronously readable and optimistic updates roll back on 409. No Node-only
 imports in the core path — it must run in a browser. Add tsd type tests and
 the offline + conflict tests from Session 5 acceptance.
@@ -1739,18 +1739,18 @@ the offline + conflict tests from Session 5 acceptance.
 
 ---
 
-### Session 6 — CLI skeleton, config, auth, `yuzie init`
+### Session 6 — CLI skeleton, config, auth, `weslo init`
 
 **Goal.** Journey A (§6.1) works end to end.
 
 **Deliverables**
 
 - commander program, global flags from §7.1, `--help` output that reads well.
-- Config load/merge/validate (`.yuzie/config.json`, env, flags) with zod; `yuzie config get|set`.
-- `yuzie login` (device flow, keychain storage), `yuzie logout`, `yuzie whoami`.
-- `yuzie init`: repo detection, remote parsing, auth prompt, board create-or-link, config write,
+- Config load/merge/validate (`.weslo/config.json`, env, flags) with zod; `weslo config get|set`.
+- `weslo login` (device flow, keychain storage), `weslo logout`, `weslo whoami`.
+- `weslo init`: repo detection, remote parsing, auth prompt, board create-or-link, config write,
   `.gitignore` update, hooks install invocation, doctor self-check.
-- `yuzie doctor` per §15.
+- `weslo doctor` per §15.
 - Output plumbing: colour handling (`NO_COLOR`, non-TTY), spinner abstraction that no-ops under
   `--json`, the exit-code table from §7.4 as a single `exit(code)` helper.
 
@@ -1769,13 +1769,13 @@ Read SPEC.md §6.1, §7.1, §7.4, §13.2, §13.3, §15, and §18 Session 6.
 Implement packages/cli: commander program with the global flags in §7.1,
 zod-validated layered config, device-code login storing tokens via
 @napi-rs/keyring with a 0600 file fallback, whoami, logout, doctor, and
-`yuzie init` reproducing Journey A §6.1 exactly — including the printed
+`weslo init` reproducing Journey A §6.1 exactly — including the printed
 output, .gitignore handling, and idempotency on re-run.
 
 All output goes through a render layer that supports human and --json
 modes; stdout in --json mode must contain only JSON. Use the exit codes in
 §7.4 via one helper. The CLI must talk to the server only through
-@yuzie/sdk. E2E-test Journey A against a locally started server.
+@weslo/sdk. E2E-test Journey A against a locally started server.
 ```
 
 ---
@@ -1793,15 +1793,15 @@ modes; stdout in --json mode must contain only JSON. Use the exit codes in
 - Human formatters: the table in §7.3, width-aware truncation, relative times, symbol set; and
   JSON formatters with the `apiVersion`/`kind`/`data`/`meta` envelope.
 - Natural-language date parsing for `--due` (`friday`, `tomorrow`, `+3d`, ISO).
-- `yuzie edit` round-trip through `$EDITOR` as YAML front-matter + markdown body, producing a
+- `weslo edit` round-trip through `$EDITOR` as YAML front-matter + markdown body, producing a
   minimal PATCH.
-- `yuzie feed` streaming live events to stdout, line-per-event, `--json` supported.
+- `weslo feed` streaming live events to stdout, line-per-event, `--json` supported.
 
 **Acceptance**
 
 - Every command has: a human-output test, a `--json` schema-validated test, and an exit-code test.
-- `yuzie list` output matches the §7.3 sample byte-for-byte given the fixture data.
-- `yuzie list --json | jq '.data | length'` works in a shell test.
+- `weslo list` output matches the §7.3 sample byte-for-byte given the fixture data.
+- `weslo list --json | jq '.data | length'` works in a shell test.
 - Fuzzy resolution: ambiguous prefix prompts interactively, exits 4 under `--json`/`--yes`.
 
 **Claude Code prompt**
@@ -1812,12 +1812,12 @@ Read SPEC.md §7.2, §7.3, §7.5, and §18 Session 7.
 Implement every non-Git command in the §7.2 tables. Build two formatter
 families in src/render: human (width-aware, colourised, relative times, the
 exact table layout in §7.3) and json (apiVersion/kind/data/meta envelope,
-schema-validated against @yuzie/core).
+schema-validated against @weslo/core).
 
 Implement card ID resolution per §7.5 including fuzzy title matching with
 interactive disambiguation, which must exit 4 instead of prompting when
---json or --yes is set. Implement `yuzie edit` as an $EDITOR round-trip
-producing a minimal PATCH, and `yuzie feed` as a blocking live event
+--json or --yes is set. Implement `weslo edit` as an $EDITOR round-trip
+producing a minimal PATCH, and `weslo feed` as a blocking live event
 stream. Test every command in all three dimensions listed in Session 7
 acceptance.
 ```
@@ -1826,7 +1826,7 @@ acceptance.
 
 ### Session 8 — TUI foundation: board view
 
-**Goal.** `yuzie` with no arguments renders the board and navigates.
+**Goal.** `weslo` with no arguments renders the board and navigates.
 
 **Deliverables**
 
@@ -1939,7 +1939,7 @@ acceptance.
 ```text
 Read SPEC.md §6.4, §8.5, §12.2, and §18 Session 10.
 
-Wire @yuzie/sdk realtime into the TUI. Batch incoming events into at most
+Wire @weslo/sdk realtime into the TUI. Batch incoming events into at most
 20 renders per second. Implement presence emission (viewing/working) and
 presence rendering per §8.5, the footer toast queue, and the header
 connection status with offline/queued counts.
@@ -1952,7 +1952,7 @@ disconnect/reconcile and render-budget tests from Session 10 acceptance.
 
 ---
 
-### Session 11 — `@yuzie/git`: repo introspection and the claim flow
+### Session 11 — `@weslo/git`: repo introspection and the claim flow
 
 **Goal.** The differentiator. Journey B (§6.2).
 
@@ -1963,7 +1963,7 @@ disconnect/reconcile and render-budget tests from Session 10 acceptance.
 - `branch.ts`: `branchFor` (from core), create/checkout/track, existence checks local and remote.
 - `commits.ts`: `git log base..branch` parsing, diff stats, commit→card resolution order per §9.6.
 - `hooks.ts`: idempotent install/uninstall, append-safe if hooks already exist, generated shims
-  that call `yuzie __hook <name>`, hard-wrapped so they can never fail a Git operation.
+  that call `weslo __hook <name>`, hard-wrapped so they can never fail a Git operation.
 - `editor.ts`: editor resolution and line-jump command table per §9.7.
 - CLI commands: `claim`, `start`, `finish`, `branch`, `commits`, `hooks`, and the hidden
   `__hook` handler.
@@ -1987,7 +1987,7 @@ Read SPEC.md §9 entirely, §6.2, and §18 Session 11.
 Implement packages/git (repo detection, remote parsing, branch operations,
 commit and diff parsing, commit→card resolution per §9.6, hook management,
 editor resolution) and the CLI commands claim, start, finish, branch,
-commits, hooks, plus the hidden `yuzie __hook <name>` handler.
+commits, hooks, plus the hidden `weslo __hook <name>` handler.
 
 Implement the claim preflight (§9.3) and finish preflight (§9.4) exactly,
 including prompts, warnings, --force/--skip-checks, and exit code 8. Git
@@ -2005,11 +2005,11 @@ Session 11 acceptance. Finish with an e2e test reproducing Journey B §6.2.
 
 **Deliverables**
 
-- `yuzie anchor <id> <file:line[-endLine]>` with path normalisation relative to repo root and
+- `weslo anchor <id> <file:line[-endLine]>` with path normalisation relative to repo root and
   existence validation.
 - Anchor staleness detection: compare stored `commitSha` against current file history; render
   `⚠ anchor may be stale`.
-- `yuzie open <id>` variants: editor (default), `--github` (branch or PR compare URL built from
+- `weslo open <id>` variants: editor (default), `--github` (branch or PR compare URL built from
   the remote), `--pr`, `--browser` (attached URL).
 - PR discovery: `gh` CLI if available, else GitHub REST with the user's token, else null — all
   failures degrade silently to branch compare.
@@ -2022,14 +2022,14 @@ Session 11 acceptance. Finish with an e2e test reproducing Journey B §6.2.
 - URL construction tested for GitHub SSH remotes, HTTPS remotes, GitLab, and self-hosted remotes
   with ports.
 - Stale-anchor detection test using a fixture repo where the file changed after the anchor commit.
-- `yuzie open` never opens anything in a non-TTY/CI environment; it prints the target instead.
+- `weslo open` never opens anything in a non-TTY/CI environment; it prints the target instead.
 
 **Claude Code prompt**
 
 ```text
 Read SPEC.md §9.7, §6.6, and §18 Session 12.
 
-Implement code anchors and the open commands: `yuzie anchor`, `yuzie open`
+Implement code anchors and the open commands: `weslo anchor`, `weslo open`
 with editor/--github/--pr/--browser variants, PR discovery via gh CLI with
 a GitHub REST fallback and silent degradation, remote-URL to web-URL
 construction for GitHub/GitLab/self-hosted (SSH and HTTPS forms), and
@@ -2050,11 +2050,11 @@ case in Session 12 acceptance.
 
 - Connectivity detection with a fast fail (250 ms budget) and an explicit `--offline` flag.
 - Outbox drain on reconnect: ordered, idempotent, with per-op retry limits and a poison-op
-  quarantine surfaced by `yuzie doctor`.
-- `yuzie sync`: push outbox, pull events since `last_seq` (or snapshot), re-scan Git summaries
+  quarantine surfaced by `weslo doctor`.
+- `weslo sync`: push outbox, pull events since `last_seq` (or snapshot), re-scan Git summaries
   for cards with linked branches, print a reconciliation report.
-- Conflict surfacing: `yuzie sync` lists cards whose optimistic state was replaced.
-- Cache invalidation and repair (`yuzie sync --rebuild`).
+- Conflict surfacing: `weslo sync` lists cards whose optimistic state was replaced.
+- Cache invalidation and repair (`weslo sync --rebuild`).
 
 **Acceptance**
 
@@ -2064,7 +2064,7 @@ case in Session 12 acceptance.
   does not block the rest of the queue.
 - Concurrent-offline test: two clients both edit card 18 offline; on sync, one wins, the other is
   told exactly what happened.
-- `yuzie list` works with the server down, and clearly labels the data as cached with an age.
+- `weslo list` works with the server down, and clearly labels the data as cached with an age.
 
 **Claude Code prompt**
 
@@ -2073,8 +2073,8 @@ Read SPEC.md §11.3, §11.4, §12.1 (idempotency), and §18 Session 13.
 
 Implement the sync engine: connectivity detection with a 250ms budget,
 ordered idempotent outbox drain on reconnect, poison-op quarantine after 3
-attempts, `yuzie sync` with a printed reconciliation report, conflict
-surfacing, and `yuzie sync --rebuild` for cache repair.
+attempts, `weslo sync` with a printed reconciliation report, conflict
+surfacing, and `weslo sync --rebuild` for cache repair.
 
 Every offline write must resolve locally and be labelled as queued in all
 output modes. Every read must work from cache with a visible age label when
@@ -2091,12 +2091,12 @@ network-blackhole harness.
 **Deliverables**
 
 - `watch`/`unwatch`, auto-watch on comment or assignment (configurable).
-- `yuzie activity` with `--since`, `--card`, `--author`, `--json`; rendered as a projection over
+- `weslo activity` with `--since`, `--card`, `--author`, `--json`; rendered as a projection over
   the event log.
 - TUI activity panel and a board-level activity drawer.
 - Terminal notifications for watched cards while the TUI is open (footer toast + optional OS
   notification via `node-notifier`, off by default).
-- Search: `/` in the TUI and `yuzie list --search`, matching title, description, comments, labels,
+- Search: `/` in the TUI and `weslo list --search`, matching title, description, comments, labels,
   assignee; server-side ILIKE/FTS with a local fallback when offline.
 - Filters: `--mine`, `--watching`, `--stale <dur>`, `--label`, `--assignee`, `--column`; saved as
   a session filter in the TUI with `f`.
@@ -2105,7 +2105,7 @@ network-blackhole harness.
 
 - Search returns correct results for 2,000-card fixtures in under 100 ms server-side and under
   200 ms from cache.
-- Watch test: B watches #18, A comments, B's TUI shows a toast and `yuzie activity --card 18`
+- Watch test: B watches #18, A comments, B's TUI shows a toast and `weslo activity --card 18`
   includes it.
 - Stale filter correctly computes "claimed N days ago with no commits" from git summaries plus
   event history.
@@ -2134,10 +2134,10 @@ Meet the latency numbers in Session 14 acceptance and test them.
 
 **Deliverables**
 
-- `yuzie token create/list/revoke` with role and optional board scope; plaintext shown exactly once.
+- `weslo token create/list/revoke` with role and optional board scope; plaintext shown exactly once.
 - Agent user kind: created on first agent-token use, rendered with `(agent)` everywhere, distinct
   presence colour.
-- `packages/mcp`: an MCP stdio server exposing the tools in §13.4, built on `@yuzie/sdk`.
+- `packages/mcp`: an MCP stdio server exposing the tools in §13.4, built on `@weslo/sdk`.
 - Guardrails: destructive tools disabled unless `--allow-destructive`; git-mutating tools disabled
   unless `--allow-git`; every agent action attributed and logged.
 - Docs: a copy-paste MCP config block for Claude Code and a short "agent etiquette" section
@@ -2160,7 +2160,7 @@ Read SPEC.md §13.4, §14.2, §6.5, and §18 Session 15.
 Implement scoped API tokens in the CLI and server (create/list/revoke,
 plaintext shown once, sha256 storage, optional board scope), the agent user
 kind with distinct rendering and presence, and packages/mcp: an MCP stdio
-server built on @yuzie/sdk exposing exactly the tools in §13.4 with the
+server built on @weslo/sdk exposing exactly the tools in §13.4 with the
 --allow-destructive and --allow-git guardrails.
 
 Write MCP protocol conformance tests, per-cell token permission tests, and
@@ -2183,12 +2183,12 @@ a human client observes the agent's presence and comments.
 - Memory profiling of the TUI on a 500-card board.
 - Error handling audit: every catch produces a typed error with an actionable message; no raw
   stack traces to users without `--verbose`.
-- `yuzie doctor --bundle` diagnostic bundle with redaction.
+- `weslo doctor --bundle` diagnostic bundle with redaction.
 - Log rotation, crash handler, graceful SIGINT/SIGTERM everywhere (including hooks and the TUI alt screen).
 
 **Acceptance**
 
-- `hyperfine 'yuzie list --json'` p50 under 150 ms with a warm cache, enforced in CI.
+- `hyperfine 'weslo list --json'` p50 under 150 ms with a warm cache, enforced in CI.
 - Load test meets §10.4 targets and is runnable with one command.
 - Fuzzing the CLI with malformed args and hostile inputs (unicode, 10 KB titles, control
   characters) produces no crashes and no corrupted output.
@@ -2203,7 +2203,7 @@ Harden the product: lazy-load heavy modules so one-shot CLI commands start
 in under 150ms (enforce with a hyperfine check in CI), add a bundle-size
 budget, build a runnable load-test suite meeting the §10.4 targets, audit
 every error path to produce typed actionable messages with correct exit
-codes and no user-facing stack traces, implement `yuzie doctor --bundle`
+codes and no user-facing stack traces, implement `weslo doctor --bundle`
 with secret redaction, and ensure graceful signal handling everywhere
 including the TUI alt-screen and git hooks.
 
@@ -2215,7 +2215,7 @@ unicode, path traversal in anchors) and fix everything it breaks.
 
 ### Session 17 — Docs, packaging, and release
 
-**Goal.** A stranger can `npx yuzie` and be productive in a minute.
+**Goal.** A stranger can `npx weslo` and be productive in a minute.
 
 **Deliverables**
 
@@ -2223,20 +2223,20 @@ unicode, path traversal in anchors) and fix everything it breaks.
   reference generated from commander metadata.
 - `docs/`: self-hosting guide with `docker-compose.yml`, SDK reference, MCP/agent guide,
   keybinding cheatsheet, FAQ, privacy statement (§14.3).
-- `yuzie completion` for bash/zsh/fish, with dynamic completion of card IDs and columns from cache.
-- Publish pipeline: changesets → npm publish for all packages + the `yuzie` alias package;
+- `weslo completion` for bash/zsh/fish, with dynamic completion of card IDs and columns from cache.
+- Publish pipeline: changesets → npm publish for all packages + the `weslo` alias package;
   provenance/attestation enabled; server image published to GHCR.
-- `yuzie upgrade` and a version-check nudge (max once per day, silenceable).
+- `weslo upgrade` and a version-check nudge (max once per day, silenceable).
 - Release checklist and a `CHANGELOG.md` generated by changesets.
 
 **Acceptance**
 
-- A clean machine (CI container with only Node) runs `npx yuzie@latest init` in a fresh Git repo
+- A clean machine (CI container with only Node) runs `npx weslo@latest init` in a fresh Git repo
   and completes Journey A.
 - Self-host guide followed verbatim in CI brings up a working server and a passing e2e run against it.
 - All published package exports maps resolve under Node ESM, CJS interop, and bundlers
   (`arethetypeswrong` clean).
-- `yuzie --help` and `yuzie <cmd> --help` match the documented command reference (test compares
+- `weslo --help` and `weslo <cmd> --help` match the documented command reference (test compares
   generated output to docs).
 
 **Claude Code prompt**
@@ -2249,11 +2249,11 @@ command reference) and docs/ (self-hosting with docker-compose, SDK
 reference, agent/MCP guide, keybinding cheatsheet, privacy statement).
 
 Implement shell completions with dynamic card/column completion from cache,
-`yuzie upgrade`, and a once-a-day silenceable version nudge.
+`weslo upgrade`, and a once-a-day silenceable version nudge.
 
 Set up the changesets release pipeline publishing all packages plus a
-`yuzie` alias package with npm provenance, and publish the server image to
-GHCR. Add CI jobs that (a) run `npx yuzie@latest init` on a clean container
+`weslo` alias package with npm provenance, and publish the server image to
+GHCR. Add CI jobs that (a) run `npx weslo@latest init` on a clean container
 and complete Journey A, (b) follow the self-hosting guide verbatim and run
 e2e against it, and (c) verify exports maps with arethetypeswrong.
 ```
@@ -2266,14 +2266,14 @@ e2e against it, and (c) verify exports maps with arethetypeswrong.
 | --- | --- | --- |
 | M0 — Foundation | 0–2 | Monorepo builds; domain model and local cache are tested and solid. |
 | M1 — Server alive | 3–4 | Two `curl`/`wscat` clients see each other's changes in real time. |
-| M2 — CLI usable | 5–7 | A team could actually use Yuzie through commands alone. Internal dogfooding starts here. |
+| M2 — CLI usable | 5–7 | A team could actually use Weslo through commands alone. Internal dogfooding starts here. |
 | M3 — TUI usable | 8–10 | Journey D lands: the live multiplayer board. This is the demo that sells it. |
 | M4 — Git-aware | 11–12 | Journey B and F land. This is the differentiator; start posting build-in-public content here. |
 | M5 — Resilient | 13–14 | Offline, sync, awareness. Safe for teams on bad connections. |
 | M6 — Agents | 15 | Journey E: an agent working a card alongside humans. |
-| M7 — Launch | 16–17 | Public `npx yuzie`. |
+| M7 — Launch | 16–17 | Public `npx weslo`. |
 
-**Dogfooding rule.** From M2 onward, the board's own development is tracked on Yuzie itself.
+**Dogfooding rule.** From M2 onward, the board's own development is tracked on Weslo itself.
 Every subsequent session is a card. This is both the best test suite and the best marketing asset.
 
 ---
@@ -2282,7 +2282,7 @@ Every subsequent session is a card. This is both the best test suite and the bes
 
 | Risk | Impact | Likelihood | Mitigation |
 | --- | --- | --- | --- |
-| Terminal rendering inconsistency across emulators (widths, emoji, box drawing) | High — the product is the rendering | High | Capability tiers (unicode/ASCII, truecolor/256/none), snapshot tests at fixed sizes, a `yuzie doctor` terminal check, and an explicit supported-terminal list |
+| Terminal rendering inconsistency across emulators (widths, emoji, box drawing) | High — the product is the rendering | High | Capability tiers (unicode/ASCII, truecolor/256/none), snapshot tests at fixed sizes, a `weslo doctor` terminal check, and an explicit supported-terminal list |
 | `better-sqlite3` native build failures break `npx` | High | Medium | Optional dependency + JSON fallback driver, conformance-tested (Session 2) |
 | Realtime correctness bugs (dupes, gaps) erode trust fast | High | Medium | Monotonic seq + replay + idempotency keys + the Session 4 test suite as a permanent regression gate |
 | Scope creep into a Trello clone | High | High | §5.3 is a contract. Any new feature must displace something or wait for v1.1 |
@@ -2297,7 +2297,7 @@ Every subsequent session is a card. This is both the best test suite and the bes
 
 | Version | Theme | Highlights |
 | --- | --- | --- |
-| v1.1 | Ergonomics | GitHub Issues one-way import, board templates, saved filters, `yuzie stats` (cycle time, WIP, stale report) |
+| v1.1 | Ergonomics | GitHub Issues one-way import, board templates, saved filters, `weslo stats` (cycle time, WIP, stale report) |
 | v1.2 | Team scale | Multiple repos per board, per-column WIP limits enforced, roles beyond three |
 | v1.5 | Beyond the terminal | Read-only web view generated from the SDK, VS Code extension, shareable card permalinks |
 | v2.0 | Workflow | Bidirectional issue sync, automation rules (when card enters Review, request review), agent orchestration (a queue of cards agents may pull from) |
@@ -2329,16 +2329,16 @@ Every subsequent session is a card. This is both the best test suite and the bes
 
 | Code | Exit | Meaning | Typical fix |
 | --- | --- | --- | --- |
-| `unauthenticated` | 3 | No or expired token | `yuzie login` |
+| `unauthenticated` | 3 | No or expired token | `weslo login` |
 | `forbidden` | 5 | Role lacks permission | Ask an owner |
-| `card_not_found` | 4 | Bad id or wrong board | `yuzie list` |
-| `board_not_found` | 4 | Slug wrong / not a member | `yuzie boards` |
-| `column_not_found` | 4 | Unknown column | `yuzie columns` |
+| `card_not_found` | 4 | Bad id or wrong board | `weslo list` |
+| `board_not_found` | 4 | Slug wrong / not a member | `weslo boards` |
+| `column_not_found` | 4 | Unknown column | `weslo columns` |
 | `version_conflict` | 6 | Someone else changed it | Re-read and retry |
 | `validation_failed` | 2 | Bad input | Check `--help` |
 | `wip_limit_exceeded` | 1 | Column full | Move something out |
 | `rate_limited` | 1 | Too many requests | Back off |
-| `offline_network_required` | 7 | Needs the server | Reconnect or `yuzie sync` later |
+| `offline_network_required` | 7 | Needs the server | Reconnect or `weslo sync` later |
 | `git_precondition_failed` | 8 | Dirty tree, detached HEAD | Commit/stash, or `--force` |
 
 ## Appendix D — Glossary

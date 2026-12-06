@@ -34,7 +34,7 @@ export const ColumnEnvelopeSchema = jsonEnvelopeSchema('Column', ColumnSchema)
 export const CommentEnvelopeSchema = jsonEnvelopeSchema('Comment', CommentSchema)
 export const ChecklistItemEnvelopeSchema = jsonEnvelopeSchema('ChecklistItem', ChecklistItemSchema)
 export const EventListEnvelopeSchema = jsonEnvelopeSchema('EventList', z.array(EventEnvelopeSchema))
-/** One line of `yuzie feed --json`: newline-delimited, one event per document. */
+/** One line of `weslo feed --json`: newline-delimited, one event per document. */
 export const EventOutputEnvelopeSchema = jsonEnvelopeSchema('Event', EventEnvelopeSchema)
 
 export const DeletedEnvelopeSchema = jsonEnvelopeSchema(
@@ -48,13 +48,13 @@ export const InviteEnvelopeSchema = jsonEnvelopeSchema(
   'Invite',
   z.object({ handle: HandleSchema, role: RoleSchema, boardSlug: SlugSchema }),
 )
-/** `yuzie share`: what a teammate needs to join this board. */
+/** `weslo share`: what a teammate needs to join this board. */
 export const ShareEnvelopeSchema = jsonEnvelopeSchema(
   'Share',
   z.object({
     boardSlug: SlugSchema,
     server: z.url(),
-    /** The repository to clone, whose committed `.yuzie/config.json` names the board. */
+    /** The repository to clone, whose committed `.weslo/config.json` names the board. */
     repo: z.string().min(1).nullable(),
     /** The commands a teammate runs, in order. */
     steps: z.array(z.string().min(1)).min(1),
@@ -62,7 +62,7 @@ export const ShareEnvelopeSchema = jsonEnvelopeSchema(
 )
 const BranchActionSchema = z.enum(['created', 'checked-out', 'tracked', 'current'])
 
-/** `yuzie claim` and `yuzie start` (§9.3). */
+/** `weslo claim` and `weslo start` (§9.3). */
 export const ClaimEnvelopeSchema = jsonEnvelopeSchema(
   'Claim',
   z.object({
@@ -77,7 +77,7 @@ export const ClaimEnvelopeSchema = jsonEnvelopeSchema(
   }),
 )
 
-/** `yuzie branch` (§9.1). */
+/** `weslo branch` (§9.1). */
 export const BranchEnvelopeSchema = jsonEnvelopeSchema(
   'Branch',
   z.object({
@@ -90,13 +90,13 @@ export const BranchEnvelopeSchema = jsonEnvelopeSchema(
   }),
 )
 
-/** `yuzie commits`: what the server holds, plus local commits not attached yet. */
+/** `weslo commits`: what the server holds, plus local commits not attached yet. */
 export const CommitListEnvelopeSchema = jsonEnvelopeSchema(
   'CommitList',
   z.array(CommitSchema.extend({ attached: z.boolean() })),
 )
 
-/** `yuzie finish` (§9.4). */
+/** `weslo finish` (§9.4). */
 export const FinishEnvelopeSchema = jsonEnvelopeSchema(
   'Finish',
   z.object({
@@ -114,7 +114,7 @@ export const FinishEnvelopeSchema = jsonEnvelopeSchema(
   }),
 )
 
-/** `yuzie open` (§9.7): what it opened, or would have. */
+/** `weslo open` (§9.7): what it opened, or would have. */
 export const OpenEnvelopeSchema = jsonEnvelopeSchema(
   'Open',
   z.object({
@@ -148,7 +148,7 @@ const SyncProblemSchema = z.object({
   message: z.string(),
 })
 
-/** `yuzie sync` (§18 Session 13): the reconciliation report. */
+/** `weslo sync` (§18 Session 13): the reconciliation report. */
 export const SyncReportEnvelopeSchema = jsonEnvelopeSchema(
   'SyncReport',
   z.object({
@@ -173,17 +173,17 @@ export const WatchEnvelopeSchema = jsonEnvelopeSchema(
   z.object({ number: CardNumberSchema, watching: z.boolean() }),
 )
 
-/** `yuzie token list` (§18 Session 15): never a plaintext. */
+/** `weslo token list` (§18 Session 15): never a plaintext. */
 export const ApiTokenListEnvelopeSchema = jsonEnvelopeSchema(
   'ApiTokenList',
   z.array(ApiTokenSchema),
 )
-/** `yuzie token create`: the one document that carries a plaintext token (§13.3). */
+/** `weslo token create`: the one document that carries a plaintext token (§13.3). */
 export const TokenCreatedEnvelopeSchema = jsonEnvelopeSchema(
   'TokenCreated',
   TokenCreateResponseSchema,
 )
-/** `yuzie token revoke`. */
+/** `weslo token revoke`. */
 export const TokenRevokedEnvelopeSchema = jsonEnvelopeSchema(
   'TokenRevoked',
   z.object({ id: z.uuid(), revoked: z.literal(true) }),

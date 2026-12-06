@@ -1,5 +1,5 @@
 /**
- * What `yuzie open` and the TUI's `o` and `g` open (SPEC.md §9.7, §6.6), and
+ * What `weslo open` and the TUI's `o` and `g` open (SPEC.md §9.7, §6.6), and
  * opening it — one code path for both.
  *
  * Where there is no terminal (a pipe, CI), nothing is launched: the target is
@@ -7,7 +7,7 @@
  */
 import { spawn } from 'node:child_process'
 import { accessSync, constants } from 'node:fs'
-import type { Card } from '@yuzie/core'
+import type { Card } from '@weslo/core'
 import {
   anchorStale,
   compareUrl,
@@ -17,7 +17,7 @@ import {
   type Repo,
   resolveEditor,
   webRepo,
-} from '@yuzie/git'
+} from '@weslo/git'
 import { RuntimeError, UsageError } from './exit.js'
 
 type Env = Readonly<Record<string, string | undefined>>
@@ -66,7 +66,7 @@ export function editorTarget(card: Card, repo: Repo | null, env: Env): OpenTarge
   if (anchor === null) {
     throw new UsageError(
       `#${card.number} has no code anchor.`,
-      `Add one: yuzie anchor ${card.number} path/to/file.ts:42`,
+      `Add one: weslo anchor ${card.number} path/to/file.ts:42`,
     )
   }
   if (repo === null) {
@@ -81,7 +81,7 @@ export function editorTarget(card: Card, repo: Repo | null, env: Env): OpenTarge
     if (!installed(editor.program, env)) {
       throw new RuntimeError(
         `The editor "${editor.program}" (from $${editor.source}) is not installed or not on PATH.`,
-        'Set $YUZIE_EDITOR or $EDITOR to one you have, e.g. export EDITOR="code --wait".',
+        'Set $WESLO_EDITOR or $EDITOR to one you have, e.g. export EDITOR="code --wait".',
       )
     }
     return {
@@ -92,7 +92,7 @@ export function editorTarget(card: Card, repo: Repo | null, env: Env): OpenTarge
     }
   } catch (error) {
     if (error instanceof EditorNotFoundError)
-      throw new RuntimeError(error.message, 'Set $YUZIE_EDITOR, then try again.')
+      throw new RuntimeError(error.message, 'Set $WESLO_EDITOR, then try again.')
     throw error
   }
 }
@@ -214,7 +214,7 @@ export async function webTarget(
   if (branch === null) {
     throw new UsageError(
       `#${card.number} has no branch yet.`,
-      `Claim it (yuzie claim ${card.number}) or link one (yuzie branch ${card.number} --link <name>).`,
+      `Claim it (weslo claim ${card.number}) or link one (weslo branch ${card.number} --link <name>).`,
     )
   }
   if (card.git?.prUrl) return { kind: 'url', url: card.git.prUrl, page: 'pr' }
@@ -274,7 +274,7 @@ export async function launch(target: OpenTarget, env: Env): Promise<void> {
           error.code === 'ENOENT'
             ? `Could not start the editor "${target.program}": it is not installed or not on PATH.`
             : `Could not start the editor "${target.program}": ${error.message}`,
-          'Set $YUZIE_EDITOR or $EDITOR to an editor you have, e.g. export EDITOR="code --wait".',
+          'Set $WESLO_EDITOR or $EDITOR to an editor you have, e.g. export EDITOR="code --wait".',
         ),
       )
     })
@@ -290,7 +290,7 @@ export function describeTarget(target: OpenTarget): string {
     .join(' ')
 }
 
-/** Whether a card's anchor is stale in this checkout (§9.7): for `yuzie card`, `open` and the card view. */
+/** Whether a card's anchor is stale in this checkout (§9.7): for `weslo card`, `open` and the card view. */
 export async function staleness(
   repo: Repo | null,
   card: { readonly anchor: { readonly path: string; readonly commitSha: string | null } | null },

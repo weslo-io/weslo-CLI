@@ -1,5 +1,5 @@
 /**
- * `@yuzie/store` — the local SQLite cache and offline outbox (SPEC.md §11.3).
+ * `@weslo/store` — the local SQLite cache and offline outbox (SPEC.md §11.3).
  *
  * The CLI renders from this before the network answers, and queues writes here
  * when there is no network at all.

@@ -7,7 +7,7 @@
  * buffers fill and the server's writes stop completing. The events are large so
  * that happens after a few megabytes rather than a few hundred.
  */
-import { allCards, applyEvents, type Card, initialState } from '@yuzie/core'
+import { allCards, applyEvents, type Card, initialState } from '@weslo/core'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
   addMember,
@@ -70,8 +70,8 @@ describe('a slow consumer', () => {
 
     // The server never held more than the cap for this client, however far behind it fell.
     expect(server.gateway.stats().maxQueueDepth).toBeLessThanOrEqual(QUEUE_LIMIT)
-    const metrics = await server.metrics.registry.getSingleMetricAsString('yuzie_ws_resets_total')
-    expect(metrics).toMatch(/yuzie_ws_resets_total [1-9]/)
+    const metrics = await server.metrics.registry.getSingleMetricAsString('weslo_ws_resets_total')
+    expect(metrics).toMatch(/weslo_ws_resets_total [1-9]/)
 
     // Start reading again: the backlog that survived drains, then the snapshot arrives.
     slow.socket.resume()
@@ -148,8 +148,8 @@ describe('a slow consumer', () => {
           ),
         )
       }
-      const resets = await strict.metrics.registry.getSingleMetricAsString('yuzie_ws_resets_total')
-      expect(resets).toMatch(/yuzie_ws_resets_total [1-9]/)
+      const resets = await strict.metrics.registry.getSingleMetricAsString('weslo_ws_resets_total')
+      expect(resets).toMatch(/weslo_ws_resets_total [1-9]/)
 
       // Not a heartbeat timeout (that is 45 s): the reset deadline is 30 s after
       // the reset began, and one second short of it the client is still there.

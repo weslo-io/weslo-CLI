@@ -1,11 +1,11 @@
 ---
-"@yuzie/core": minor
-"@yuzie/store": minor
-"@yuzie/server": minor
-"@yuzie/sdk": minor
-"@yuzie/git": minor
-"@yuzie/cli": minor
-"@yuzie/mcp": minor
+"@weslo/core": minor
+"@weslo/store": minor
+"@weslo/server": minor
+"@weslo/sdk": minor
+"@weslo/git": minor
+"@weslo/cli": minor
+"@weslo/mcp": minor
 ---
 
 Require Node 22+, and upgrade better-sqlite3 to 13 to stop a crash on Node 24.19+.

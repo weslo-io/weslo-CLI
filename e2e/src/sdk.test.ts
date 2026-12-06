@@ -1,20 +1,20 @@
 /**
- * `@yuzie/sdk` against a real server (SPEC.md §18 Session 5 acceptance).
+ * `@weslo/sdk` against a real server (SPEC.md §18 Session 5 acceptance).
  *
  * Nothing about the network is mocked: "offline" is a TCP proxy that drops
  * every connection, so the SDK sees the same failure a closed laptop lid causes,
  * over both HTTP and the WebSocket.
  */
-import { allCards, type Card } from '@yuzie/core'
+import { allCards, type Card } from '@weslo/core'
 import {
   type Board,
   ConflictError,
   type ConflictEvent,
   createClient,
   OfflineError,
-  Yuzie,
-} from '@yuzie/sdk'
-import { openCache, type YuzieCache } from '@yuzie/store'
+  Weslo,
+} from '@weslo/sdk'
+import { openCache, type WesloCache } from '@weslo/store'
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import {
   createBoard,
@@ -44,9 +44,9 @@ afterAll(async () => {
 async function connect(
   slug: string,
   user: User,
-  options: Parameters<typeof Yuzie.connect>[1] = {},
+  options: Parameters<typeof Weslo.connect>[1] = {},
 ): Promise<Board> {
-  const board = await Yuzie.connect(slug, {
+  const board = await Weslo.connect(slug, {
     baseUrl: world.baseUrl,
     token: user.token,
     client: 'e2e/0.0.0',
@@ -77,7 +77,7 @@ function visible(cards: readonly Card[]) {
     .sort((a, b) => a.title.localeCompare(b.title))
 }
 
-describe('Yuzie.connect', () => {
+describe('Weslo.connect', () => {
   it('opens a board with its columns, members and a live stream', async () => {
     const alice = await signIn(world.baseUrl)
     const slug = await createBoard(world.baseUrl, alice)
@@ -194,10 +194,10 @@ describe('offline (acceptance)', () => {
     const slug = await createBoard(world.baseUrl, alice, [rahul])
     const link = await Link.open(world.baseUrl)
     open.push(link)
-    const cache: YuzieCache = openCache({ boardSlug: slug, location: ':memory:', driver: 'json' })
+    const cache: WesloCache = openCache({ boardSlug: slug, location: ':memory:', driver: 'json' })
     open.push(cache)
 
-    const board = await Yuzie.connect(slug, {
+    const board = await Weslo.connect(slug, {
       baseUrl: link.baseUrl,
       token: alice.token,
       offline: 'queue',
@@ -253,7 +253,7 @@ describe('offline (acceptance)', () => {
     open.push(link)
     const cache = openCache({ boardSlug: slug, location: ':memory:', driver: 'json' })
     open.push(cache)
-    const board = await Yuzie.connect(slug, {
+    const board = await Weslo.connect(slug, {
       baseUrl: link.baseUrl,
       token: alice.token,
       offline: 'queue',
@@ -284,7 +284,7 @@ describe('offline (acceptance)', () => {
     const slug = await createBoard(world.baseUrl, alice)
     const link = await Link.open(world.baseUrl)
     open.push(link)
-    const board = await Yuzie.connect(slug, {
+    const board = await Weslo.connect(slug, {
       baseUrl: link.baseUrl,
       token: alice.token,
       realtime: false,
@@ -312,7 +312,7 @@ describe('offline (acceptance)', () => {
     const link = await Link.open(world.baseUrl)
     open.push(link)
     link.cut()
-    const offline = await Yuzie.connect(slug, {
+    const offline = await Weslo.connect(slug, {
       baseUrl: link.baseUrl,
       token: alice.token,
       offline: 'queue',
@@ -369,7 +369,7 @@ describe('conflicts (acceptance)', () => {
     const card = await aliceBoard.cards.create({ title: 'Shared' })
     const other = await aliceBoard.cards.create({ title: 'Untouched' })
 
-    const bobBoard = await Yuzie.connect(slug, {
+    const bobBoard = await Weslo.connect(slug, {
       baseUrl: link.baseUrl,
       token: bob.token,
       offline: 'queue',
@@ -406,7 +406,7 @@ describe('realtime resilience', () => {
     const link = await Link.open(world.baseUrl)
     open.push(link)
 
-    const bobBoard = await Yuzie.connect(slug, { baseUrl: link.baseUrl, token: bob.token })
+    const bobBoard = await Weslo.connect(slug, { baseUrl: link.baseUrl, token: bob.token })
     open.push(bobBoard)
     const aliceBoard = await connect(slug, alice)
 

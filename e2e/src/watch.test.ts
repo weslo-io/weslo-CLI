@@ -1,15 +1,15 @@
 /**
  * SPEC.md §18 Session 14 acceptance, end to end: B watches #18, A comments, B's
- * open board shows it, and `yuzie activity --card 18` includes it — paginated,
+ * open board shows it, and `weslo activity --card 18` includes it — paginated,
  * stable, and valid under `--json`. Search reaches comments online and offline.
  */
 import { mkdtempSync, realpathSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { parseOutput } from '@yuzie/core'
-import { createClient } from '@yuzie/sdk'
+import { parseOutput } from '@weslo/core'
+import { createClient } from '@weslo/sdk'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { type Machine, machine, yuzie } from './__support__/cli.js'
+import { type Machine, machine, weslo } from './__support__/cli.js'
 import { startTui, type Tui } from './__support__/tty.js'
 import {
   createBoard,
@@ -40,7 +40,7 @@ beforeAll(async () => {
     await board.cards.create({ title: number === 18 ? 'Fix GitHub OAuth' : `Card ${number}` })
   await board.close()
   computer = machine(world.baseUrl)
-  cwd = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-watch-')))
+  cwd = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-watch-')))
 })
 
 afterAll(async () => {
@@ -50,9 +50,9 @@ afterAll(async () => {
 
 /** Priya's CLI. */
 function asPriya(args: string[]) {
-  return yuzie(args, {
+  return weslo(args, {
     cwd,
-    env: { ...computer.env, YUZIE_TOKEN: priya.token, YUZIE_BOARD: slug },
+    env: { ...computer.env, WESLO_TOKEN: priya.token, WESLO_BOARD: slug },
   })
 }
 
@@ -82,7 +82,7 @@ describe('watching (§18 Session 14)', () => {
 
     tui = startTui({
       cwd,
-      env: { ...computer.env, YUZIE_TOKEN: priya.token, YUZIE_BOARD: slug },
+      env: { ...computer.env, WESLO_TOKEN: priya.token, WESLO_BOARD: slug },
       args: [],
       cols: 120,
       rows: 30,
@@ -130,7 +130,7 @@ describe('watching (§18 Session 14)', () => {
     expect((await json(['activity', '--card', '18', '--limit', '2'])).data).toEqual(first.data)
 
     const human = await asPriya(['activity', '--card', '18', '--limit', '2'])
-    expect(human.stdout).toContain(`Older: yuzie activity --card 18 --limit 2 --before ${next}`)
+    expect(human.stdout).toContain(`Older: weslo activity --card 18 --limit 2 --before ${next}`)
 
     const mine = await json(['activity', '--author', priya.handle])
     expect(mine.data.every((event) => event.actor === priya.handle)).toBe(true)

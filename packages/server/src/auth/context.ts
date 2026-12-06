@@ -5,7 +5,7 @@
  * no board is reachable without a membership, so there is no "public" path here
  * to forget to guard.
  */
-import { boardError, type Role, type UserKind } from '@yuzie/core'
+import { boardError, type Role, type UserKind } from '@weslo/core'
 import { and, eq } from 'drizzle-orm'
 import type { Database } from '../db/client.js'
 import { apiTokens, boards, memberships, users } from '../db/schema.js'
@@ -30,7 +30,7 @@ export interface BoardAccess {
 
 function bearerFrom(header: string | undefined): string {
   if (header === undefined || header.length === 0) {
-    throw boardError('unauthenticated', 'No credentials. Run `yuzie login`.')
+    throw boardError('unauthenticated', 'No credentials. Run `weslo login`.')
   }
   const [scheme, value] = header.split(' ')
   if (scheme?.toLowerCase() !== 'bearer' || value === undefined || value.length === 0) {
@@ -55,19 +55,19 @@ export async function authenticate(
     .where(eq(apiTokens.tokenHash, hashToken(presented)))
 
   if (row === undefined) {
-    throw boardError('unauthenticated', 'That token is not valid. Run `yuzie login`.')
+    throw boardError('unauthenticated', 'That token is not valid. Run `weslo login`.')
   }
   if (row.token.revokedAt !== null) {
-    throw boardError('unauthenticated', 'That token has been revoked. Run `yuzie login`.')
+    throw boardError('unauthenticated', 'That token has been revoked. Run `weslo login`.')
   }
   if (row.user.deletedAt !== null) {
     throw boardError('unauthenticated', 'This account has been deleted.')
   }
   if (row.token.expiresAt !== null && row.token.expiresAt.getTime() <= now.getTime()) {
-    throw boardError('unauthenticated', 'That token has expired. Run `yuzie login`.')
+    throw boardError('unauthenticated', 'That token has expired. Run `weslo login`.')
   }
 
-  // `yuzie token list` shows when each token was last used (§18 Session 16).
+  // `weslo token list` shows when each token was last used (§18 Session 16).
   // At most once a minute per token, so it is not a write on every request.
   const lastUsed = row.token.lastUsedAt?.getTime() ?? 0
   if (now.getTime() - lastUsed >= LAST_USED_RESOLUTION_MS) {

@@ -3,7 +3,7 @@
  *
  * SQLite comes from `node:sqlite`, which a Node older than 22.13 lacks, and
  * SPEC.md §17 and §20 are explicit that a missing SQLite must never break
- * `npx yuzie`. So this driver is held to the identical conformance suite as the
+ * `npx weslo`. So this driver is held to the identical conformance suite as the
  * SQLite one.
  *
  * Durability comes from writing a temporary file and renaming it over the real
@@ -12,7 +12,7 @@
  */
 import { mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
-import type { Card, ChecklistItem, Column, Comment, EventEnvelope, GitSummary } from '@yuzie/core'
+import type { Card, ChecklistItem, Column, Comment, EventEnvelope, GitSummary } from '@weslo/core'
 import { backoffDelayMs } from './backoff.js'
 import { SCHEMA_VERSION } from './schema.js'
 import { byBoardOrder, drainOutbox, matchesFilter } from './shared.js'
@@ -28,7 +28,7 @@ import type {
   OutboxOp,
   SyncState,
   SyncStateStore,
-  YuzieCache,
+  WesloCache,
 } from './types.js'
 
 export interface JsonCacheOptions {
@@ -38,7 +38,7 @@ export interface JsonCacheOptions {
 
 export class CacheFileCorruptError extends Error {
   constructor(location: string, cause: unknown) {
-    super(`The cache file at ${location} could not be read. Run \`yuzie sync --rebuild\`.`, {
+    super(`The cache file at ${location} could not be read. Run \`weslo sync --rebuild\`.`, {
       cause,
     })
     this.name = 'CacheFileCorruptError'
@@ -105,7 +105,7 @@ function readModel(location: string): CacheModel {
   }
 }
 
-export function openJsonCache(options: JsonCacheOptions): YuzieCache {
+export function openJsonCache(options: JsonCacheOptions): WesloCache {
   const { location } = options
   const jitter = options.jitter ?? Math.random
   const model = readModel(location)

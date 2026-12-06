@@ -1,19 +1,19 @@
 /**
- * §18 Session 12: which editor `yuzie open` runs and how, what it prints when
+ * §18 Session 12: which editor `weslo open` runs and how, what it prints when
  * it may not launch, and the web pages it finds for a card.
  */
 import { chmodSync, mkdtempSync, realpathSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { Card } from '@yuzie/core'
-import type { Repo } from '@yuzie/git'
+import type { Card } from '@weslo/core'
+import type { Repo } from '@weslo/git'
 import { describe, expect, it } from 'vitest'
 import { exitCodeFor, fixFor, RuntimeError, UsageError } from './exit.js'
 import { attachedLink, canLaunch, describeTarget, editorTarget, webTarget } from './open.js'
 
 /** A PATH holding exactly these fake editors. */
 function pathWith(...programs: string[]): string {
-  const bin = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-bin-')))
+  const bin = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-bin-')))
   for (const program of programs) {
     const file = join(bin, program)
     writeFileSync(file, '#!/bin/sh\nexit 0\n')
@@ -63,7 +63,7 @@ function card(overrides: Partial<Card> = {}): Card {
   }
 }
 
-describe('editor resolution for yuzie open (§9.7)', () => {
+describe('editor resolution for weslo open (§9.7)', () => {
   it.each([
     ['code', ['-g', '/work/payments-api/src/auth/oauth.ts:42']],
     ['cursor', ['-g', '/work/payments-api/src/auth/oauth.ts:42']],
@@ -92,7 +92,7 @@ describe('editor resolution for yuzie open (§9.7)', () => {
       expect((error as Error).message).toBe(
         'The editor "nosuchedit" (from $EDITOR) is not installed or not on PATH.',
       )
-      expect(fixFor(error)).toContain('$YUZIE_EDITOR')
+      expect(fixFor(error)).toContain('$WESLO_EDITOR')
     }
   })
 

@@ -1,6 +1,6 @@
 /**
  * Throwaway Git repositories for tests (§18 Session 11): each in its own temp
- * directory, in exactly the state a test asks for. `@yuzie/git/testing`.
+ * directory, in exactly the state a test asks for. `@weslo/git/testing`.
  */
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
@@ -44,7 +44,7 @@ function temp(prefix: string): string {
 }
 
 export function fixtureRepo(options: FixtureOptions = {}): FixtureRepo {
-  const root = temp('yuzie-git-')
+  const root = temp('weslo-git-')
   const cleanup = [root]
   const run = (cwd: string, args: string[]) =>
     execFileSync('git', [...IDENTITY, ...args], {
@@ -78,7 +78,7 @@ export function fixtureRepo(options: FixtureOptions = {}): FixtureRepo {
   if (options.initialCommit !== false) repo.commit('initial commit', { 'README.md': '# fixture\n' })
 
   if (options.remote === true) {
-    const bare = temp('yuzie-remote-')
+    const bare = temp('weslo-remote-')
     cleanup.push(bare)
     run(bare, ['init', '-q', '--bare', '-b', options.branch ?? 'main'])
     run(root, ['remote', 'add', 'origin', bare])
@@ -90,6 +90,6 @@ export function fixtureRepo(options: FixtureOptions = {}): FixtureRepo {
 
 /** A directory that is not a repository, for the "not in a repo" cases. */
 export function plainDirectory(): { root: string; remove(): void } {
-  const root = temp('yuzie-plain-')
+  const root = temp('weslo-plain-')
   return { root, remove: () => rmSync(root, { recursive: true, force: true }) }
 }

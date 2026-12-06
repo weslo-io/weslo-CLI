@@ -1,10 +1,10 @@
 /**
- * `@yuzie/sdk` — the typed client every Yuzie front end consumes (SPEC.md §13.1).
+ * `@weslo/sdk` — the typed client every Weslo front end consumes (SPEC.md §13.1).
  *
  * This entry is platform-neutral: it needs only `fetch` and `WebSocket`, which
  * browsers and Node 22+ both provide, and imports nothing Node-specific. The
  * credential store (env → keychain → file, §13.3) needs the filesystem, so it
- * lives in `@yuzie/sdk/node`.
+ * lives in `@weslo/sdk/node`.
  */
 export {
   AuthenticationError,
@@ -17,7 +17,7 @@ export {
   RateLimitError,
   ValidationError,
   WipLimitError,
-} from '@yuzie/core'
+} from '@weslo/core'
 export {
   Board,
   type BoardEventMap,
@@ -52,8 +52,8 @@ export {
   DEFAULT_BASE_URL,
   type DevicePollResult,
   type ServerHealth,
-  Yuzie,
-  type YuzieClient,
+  Weslo,
+  type WesloClient,
 } from './client.js'
 export {
   createHttp,

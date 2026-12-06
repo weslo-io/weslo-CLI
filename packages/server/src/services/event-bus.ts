@@ -6,7 +6,7 @@
  * subscribes here to fan out to connected clients; for now the metrics counter
  * is the only listener.
  */
-import type { EventEnvelope } from '@yuzie/core'
+import type { EventEnvelope } from '@weslo/core'
 
 export type EventListener = (boardId: string, events: readonly EventEnvelope[]) => void
 

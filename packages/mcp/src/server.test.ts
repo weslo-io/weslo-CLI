@@ -9,10 +9,10 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
-import { type Card, type Column, NotFoundError, PermissionError } from '@yuzie/core'
-import type { Board } from '@yuzie/sdk'
+import { type Card, type Column, NotFoundError, PermissionError } from '@weslo/core'
+import type { Board } from '@weslo/sdk'
 import { afterEach, describe, expect, it } from 'vitest'
-import { type AuditEntry, createYuzieMcpServer, TOOL_NAMES, type YuzieMcpOptions } from './index.js'
+import { type AuditEntry, createWesloMcpServer, TOOL_NAMES, type WesloMcpOptions } from './index.js'
 
 const COLUMNS: Column[] = ['todo', 'doing', 'review', 'done'].map((key, index) => ({
   id: `66666666-6666-4666-8666-00000000000${index}`,
@@ -135,10 +135,10 @@ afterEach(async () => {
   for (const close of open.splice(0)) await close()
 })
 
-async function connect(options: Partial<YuzieMcpOptions> = {}) {
+async function connect(options: Partial<WesloMcpOptions> = {}) {
   const board = new ScriptedBoard()
   const audit: AuditEntry[] = []
-  const server = createYuzieMcpServer({
+  const server = createWesloMcpServer({
     board: board as unknown as Board,
     slug: 'payments-api',
     version: '1.2.3',
@@ -165,7 +165,7 @@ async function connect(options: Partial<YuzieMcpOptions> = {}) {
 describe('initialise', () => {
   it('names itself and says how to behave on the board', async () => {
     const { client } = await connect()
-    expect(client.getServerVersion()).toMatchObject({ name: 'yuzie', version: '1.2.3' })
+    expect(client.getServerVersion()).toMatchObject({ name: 'weslo', version: '1.2.3' })
     expect(client.getServerCapabilities()?.tools).toBeDefined()
     expect(client.getInstructions()).toMatch(/Narrate progress with board_comment/)
   })
@@ -222,7 +222,7 @@ describe('call each tool', () => {
   })
 
   it('board_claim_card with --allow-git assigns, moves, branches and works', async () => {
-    const repo = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-mcp-repo-')))
+    const repo = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-mcp-repo-')))
     const git = (...args: string[]) => execFileSync('git', args, { cwd: repo, stdio: 'ignore' })
     git('init', '-b', 'main')
     git('config', 'user.email', 'claude@agents.dev')

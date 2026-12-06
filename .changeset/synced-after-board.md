@@ -1,5 +1,5 @@
 ---
-"@yuzie/cli": patch
+"@weslo/cli": patch
 ---
 
 On a first run, the board says "connecting" until the board itself has arrived, instead of

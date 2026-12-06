@@ -1,5 +1,5 @@
 /**
- * `yuzie __hook <name>`: what the Git hooks do (SPEC.md §9.5, §9.6).
+ * `weslo __hook <name>`: what the Git hooks do (SPEC.md §9.5, §9.6).
  *
  * The hard rule: a hook never fails, and never holds up, a Git operation.
  * Everything here is best effort, reads the card list from the local cache
@@ -8,7 +8,7 @@
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import type { Card, Commit } from '@yuzie/core'
+import type { Card, Commit } from '@weslo/core'
 import {
   cardForCommit,
   cardFromBranch,
@@ -17,16 +17,16 @@ import {
   type ParsedCommit,
   type Repo,
   summarize,
-} from '@yuzie/git'
-import type { Board } from '@yuzie/sdk'
-import { openCache, type YuzieCache } from '@yuzie/store'
+} from '@weslo/git'
+import type { Board } from '@weslo/sdk'
+import { openCache, type WesloCache } from '@weslo/store'
 import type { Context } from '../context.js'
 import { knownHandle } from '../identity.js'
 
 /** How long each hook waits for the server before queueing (§9.5). */
 export const HOOK_BUDGET_MS = { 'post-commit': 300, 'pre-push': 2_000 } as const
 
-/** Commits no card could be found for, kept for `yuzie sync` to attribute (§9.6 rule 5). */
+/** Commits no card could be found for, kept for `weslo sync` to attribute (§9.6 rule 5). */
 export interface BufferedCommit {
   readonly sha: string
   readonly subject: string
@@ -39,7 +39,7 @@ export interface BufferedCommit {
 const BUFFER_LIMIT = 500
 
 export function unattributedPath(root: string): string {
-  return join(root, '.yuzie', 'cache', 'unattributed.json')
+  return join(root, '.weslo', 'cache', 'unattributed.json')
 }
 
 export async function readUnattributed(root: string): Promise<BufferedCommit[]> {
@@ -51,7 +51,7 @@ export async function readUnattributed(root: string): Promise<BufferedCommit[]> 
   }
 }
 
-/** Replace the buffer (what `yuzie sync` could not attribute stays). */
+/** Replace the buffer (what `weslo sync` could not attribute stays). */
 export async function writeUnattributed(
   root: string,
   commits: readonly BufferedCommit[],
@@ -74,18 +74,18 @@ interface HookWorld {
   readonly template: string
   readonly baseBranch: string
   readonly me: string | null
-  readonly cache: YuzieCache | null
+  readonly cache: WesloCache | null
   /** The cached cards: the hook never asks the network what they are. */
   readonly cards: readonly Card[]
 }
 
-/** Everything a hook needs, from disk; null when this is not a Yuzie repository. */
+/** Everything a hook needs, from disk; null when this is not a Weslo repository. */
 async function world(context: Context): Promise<HookWorld | null> {
   const repo = await context.repo()
   if (repo === null) return null
   const { config } = await context.config()
   if (config.board === undefined) return null
-  let cache: YuzieCache | null = null
+  let cache: WesloCache | null = null
   try {
     cache = openCache({
       boardSlug: config.board,
@@ -168,7 +168,7 @@ async function postCommit(context: Context, env: HookWorld): Promise<void> {
     return
   }
 
-  // Signed out, or no cache: nothing can send it now, so `yuzie sync` links it later.
+  // Signed out, or no cache: nothing can send it now, so `weslo sync` links it later.
   const board = await writer(context, env, HOOK_BUDGET_MS['post-commit'])
   if (board === null) {
     await bufferCommit(env.repo.root, buffered)
@@ -183,7 +183,7 @@ async function postCommit(context: Context, env: HookWorld): Promise<void> {
   try {
     // Sent, or queued in the outbox when the server is slow: linked either way.
     await board.cards.attachCommits(resolution.cardNo, [attached])
-    context.output.line(`[yuzie] linked commit ${commit.sha.slice(0, 7)} → #${resolution.cardNo}`)
+    context.output.line(`[weslo] linked commit ${commit.sha.slice(0, 7)} → #${resolution.cardNo}`)
   } catch {
     await bufferCommit(env.repo.root, buffered)
   } finally {
@@ -202,8 +202,8 @@ async function postCheckout(
   if (branch === null) return
   const cardNo = cardForBranch(env, branch)
   const card = cardNo === null ? undefined : env.cards.find((c) => c.number === cardNo)
-  // Presence itself is carried by a running `yuzie` (TUI or feed), which follows HEAD.
-  if (card !== undefined) context.output.line(`[yuzie] on #${card.number} ${card.title}`)
+  // Presence itself is carried by a running `weslo` (TUI or feed), which follows HEAD.
+  if (card !== undefined) context.output.line(`[weslo] on #${card.number} ${card.title}`)
 }
 
 async function prePush(context: Context, env: HookWorld): Promise<void> {

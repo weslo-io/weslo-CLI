@@ -1,20 +1,20 @@
 /**
- * Knowing when there is a newer yuzie (SPEC.md §18 Session 17).
+ * Knowing when there is a newer weslo (SPEC.md §18 Session 17).
  *
  * At most once a day a detached background process asks the npm registry for
- * the latest version and writes the answer to `~/.yuzie/update.json`. A
+ * the latest version and writes the answer to `~/.weslo/update.json`. A
  * command never waits on it. When that file says something newer exists, one
  * dim line on stderr says so — at most once a day, only to a person at a
  * terminal, never under `--json`, `--quiet` or CI, and never with
- * `YUZIE_NO_UPDATE_CHECK=1` or `ui.updateCheck: false`.
+ * `WESLO_NO_UPDATE_CHECK=1` or `ui.updateCheck: false`.
  */
 import { spawn } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { nodeFetch } from '@yuzie/sdk/node'
+import { nodeFetch } from '@weslo/sdk/node'
 import { VERSION } from './version.js'
 
-export const PACKAGE = '@yuzie/cli'
+export const PACKAGE = '@weslo/cli'
 export const DAY_MS = 86_400_000
 const DEFAULT_REGISTRY = 'https://registry.npmjs.org'
 
@@ -30,7 +30,7 @@ export interface UpdateState {
 }
 
 export function statePath(home: string): string {
-  return join(home, '.yuzie', 'update.json')
+  return join(home, '.weslo', 'update.json')
 }
 
 export function readState(home: string): UpdateState {
@@ -76,7 +76,7 @@ export function isNewer(candidate: string, current: string): boolean {
 }
 
 export function registry(env: Env): string {
-  return (env.YUZIE_REGISTRY_URL ?? env.npm_config_registry ?? DEFAULT_REGISTRY).replace(/\/+$/, '')
+  return (env.WESLO_REGISTRY_URL ?? env.npm_config_registry ?? DEFAULT_REGISTRY).replace(/\/+$/, '')
 }
 
 /** The latest published version, or null when the registry cannot say. */
@@ -99,13 +99,13 @@ export function checksAllowed(
   env: Env,
   options: { json?: boolean; quiet?: boolean; configured?: boolean },
 ): boolean {
-  if (env.YUZIE_NO_UPDATE_CHECK === '1' || env.NO_UPDATE_NOTIFIER !== undefined) return false
+  if (env.WESLO_NO_UPDATE_CHECK === '1' || env.NO_UPDATE_NOTIFIER !== undefined) return false
   if (env.CI !== undefined && env.CI !== '' && env.CI !== 'false') return false
   if (options.configured === false) return false
   return options.json !== true && options.quiet !== true
 }
 
-/** `yuzie __update-check`: ask the registry and remember the answer. */
+/** `weslo __update-check`: ask the registry and remember the answer. */
 export async function updateCheck(home: string, env: Env, now = Date.now()): Promise<void> {
   const previous = readState(home)
   writeState(home, { ...previous, checkedAt: now })
@@ -141,7 +141,7 @@ export function afterCommand(
   if (state.latest === null || !isNewer(state.latest, VERSION)) return null
   if (now - state.notifiedAt < DAY_MS) return null
   writeState(home, { ...readState(home), notifiedAt: now })
-  return `yuzie ${state.latest} is available (you have ${VERSION}) — run \`yuzie upgrade\`. Silence with YUZIE_NO_UPDATE_CHECK=1.`
+  return `weslo ${state.latest} is available (you have ${VERSION}) — run \`weslo upgrade\`. Silence with WESLO_NO_UPDATE_CHECK=1.`
 }
 
 export type Installer = 'npx' | 'npm' | 'pnpm' | 'yarn' | 'bun'

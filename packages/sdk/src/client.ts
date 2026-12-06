@@ -1,7 +1,7 @@
 /**
- * `Yuzie` — the SDK's entry point (SPEC.md §13.1).
+ * `Weslo` — the SDK's entry point (SPEC.md §13.1).
  *
- * `Yuzie.connect(slug, options)` returns a live {@link Board}. `Yuzie.client()`
+ * `Weslo.connect(slug, options)` returns a live {@link Board}. `Weslo.client()`
  * returns what is not scoped to one board — who am I, which boards, tokens, and
  * the device-code login — because §13.1's rule is that the CLI consumes only
  * the SDK, and the CLI needs all of those.
@@ -28,7 +28,7 @@ import {
   type TokenCreateResponse,
   TokenCreateResponseSchema,
   TokenListResponseSchema,
-} from '@yuzie/core'
+} from '@weslo/core'
 import { z } from 'zod'
 import { Board, type OfflineMode } from './board.js'
 import type { CacheLike } from './cache.js'
@@ -41,16 +41,16 @@ import {
 } from './platform.js'
 
 /**
- * Where a client goes when told nowhere else: this machine, where `yuzie serve`
- * listens. There is no hosted Yuzie; a team points at its own server with
- * `baseUrl` (the CLI: `YUZIE_SERVER`, or `server` in `.yuzie/config.json`).
+ * Where a client goes when told nowhere else: this machine, where `weslo serve`
+ * listens. There is no hosted Weslo; a team points at its own server with
+ * `baseUrl` (the CLI: `WESLO_SERVER`, or `server` in `.weslo/config.json`).
  */
 export const DEFAULT_BASE_URL = 'http://localhost:8787/v1'
 
 const HealthSchema = z.object({ status: z.literal('ok'), version: z.string() })
 
 export interface ClientOptions {
-  /** A bearer token. `@yuzie/sdk/node` fills this from the credential store (§13.3). */
+  /** A bearer token. `@weslo/sdk/node` fills this from the credential store (§13.3). */
   readonly token?: string
   readonly baseUrl?: string
   /** Defaults to the global `fetch`. */
@@ -64,7 +64,7 @@ export interface ClientOptions {
 export interface ConnectOptions extends ClientOptions {
   /** `"queue"` keeps writes in the outbox while offline; `"fail"` (the default) throws. */
   readonly offline?: OfflineMode
-  /** A local cache — `@yuzie/store`'s `openCache()` in Node. Omit for memory only. */
+  /** A local cache — `@weslo/store`'s `openCache()` in Node. Omit for memory only. */
   readonly cache?: CacheLike
   /** Stream live events. Defaults to true when a WebSocket is available. */
   readonly realtime?: boolean
@@ -88,15 +88,15 @@ export interface DevicePollResult {
 }
 
 export interface ServerHealth {
-  /** What the server reports, e.g. `yuzie/v1`. */
+  /** What the server reports, e.g. `weslo/v1`. */
   readonly version: string
   /** Round trip, in milliseconds. */
   readonly latencyMs: number
 }
 
-export interface YuzieClient {
+export interface WesloClient {
   readonly http: Http
-  /** Is the server there, and how far away (`yuzie doctor`, §15)? */
+  /** Is the server there, and how far away (`weslo doctor`, §15)? */
   health(): Promise<ServerHealth>
   me(): Promise<MeResponse>
   readonly boards: {
@@ -108,7 +108,7 @@ export interface YuzieClient {
     /** The plaintext is in the result exactly once (§13.3). */
     create(token: TokenCreateRequest): Promise<TokenCreateResponse>
     revoke(id: string): Promise<void>
-    /** Revoke the token this client is using — what `yuzie logout` does. */
+    /** Revoke the token this client is using — what `weslo logout` does. */
     revokeCurrent(): Promise<void>
   }
   readonly account: {
@@ -132,7 +132,7 @@ export interface YuzieClient {
   board(slug: string, options?: Omit<ConnectOptions, keyof ClientOptions>): Board
 }
 
-export function createClient(options: ClientOptions = {}): YuzieClient {
+export function createClient(options: ClientOptions = {}): WesloClient {
   const baseUrl = options.baseUrl ?? DEFAULT_BASE_URL
   const fetch = options.fetch ?? defaultFetch()
   const http = createHttp({
@@ -304,7 +304,7 @@ export function createClient(options: ClientOptions = {}): YuzieClient {
   }
 }
 
-export const Yuzie = {
+export const Weslo = {
   /** Open a board: load cached state, fetch the server's, start streaming (§13.1). */
   connect(slug: string, options: ConnectOptions = {}): Promise<Board> {
     const {
@@ -326,7 +326,7 @@ export const Yuzie = {
     })
   },
 
-  client(options: ClientOptions = {}): YuzieClient {
+  client(options: ClientOptions = {}): WesloClient {
     return createClient(options)
   },
 } as const

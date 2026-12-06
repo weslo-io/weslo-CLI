@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { BUNDLE_DIR } from './__tests__/bundle.js'
 import { openJsonCache } from './json-driver.js'
 import { openSqliteCache } from './sqlite-driver.js'
-import type { CacheDriverKind, YuzieCache } from './types.js'
+import type { CacheDriverKind, WesloCache } from './types.js'
 
 const BOARD = 'payments-api'
 const BASELINE = 200
@@ -64,7 +64,7 @@ cache.transaction(() => {
 })
 `
 
-const OPENERS: Record<CacheDriverKind, (location: string) => YuzieCache> = {
+const OPENERS: Record<CacheDriverKind, (location: string) => WesloCache> = {
   sqlite: (location) => openSqliteCache({ location }),
   json: (location) => openJsonCache({ location }),
 }
@@ -76,7 +76,7 @@ describe('a process killed mid-write', () => {
   beforeAll(() => {
     scriptPath = join(BUNDLE_DIR, 'crash.mjs')
     writeFileSync(scriptPath, CRASH_SCRIPT, 'utf8')
-    workspace = mkdtempSync(join(tmpdir(), 'yuzie-crash-'))
+    workspace = mkdtempSync(join(tmpdir(), 'weslo-crash-'))
   })
 
   afterAll(() => {

@@ -1,7 +1,7 @@
 {
-  "name": "yuzie",
+  "name": "weslo",
   "version": "0.1.0",
-  "description": "Real-time, git-aware kanban for your team, in your terminal. (The short name for @yuzie/cli.)",
+  "description": "Real-time, git-aware kanban for your team, in your terminal. (The short name for @weslo/cli.)",
   "license": "MIT",
   "author": {
     "name": "Apurv Choudhary",
@@ -9,8 +9,8 @@
   },
   "type": "module",
   "bin": {
-    "yuzie": "./bin.js",
-    "yz": "./bin.js"
+    "weslo": "./bin.js",
+    "wl": "./bin.js"
   },
   "files": [
     "bin.js",
@@ -20,7 +20,7 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@yuzie/cli": "workspace:^"
+    "@weslo/cli": "workspace:^"
   },
   "keywords": [
     "kanban",
@@ -36,11 +36,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ApurvChoudhary18/Yuzzie.git",
-    "directory": "packages/yuzie"
+    "url": "git+https://github.com/weslo-io/weslo-CLI.git",
+    "directory": "packages/weslo"
   },
-  "homepage": "https://github.com/ApurvChoudhary18/Yuzzie#readme",
+  "homepage": "https://github.com/weslo-io/weslo-CLI#readme",
   "bugs": {
-    "url": "https://github.com/ApurvChoudhary18/Yuzzie/issues"
+    "url": "https://github.com/weslo-io/weslo-CLI/issues"
   }
 }

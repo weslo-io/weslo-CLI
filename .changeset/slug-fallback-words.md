@@ -1,7 +1,7 @@
 ---
-"@yuzie/core": patch
-"@yuzie/server": patch
-"@yuzie/cli": patch
+"@weslo/core": patch
+"@weslo/server": patch
+"@weslo/cli": patch
 ---
 
 A board or column whose name has no letters or digits (emoji, CJK) gets the slug `board` or the key

@@ -11,10 +11,10 @@ uplinks:
     url: https://registry.npmjs.org/
 packages:
   # Ours, and only from here: never the public registry's.
-  'yuzie':
+  'weslo':
     access: $all
     publish: $anonymous
-  '@yuzie/*':
+  '@weslo/*':
     access: $all
     publish: $anonymous
   '**':

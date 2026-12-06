@@ -1,5 +1,5 @@
 /**
- * The `yuzie` command tree (SPEC.md §7). Every command funnels through
+ * The `weslo` command tree (SPEC.md §7). Every command funnels through
  * {@link run}, which owns the one place an exit code is decided (§7.4).
  */
 
@@ -15,7 +15,7 @@ import { VERSION } from './version.js'
 
 /**
  * Each command's code loads when that command runs, not at start-up (§18 Session 16):
- * `yuzie --version` never parses the TUI, the editor's YAML or the MCP server.
+ * `weslo --version` never parses the TUI, the editor's YAML or the MCP server.
  */
 const lazy =
   <Module, Name extends keyof Module>(load: () => Promise<Module>, name: Name) =>
@@ -194,13 +194,13 @@ function commandWords(program: Command, argv: readonly string[]): string {
 }
 
 function build(io: Io, finish: (code: number) => void, json = false): Command {
-  const program = new Command('yuzie')
+  const program = new Command('weslo')
     .description('Real-time, git-aware kanban for your team, in your terminal.')
     .version(VERSION, '--version', 'print the version')
     .helpOption('-h, --help', 'show help')
     .addOption(new Option('--json', 'machine-readable output; no colour, no spinners'))
     .addOption(
-      new Option('--board <slug>', 'use this board instead of the one in .yuzie/config.json'),
+      new Option('--board <slug>', 'use this board instead of the one in .weslo/config.json'),
     )
     .addOption(new Option('--no-color', 'disable colour (NO_COLOR is honoured too)'))
     .addOption(new Option('-q, --quiet', 'print only errors'))
@@ -231,7 +231,7 @@ function build(io: Io, finish: (code: number) => void, json = false): Command {
       const command = raw.at(-1) as Command
       const { Context } = await import('./context.js')
       const context = new Context(command.optsWithGlobals() as GlobalOptions, io)
-      context.output.debug(`yuzie ${VERSION} · ${command.name()}`)
+      context.output.debug(`weslo ${VERSION} · ${command.name()}`)
       const started = Date.now()
       const name = commandPath(command)
       context.log.log('info', 'command', { command: name, version: VERSION })
@@ -318,7 +318,7 @@ function build(io: Io, finish: (code: number) => void, json = false): Command {
       ),
     )
 
-  const config = program.command('config').description('read and change .yuzie/config.json')
+  const config = program.command('config').description('read and change .weslo/config.json')
   config
     .command('get [key]')
     .description('print a value, e.g. `git.baseBranch`, or everything')
@@ -326,7 +326,7 @@ function build(io: Io, finish: (code: number) => void, json = false): Command {
   config
     .command('set <key> <value>')
     .description('set a value in the repo config (or --global for your user)')
-    .option('--global', 'write ~/.yuzie/config.json instead')
+    .option('--global', 'write ~/.weslo/config.json instead')
     .action(
       action((context: Context, key: string, value: string, options: { global?: boolean }) =>
         configSet(context, key, value, options),
@@ -435,7 +435,7 @@ function build(io: Io, finish: (code: number) => void, json = false): Command {
     .action(action((context: Context) => hooksInstall(context)))
   hooks
     .command('uninstall')
-    .description('remove yuzie’s hooks, keeping anything else in those files')
+    .description('remove weslo’s hooks, keeping anything else in those files')
     .action(action((context: Context) => hooksUninstall(context)))
 
   const collect = (value: string, previous: string[] = []) => [...previous, value]
@@ -680,14 +680,14 @@ function build(io: Io, finish: (code: number) => void, json = false): Command {
 
   program
     .command('completion <shell>')
-    .description('print shell completion for bash, zsh or fish (see `yuzie completion --help`)')
+    .description('print shell completion for bash, zsh or fish (see `weslo completion --help`)')
     .addHelpText(
       'after',
       `
 Install:
-  bash  echo 'eval "$(yuzie completion bash)"' >> ~/.bashrc
-  zsh   echo 'eval "$(yuzie completion zsh)"' >> ~/.zshrc
-  fish  yuzie completion fish > ~/.config/fish/completions/yuzie.fish
+  bash  echo 'eval "$(weslo completion bash)"' >> ~/.bashrc
+  zsh   echo 'eval "$(weslo completion zsh)"' >> ~/.zshrc
+  fish  weslo completion fish > ~/.config/fish/completions/weslo.fish
 
 Card numbers and column names are completed from the local cache, offline.`,
     )
@@ -734,7 +734,7 @@ Card numbers and column names are completed from the local cache, offline.`,
 
   program
     .command('upgrade')
-    .description('install the latest yuzie, the way this one was installed')
+    .description('install the latest weslo, the way this one was installed')
     .option('--dry-run', 'say what would run, and run nothing')
     .action(action((context: Context, options: { dryRun?: boolean }) => upgrade(context, options)))
 
@@ -770,8 +770,8 @@ Card numbers and column names are completed from the local cache, offline.`,
       finish(EXIT_OK)
     })
 
-  // `yuzie` with no command opens the board (§7.1). Under a pipe there is no
-  // screen to draw on, so it prints help instead. YUZIE_FORCE_TUI draws anyway
+  // `weslo` with no command opens the board (§7.1). Under a pipe there is no
+  // screen to draw on, so it prints help instead. WESLO_FORCE_TUI draws anyway
   // (the first-paint timing test uses it).
   // Unknown words reach this action as arguments; say so plainly rather than
   // Commander's "too many arguments".
@@ -785,13 +785,13 @@ Card numbers and column names are completed from the local cache, offline.`,
       )
       await action(async () => {
         throw new UsageError(
-          `Unknown command "${word}".${suggestion === null ? '' : ` Did you mean \`yuzie ${suggestion}\`?`}`,
-          'Run `yuzie --help` to see the commands.',
+          `Unknown command "${word}".${suggestion === null ? '' : ` Did you mean \`weslo ${suggestion}\`?`}`,
+          'Run `weslo --help` to see the commands.',
         )
       })(...raw)
       return
     }
-    const terminal = io.stdout.isTTY === true || io.env.YUZIE_FORCE_TUI === '1'
+    const terminal = io.stdout.isTTY === true || io.env.WESLO_FORCE_TUI === '1'
     if (!terminal) {
       io.stdout.write(`${program.helpInformation()}\n`)
       finish(EXIT_OK)
@@ -864,7 +864,7 @@ export async function run(argv: readonly string[], io: Io): Promise<number> {
         }).error(
           new UsageError(
             `${message.charAt(0).toUpperCase()}${message.slice(1)}.`,
-            `Run \`yuzie ${words === '' ? '' : `${words} `}--help\`.`,
+            `Run \`weslo ${words === '' ? '' : `${words} `}--help\`.`,
           ),
         )
       }

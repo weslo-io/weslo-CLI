@@ -3,7 +3,7 @@
  */
 import rateLimit from '@fastify/rate-limit'
 import websocket from '@fastify/websocket'
-import { boardError } from '@yuzie/core'
+import { boardError } from '@weslo/core'
 import Fastify, { type FastifyInstance } from 'fastify'
 import { hashToken } from './auth/tokens.js'
 import type { ServerConfig } from './config.js'
@@ -40,13 +40,13 @@ export interface BuildServerOptions {
   readonly now?: () => number
 }
 
-export interface YuzieServer {
+export interface WesloServer {
   readonly app: FastifyInstance
   readonly context: AppContext
   readonly gateway: Gateway
 }
 
-export async function buildServer(options: BuildServerOptions): Promise<YuzieServer> {
+export async function buildServer(options: BuildServerOptions): Promise<WesloServer> {
   const metrics = options.metrics ?? createMetrics()
   const bus = options.bus ?? createEventBus()
 
@@ -169,7 +169,7 @@ export async function buildServer(options: BuildServerOptions): Promise<YuzieSer
   })
 
   app.get('/healthz', async (_request, reply) => {
-    return reply.send({ status: 'ok', version: 'yuzie/v1' })
+    return reply.send({ status: 'ok', version: 'weslo/v1' })
   })
 
   registerDevicePage(app, options.config)

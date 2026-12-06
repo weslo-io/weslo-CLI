@@ -1,8 +1,8 @@
 ---
-"@yuzie/core": minor
+"@weslo/core": minor
 ---
 
-Session 1: implement the domain core — the single source of truth for Yuzie, with no I/O.
+Session 1: implement the domain core — the single source of truth for Weslo, with no I/O.
 
 - `types.ts` — every entity from §11.1, with column keys and handles rather than uuids so a
   domain value and a parsed API body are the same shape.

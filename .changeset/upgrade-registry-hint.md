@@ -1,6 +1,6 @@
 ---
-"@yuzie/cli": patch
+"@weslo/cli": patch
 ---
 
-When `yuzie upgrade` cannot reach the registry it says to check the connection to it
-(`YUZIE_REGISTRY_URL`), instead of the board's "run `yuzie sync` later".
+When `weslo upgrade` cannot reach the registry it says to check the connection to it
+(`WESLO_REGISTRY_URL`), instead of the board's "run `weslo sync` later".

@@ -8,17 +8,17 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { type OutputKind, parseOutput } from '@yuzie/core'
-import { type FixtureRepo, fixtureRepo, plainDirectory } from '@yuzie/git/testing'
-import { createClient } from '@yuzie/sdk'
+import { type OutputKind, parseOutput } from '@weslo/core'
+import { type FixtureRepo, fixtureRepo, plainDirectory } from '@weslo/git/testing'
+import { createClient } from '@weslo/sdk'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import {
   type CliResult,
   type Machine,
   machine,
   start,
-  withYuzieOnPath,
-  yuzie,
+  weslo,
+  withWesloOnPath,
 } from './__support__/cli.js'
 import { startWorld, unique, type World } from './__support__/world.js'
 
@@ -49,7 +49,7 @@ function run(
   args: string[],
   options: { input?: string; cwd?: string; env?: NodeJS.ProcessEnv } = {},
 ): Promise<CliResult> {
-  return yuzie(args, {
+  return weslo(args, {
     cwd: options.cwd ?? repo.root,
     env: { ...computer.env, ...options.env },
     ...(options.input === undefined ? {} : { input: options.input }),
@@ -110,7 +110,7 @@ const eventually = async (check: () => Promise<boolean>, what: string) => {
 
 beforeAll(async () => {
   world = await startWorld({ devicePollIntervalSeconds: 1 })
-  computer = withYuzieOnPath(machine(world.baseUrl))
+  computer = withWesloOnPath(machine(world.baseUrl))
   cleanup.push(() => rmSync(computer.home, { recursive: true, force: true }))
 }, 120_000)
 
@@ -127,12 +127,12 @@ beforeEach(async () => {
   const init = await run(['init', '--yes'])
   if (init.code !== 0) throw new Error(`init failed: ${init.stdout}${init.stderr}`)
   slug = (
-    JSON.parse(readFileSync(join(repo.root, '.yuzie', 'config.json'), 'utf8')) as { board: string }
+    JSON.parse(readFileSync(join(repo.root, '.weslo', 'config.json'), 'utf8')) as { board: string }
   ).board
   await run(['config', 'set', 'git.hooks', '["post-commit","post-checkout","pre-push"]'])
   await run(['hooks', 'install'])
   repo.git('add', '--all')
-  repo.git('-c', 'user.name=R', '-c', 'user.email=r@x', 'commit', '-q', '-m', 'chore: yuzie config')
+  repo.git('-c', 'user.name=R', '-c', 'user.email=r@x', 'commit', '-q', '-m', 'chore: weslo config')
   for (const title of ['Fix GitHub OAuth', 'Rate limits', 'Onboarding docs', 'Flaky test'])
     await run(['add', title])
 }, 60_000)
@@ -190,7 +190,7 @@ describe('claim (§9.3)', () => {
     const stashed = await run(['claim', '1'], { input: '1\n' })
     expect(stashed.code, stashed.stderr).toBe(0)
     expect(stashed.stdout).toContain('✓ Stashed 1 change')
-    expect(repo.git('stash', 'list')).toContain('yuzie: before claiming #1')
+    expect(repo.git('stash', 'list')).toContain('weslo: before claiming #1')
     expect(repo.git('status', '--porcelain')).toBe('')
   })
 
@@ -284,7 +284,7 @@ describe('start', () => {
 describe('the post-commit hook (§9.5, §9.6)', () => {
   it('rule 1: a Board-Card trailer', async () => {
     const { stdout } = commit('chore: tidy\n\nBoard-Card: 2')
-    expect(stdout).toMatch(/\[yuzie\] linked commit [0-9a-f]{7} → #2/)
+    expect(stdout).toMatch(/\[weslo\] linked commit [0-9a-f]{7} → #2/)
     await eventually(async () => (await card(2)).commits.length === 1, 'the commit on #2')
   })
 
@@ -309,16 +309,16 @@ describe('the post-commit hook (§9.5, §9.6)', () => {
 
   it('nothing to go on: no line, and the commit is kept for later', async () => {
     const { stdout } = commit('wip: who knows')
-    expect(stdout).not.toContain('[yuzie]')
+    expect(stdout).not.toContain('[weslo]')
     expect(repo.git('show', '-s', '--format=%s')).toBe('wip: who knows')
   })
 
-  it('signed out: no "linked" line, and `yuzie sync` links the commit later', async () => {
-    const nobody = mkdtempSync(join(tmpdir(), 'yuzie-signed-out-'))
+  it('signed out: no "linked" line, and `weslo sync` links the commit later', async () => {
+    const nobody = mkdtempSync(join(tmpdir(), 'weslo-signed-out-'))
     cleanup.push(() => rmSync(nobody, { recursive: true, force: true }))
     // The card is named only by a trailer in the body, so the buffer must keep the whole message.
     const { stdout } = commit('chore: tidy\n\nBoard-Card: 3', {}, { HOME: nobody })
-    expect(stdout).not.toContain('[yuzie]')
+    expect(stdout).not.toContain('[weslo]')
     expect((await card(3)).commits).toHaveLength(0)
 
     const synced = await run(['sync'])
@@ -435,7 +435,7 @@ describe('Journey B (§6.2)', () => {
       await signInAs(other, repo.root, handle)
       await run(['invite', `@${handle}`])
     }
-    const token = execFileSync('cat', [`${computer.home}/.yuzie/credentials`], { encoding: 'utf8' })
+    const token = execFileSync('cat', [`${computer.home}/.weslo/credentials`], { encoding: 'utf8' })
     const board = await createClient({
       baseUrl: world.baseUrl,
       token: (JSON.parse(token) as { servers: Record<string, { token: string }> }).servers[
@@ -459,7 +459,7 @@ describe('Journey B (§6.2)', () => {
     )
 
     const committed = commit('fix: handle oauth callback state mismatch', { 'oauth.ts': 'fixed\n' })
-    expect(committed.stdout).toMatch(/^\[yuzie\] linked commit [0-9a-f]{7} → #18$/m)
+    expect(committed.stdout).toMatch(/^\[weslo\] linked commit [0-9a-f]{7} → #18$/m)
 
     expect(
       (await run(['comment', '18', 'Callback was dropping the state param. Fixed.'])).code,
@@ -547,7 +547,7 @@ describe('Journey F (§6.6): card to code, and to the forge (§18 Session 12)', 
     const failed = await run(['open', '1'], { env: { EDITOR: 'no-such-editor-anywhere' } })
     expect(failed.code).toBe(1)
     expect(failed.stderr).toContain('"no-such-editor-anywhere" (from $EDITOR) is not installed')
-    expect(failed.stderr).toContain('$YUZIE_EDITOR')
+    expect(failed.stderr).toContain('$WESLO_EDITOR')
   })
 
   it('open --github: no PR to be found, so the branch compare view', async () => {
@@ -564,7 +564,7 @@ describe('Journey F (§6.6): card to code, and to the forge (§18 Session 12)', 
   it('open without an anchor, or without a branch, says what to do (exit 2)', async () => {
     const noAnchor = await run(['open', '3'], { env: { EDITOR: editor() } })
     expect(noAnchor.code).toBe(2)
-    expect(noAnchor.stderr).toContain('yuzie anchor 3')
+    expect(noAnchor.stderr).toContain('weslo anchor 3')
     const noBranch = await run(['open', '3', '--github'])
     expect(noBranch.code).toBe(2)
     expect(noBranch.stderr).toContain('has no branch yet')

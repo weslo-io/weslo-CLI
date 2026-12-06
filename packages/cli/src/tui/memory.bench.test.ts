@@ -6,7 +6,7 @@
 import { execFileSync, spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { openCache } from '@yuzie/store'
+import { openCache } from '@weslo/store'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
   benchDirectories,
@@ -43,7 +43,7 @@ function rssMb(pid: number): number {
 
 describe(`memory on a ${CARDS}-card board`, () => {
   it(`stays under ${BUDGET_MB} MB resident`, async () => {
-    expect(existsSync(CLI), 'build the CLI first: pnpm --filter @yuzie/cli build').toBe(true)
+    expect(existsSync(CLI), 'build the CLI first: pnpm --filter @weslo/cli build').toBe(true)
     const { home, cwd } = benchDirectories()
     // The board in the local cache, as after any sync: all 500 cards in memory.
     const cache = openCache({ boardSlug: SLUG, cwd, home, env: {} })
@@ -58,7 +58,7 @@ describe(`memory on a ${CARDS}-card board`, () => {
       env: {
         ...benchEnv(stub.baseUrl, home),
         LANG: 'en_US.UTF-8',
-        YUZIE_FORCE_TUI: '1',
+        WESLO_FORCE_TUI: '1',
         COLUMNS: '160',
         LINES: '50',
       },

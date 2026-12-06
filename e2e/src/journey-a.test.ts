@@ -1,36 +1,36 @@
 /**
  * Journey A (SPEC.md §6.1) and the rest of §18 Session 6's acceptance, against
- * a real server, through the built `yuzie` binary.
+ * a real server, through the built `weslo` binary.
  */
 import { readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
-import { createClient } from '@yuzie/sdk'
+import { createClient } from '@weslo/sdk'
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
-import { type Machine, machine, repository, start, yuzie } from './__support__/cli.js'
+import { type Machine, machine, repository, start, weslo } from './__support__/cli.js'
 import { startWorld, type World } from './__support__/world.js'
 
-/** Journey A, verbatim from §6.1, from the first line `yuzie init` prints. */
+/** Journey A, verbatim from §6.1, from the first line `weslo init` prints. */
 const JOURNEY_A = `
-yuzie · collaborative git-aware kanban
+weslo · collaborative git-aware kanban
 
 ✓ Git repository detected: payments-api (github.com/acme/payments-api)
 ✓ Default branch: main
 ? Sign in with GitHub? (Y/n) y
-→ Opening https://yuzie.dev/device and waiting…
+→ Opening https://weslo.dev/device and waiting…
   Code: WXYZ-4821
 ✓ Signed in as @rahul
 ? Board name: (payments-api)
 ? Columns: (Todo, Doing, Review, Done)
 ✓ Board "payments-api" created
-✓ Wrote .yuzie/config.json
-✓ Added .yuzie/cache/ to .gitignore
+✓ Wrote .weslo/config.json
+✓ Added .weslo/cache/ to .gitignore
 ✓ Installed git hooks (post-commit, post-checkout)
 
 Invite your team:
-  yuzie invite adarsh@acme.dev
-  yuzie share          # prints a join link
+  weslo invite adarsh@acme.dev
+  weslo share          # prints a join link
 
-Next: yuzie add "Fix GitHub OAuth"
+Next: weslo add "Fix GitHub OAuth"
 `
 
 /** Compare what a person reads: trailing spaces are invisible, so ignore them. */
@@ -43,7 +43,7 @@ const cleanup: string[] = []
 
 beforeAll(async () => {
   // The URL the CLI prints is the server's public URL; the spec shows the hosted one.
-  world = await startWorld({ publicUrl: 'https://yuzie.dev', devicePollIntervalSeconds: 1 })
+  world = await startWorld({ publicUrl: 'https://weslo.dev', devicePollIntervalSeconds: 1 })
 })
 
 afterEach(() => {
@@ -66,7 +66,7 @@ async function approve(userCode: string, handle: string, token?: string): Promis
   return response.status
 }
 
-/** Sign `computer` in as `handle` through `yuzie login`, approving like a person would. */
+/** Sign `computer` in as `handle` through `weslo login`, approving like a person would. */
 async function logIn(computer: Machine, cwd: string, handle: string): Promise<void> {
   const running = start(['login'], { cwd, env: computer.env })
   const [, code] = await running.waitFor(/Code: (\S+)/)
@@ -92,19 +92,19 @@ describe('Journey A (§6.1)', () => {
     expect(lines(result.stdout)).toEqual(lines(JOURNEY_A.replace('WXYZ-4821', userCode as string)))
 
     // What the receipt claims is true on disk…
-    const config = JSON.parse(readFileSync(join(repo, '.yuzie', 'config.json'), 'utf8'))
+    const config = JSON.parse(readFileSync(join(repo, '.weslo', 'config.json'), 'utf8'))
     expect(config).toMatchObject({
       version: 1,
       board: 'payments-api',
       server: world.baseUrl,
       git: { baseBranch: 'main', hooks: ['post-commit', 'post-checkout'] },
     })
-    expect(readFileSync(join(repo, '.gitignore'), 'utf8')).toBe('.yuzie/cache/\n')
+    expect(readFileSync(join(repo, '.gitignore'), 'utf8')).toBe('.weslo/cache/\n')
     for (const hook of ['post-commit', 'post-checkout']) {
-      expect(readFileSync(join(repo, '.git', 'hooks', hook), 'utf8')).toContain('yuzie __hook')
+      expect(readFileSync(join(repo, '.git', 'hooks', hook), 'utf8')).toContain('weslo __hook')
     }
     // …the token is stored with the right permissions…
-    const credentials = join(computer.home, '.yuzie', 'credentials')
+    const credentials = join(computer.home, '.weslo', 'credentials')
     const { statSync } = await import('node:fs')
     expect(statSync(credentials).mode & 0o777).toBe(0o600)
 
@@ -126,18 +126,18 @@ describe('Journey A (§6.1)', () => {
     await board.close()
 
     // Idempotent: run it again. No prompts, nothing duplicated, nothing rewritten.
-    const configBefore = readFileSync(join(repo, '.yuzie', 'config.json'), 'utf8')
+    const configBefore = readFileSync(join(repo, '.weslo', 'config.json'), 'utf8')
     const hookBefore = readFileSync(join(repo, '.git', 'hooks', 'post-commit'), 'utf8')
-    const again = await yuzie(['init'], { cwd: repo, env: computer.env })
+    const again = await weslo(['init'], { cwd: repo, env: computer.env })
     expect(again.code).toBe(0)
     expect(again.stdout).toContain('✓ Signed in as @rahul')
     expect(again.stdout).toContain('✓ Board "payments-api" linked')
-    expect(again.stdout).toContain('✓ .yuzie/config.json is up to date')
-    expect(again.stdout).toContain('✓ .gitignore already ignores .yuzie/cache/')
+    expect(again.stdout).toContain('✓ .weslo/config.json is up to date')
+    expect(again.stdout).toContain('✓ .gitignore already ignores .weslo/cache/')
     expect(again.stdout).toContain('✓ Git hooks already installed (post-commit, post-checkout)')
     expect(again.stdout).not.toContain('?')
-    expect(readFileSync(join(repo, '.gitignore'), 'utf8')).toBe('.yuzie/cache/\n')
-    expect(readFileSync(join(repo, '.yuzie', 'config.json'), 'utf8')).toBe(configBefore)
+    expect(readFileSync(join(repo, '.gitignore'), 'utf8')).toBe('.weslo/cache/\n')
+    expect(readFileSync(join(repo, '.weslo', 'config.json'), 'utf8')).toBe(configBefore)
     expect(readFileSync(join(repo, '.git', 'hooks', 'post-commit'), 'utf8')).toBe(hookBefore)
     expect(
       (await createClient({ baseUrl: world.baseUrl, token }).boards.list()).filter(
@@ -154,17 +154,17 @@ describe('Journey A (§6.1)', () => {
     writeFileSync(join(repo, '.gitignore'), 'node_modules\ndist')
 
     await logIn(computer, repo, 'ledger-owner')
-    const first = await yuzie(['init'], { cwd: repo, env: computer.env, input: '\n\n' })
+    const first = await weslo(['init'], { cwd: repo, env: computer.env, input: '\n\n' })
     expect(first.code).toBe(0)
     expect(first.stdout).toContain('✓ Board "ledger" created')
     expect(readFileSync(join(repo, '.gitignore'), 'utf8')).toBe(
-      'node_modules\ndist\n.yuzie/cache/\n',
+      'node_modules\ndist\n.weslo/cache/\n',
     )
 
-    // A second clone of the same repo, with no .yuzie/config.json yet.
+    // A second clone of the same repo, with no .weslo/config.json yet.
     const clone = repository('https://github.com/acme/ledger.git')
     cleanup.push(clone)
-    const second = await yuzie(['init'], { cwd: clone, env: computer.env, input: '\n' })
+    const second = await weslo(['init'], { cwd: clone, env: computer.env, input: '\n' })
     expect(second.code).toBe(0)
     expect(second.stdout).toContain('✓ Board "ledger" linked')
     expect(second.stdout).not.toContain('? Columns')
@@ -177,20 +177,20 @@ describe('Journey A (§6.1)', () => {
     const other = repository('https://github.com/acme/shared-name.git')
     cleanup.push(first.home, second.home, repo, other)
     await logIn(first, repo, 'shared-first')
-    expect((await yuzie(['init'], { cwd: repo, env: first.env, input: '\n\n' })).code).toBe(0)
+    expect((await weslo(['init'], { cwd: repo, env: first.env, input: '\n\n' })).code).toBe(0)
 
     await logIn(second, other, 'shared-second')
-    const result = await yuzie(['init'], { cwd: other, env: second.env, input: '\n\n' })
+    const result = await weslo(['init'], { cwd: other, env: second.env, input: '\n\n' })
     expect(result.code).toBe(2)
     expect(result.stderr.trim()).toBe(
-      '✗ Someone on this server already has a board named "shared-name". Run `yuzie init` again and give the board another name, or ask its owner to invite you.',
+      '✗ Someone on this server already has a board named "shared-name". Run `weslo init` again and give the board another name, or ask its owner to invite you.',
     )
   })
 
   it('refuses outside a git repository with exit 8', async () => {
     const computer = machine(world.baseUrl)
     cleanup.push(computer.home)
-    const result = await yuzie(['init'], { cwd: computer.home, env: computer.env })
+    const result = await weslo(['init'], { cwd: computer.home, env: computer.env })
     expect(result.code).toBe(8)
     expect(result.stderr.trim().split('\n')).toHaveLength(1)
   })
@@ -198,12 +198,12 @@ describe('Journey A (§6.1)', () => {
 
 describe('without credentials', () => {
   it.each([['whoami'], ['logout'], ['doctor'], ['init', '--json'], ['init', '--yes', '--json']])(
-    '`yuzie %s` exits 3 with one actionable line',
+    '`weslo %s` exits 3 with one actionable line',
     async (...args: string[]) => {
       const computer = machine(world.baseUrl)
       const repo = repository()
       cleanup.push(computer.home, repo)
-      const result = await yuzie(args, { cwd: repo, env: computer.env })
+      const result = await weslo(args, { cwd: repo, env: computer.env })
       expect(result.code).toBe(3)
       if (args.includes('--json')) {
         const parsed = JSON.parse(result.stdout)
@@ -212,11 +212,11 @@ describe('without credentials', () => {
           error: { code: 'unauthenticated', exitCode: 3 },
         })
       } else if (args[0] === 'doctor') {
-        expect(result.stdout).toContain('✗ not signed in → run `yuzie login`')
+        expect(result.stdout).toContain('✗ not signed in → run `weslo login`')
       } else {
         const message = result.stderr.trim().split('\n')
         expect(message).toHaveLength(1)
-        expect(message[0]).toContain('yuzie login')
+        expect(message[0]).toContain('weslo login')
       }
     },
   )
@@ -225,9 +225,9 @@ describe('without credentials', () => {
     const computer = machine(world.baseUrl)
     const repo = repository()
     cleanup.push(computer.home, repo)
-    const result = await yuzie(['init'], { cwd: repo, env: computer.env, input: 'n\n' })
+    const result = await weslo(['init'], { cwd: repo, env: computer.env, input: 'n\n' })
     expect(result.code).toBe(3)
-    expect(result.stderr.trim()).toContain('yuzie login')
+    expect(result.stderr.trim()).toContain('weslo login')
   })
 })
 
@@ -238,23 +238,23 @@ describe('login, whoami, logout', () => {
     cleanup.push(computer.home, repo)
     await logIn(computer, repo, 'priya')
 
-    const who = await yuzie(['whoami'], { cwd: repo, env: computer.env })
+    const who = await weslo(['whoami'], { cwd: repo, env: computer.env })
     expect(who.code).toBe(0)
     expect(who.stdout).toMatch(
       /✓ Signed in as @priya\n {2}Server: {2}http:\/\/127\.0\.0\.1:\d+\/v1 \(\d+ ms\)/,
     )
 
-    const token = JSON.parse(readFileSync(join(computer.home, '.yuzie', 'credentials'), 'utf8'))
+    const token = JSON.parse(readFileSync(join(computer.home, '.weslo', 'credentials'), 'utf8'))
       .servers[world.baseUrl].token as string
 
-    const out = await yuzie(['logout'], { cwd: repo, env: computer.env })
+    const out = await weslo(['logout'], { cwd: repo, env: computer.env })
     expect(out.code).toBe(0)
     expect(out.stdout).toContain(`✓ Signed out of ${world.baseUrl}`)
     // Revoked on the server, not just forgotten locally.
     await expect(createClient({ baseUrl: world.baseUrl, token }).me()).rejects.toMatchObject({
       code: 'unauthenticated',
     })
-    expect((await yuzie(['whoami'], { cwd: repo, env: computer.env })).code).toBe(3)
+    expect((await weslo(['whoami'], { cwd: repo, env: computer.env })).code).toBe(3)
   })
 
   it('cannot be approved as someone who is signed in elsewhere', async () => {
@@ -284,7 +284,7 @@ describe('--json (acceptance): stdout is exactly one JSON document', () => {
     const loggedIn = await login.done
     expect(loggedIn.code).toBe(0)
     // The code went to stderr; stdout holds only the result.
-    expect(JSON.parse(loggedIn.stdout)).toMatchObject({ apiVersion: 'yuzie/v1', kind: 'Login' })
+    expect(JSON.parse(loggedIn.stdout)).toMatchObject({ apiVersion: 'weslo/v1', kind: 'Login' })
 
     const cases: Array<[string[], string]> = [
       [['init', '--json'], 'Init'],
@@ -300,22 +300,22 @@ describe('--json (acceptance): stdout is exactly one JSON document', () => {
       [['whoami', '--json'], 'Error'],
     ]
     for (const [args, kind] of cases) {
-      const result = await yuzie(args, { cwd: repo, env: computer.env })
+      const result = await weslo(args, { cwd: repo, env: computer.env })
       let parsed: { apiVersion?: string; kind?: string }
       try {
         parsed = JSON.parse(result.stdout)
       } catch {
-        throw new Error(`\`yuzie ${args.join(' ')}\` printed non-JSON:\n${result.stdout}`)
+        throw new Error(`\`weslo ${args.join(' ')}\` printed non-JSON:\n${result.stdout}`)
       }
       expect(result.stdout.trim().split('\n'), args.join(' ')).toHaveLength(1)
-      expect(parsed, args.join(' ')).toMatchObject({ apiVersion: 'yuzie/v1', kind })
+      expect(parsed, args.join(' ')).toMatchObject({ apiVersion: 'weslo/v1', kind })
     }
   })
 
   it('usage errors exit 2', async () => {
     const computer = machine(world.baseUrl)
     cleanup.push(computer.home)
-    const result = await yuzie(['whoami', '--no-such-flag'], {
+    const result = await weslo(['whoami', '--no-such-flag'], {
       cwd: computer.home,
       env: computer.env,
     })
@@ -323,15 +323,15 @@ describe('--json (acceptance): stdout is exactly one JSON document', () => {
   })
 })
 
-describe('yuzie doctor (§15)', () => {
+describe('weslo doctor (§15)', () => {
   it('prints the checks in the §15 shape, and exits 0 when all is well', async () => {
     const computer = machine(world.baseUrl)
     const repo = repository()
     cleanup.push(computer.home, repo)
     await logIn(computer, repo, 'doctor-who')
-    await yuzie(['hooks', 'install'], { cwd: repo, env: computer.env })
+    await weslo(['hooks', 'install'], { cwd: repo, env: computer.env })
 
-    const result = await yuzie(['doctor'], {
+    const result = await weslo(['doctor'], {
       cwd: repo,
       env: { ...computer.env, COLORTERM: 'truecolor' },
     })
@@ -350,10 +350,10 @@ describe('yuzie doctor (§15)', () => {
     const repo = repository()
     cleanup.push(computer.home, repo)
     await logIn(computer, repo, 'doctor-no')
-    const result = await yuzie(['doctor'], { cwd: repo, env: computer.env })
+    const result = await weslo(['doctor'], { cwd: repo, env: computer.env })
     expect(result.code).toBe(0)
     expect(result.stdout).toContain(
-      '⚠ hooks: post-commit, post-checkout not installed → run `yuzie hooks install`',
+      '⚠ hooks: post-commit, post-checkout not installed → run `weslo hooks install`',
     )
   })
 
@@ -362,16 +362,16 @@ describe('yuzie doctor (§15)', () => {
     const repo = repository()
     cleanup.push(computer.home, repo)
     const { mkdirSync, writeFileSync } = await import('node:fs')
-    mkdirSync(join(computer.home, '.yuzie'), { recursive: true })
+    mkdirSync(join(computer.home, '.weslo'), { recursive: true })
     writeFileSync(
-      join(computer.home, '.yuzie', 'credentials'),
+      join(computer.home, '.weslo', 'credentials'),
       JSON.stringify({ version: 1, servers: { 'http://127.0.0.1:9/v1': { token: 'yz_x' } } }),
       { mode: 0o600 },
     )
-    const result = await yuzie(['doctor'], { cwd: repo, env: computer.env })
+    const result = await weslo(['doctor'], { cwd: repo, env: computer.env })
     expect(result.code).toBe(7)
     expect(result.stdout).toContain(
-      '✗ server unreachable: http://127.0.0.1:9/v1 → start one with `yuzie serve`, or set YUZIE_SERVER',
+      '✗ server unreachable: http://127.0.0.1:9/v1 → start one with `weslo serve`, or set WESLO_SERVER',
     )
   })
 })

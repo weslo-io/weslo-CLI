@@ -1,9 +1,9 @@
 /**
- * From card to code (SPEC.md §9.7, Journey F §6.6): `yuzie anchor` records a
- * file and line on a card; `yuzie open` goes there — the editor at the line,
+ * From card to code (SPEC.md §9.7, Journey F §6.6): `weslo anchor` records a
+ * file and line on a card; `weslo open` goes there — the editor at the line,
  * or the branch's PR or compare view, or a link on the card.
  */
-import { AnchorError, normaliseAnchor, resolveRef } from '@yuzie/git'
+import { AnchorError, normaliseAnchor, resolveRef } from '@weslo/git'
 import type { Context } from '../context.js'
 import { UsageError } from '../exit.js'
 import { canLaunch, describeTarget, editorTarget, launch, staleness, webTarget } from '../open.js'
@@ -19,7 +19,7 @@ function meta(session: BoardSession, extra: Record<string, unknown> = {}) {
   }
 }
 
-/** `yuzie anchor <id> <file:line[-endLine]>` */
+/** `weslo anchor <id> <file:line[-endLine]>` */
 export async function anchor(context: Context, reference: string, location: string): Promise<void> {
   const repo = await context.repo()
   if (repo === null) {
@@ -58,7 +58,7 @@ export async function anchor(context: Context, reference: string, location: stri
   })
 }
 
-/** `yuzie open <id> [--github | --pr | --browser]` */
+/** `weslo open <id> [--github | --pr | --browser]` */
 export async function open(
   context: Context,
   reference: string,
@@ -85,7 +85,7 @@ export async function open(
 
     const stdoutIsTTY = (context.io.stdout as { isTTY?: boolean }).isTTY === true
     const launched =
-      !context.output.json && canLaunch(env, stdoutIsTTY) && env.YUZIE_NO_BROWSER !== '1'
+      !context.output.json && canLaunch(env, stdoutIsTTY) && env.WESLO_NO_BROWSER !== '1'
     if (launched) {
       if (target.kind === 'url') context.output.line(`→ Opening ${target.url}`)
       await launch(target, env)

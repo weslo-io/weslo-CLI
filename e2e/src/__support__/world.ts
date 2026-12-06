@@ -1,10 +1,10 @@
 /**
- * A real Yuzie server on a real port, and the tools to put a network between it
+ * A real Weslo server on a real port, and the tools to put a network between it
  * and a client that can actually fail.
  */
 import { randomUUID } from 'node:crypto'
 import { createServer, type Server, type Socket, connect as tcpConnect } from 'node:net'
-import { createClient } from '@yuzie/sdk'
+import { createClient } from '@weslo/sdk'
 import {
   buildServer,
   createDatabase,
@@ -12,7 +12,7 @@ import {
   loadConfig,
   migratePostgres,
   type ServerConfigInput,
-} from '@yuzie/server'
+} from '@weslo/server'
 import type { FastifyInstance } from 'fastify'
 
 export interface World {

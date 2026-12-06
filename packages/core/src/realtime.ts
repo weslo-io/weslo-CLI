@@ -21,7 +21,7 @@ import {
  * The WebSocket sub-protocol a client must offer. Bumped independently of the
  * package version whenever a frame changes incompatibly (SPEC.md §17).
  */
-export const STREAM_PROTOCOL = 'yuzie.v1'
+export const STREAM_PROTOCOL = 'weslo.v1'
 
 /**
  * Browsers cannot set an `Authorization` header on a WebSocket, so the token

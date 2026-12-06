@@ -2,7 +2,7 @@
  * Sign in with GitHub (SPEC.md §6.1), when the server has an OAuth App's client
  * id and secret.
  *
- * The terminal still uses the device-code flow: `yuzie login` prints a code and
+ * The terminal still uses the device-code flow: `weslo login` prints a code and
  * polls. What changes is how the code is approved:
  * 1. The device page sends the code to `GET /v1/auth/github/start`.
  * 2. That redirects to GitHub, which sends the browser back to
@@ -74,7 +74,7 @@ export function registerGitHubRoutes(app: FastifyInstance, context: AppContext):
       return sendMessagePage(
         reply,
         'That code is not waiting',
-        'Check the code in your terminal, or run `yuzie login` again for a new one.',
+        'Check the code in your terminal, or run `weslo login` again for a new one.',
         400,
       )
     }
@@ -82,7 +82,7 @@ export function registerGitHubRoutes(app: FastifyInstance, context: AppContext):
     authorize.searchParams.set('client_id', clientId)
     authorize.searchParams.set('redirect_uri', callbackUrl)
     authorize.searchParams.set('state', encodeState(clientSecret, userCode))
-    // No scopes: who the user is (their public profile) is all Yuzie needs.
+    // No scopes: who the user is (their public profile) is all Weslo needs.
     authorize.searchParams.set('allow_signup', 'true')
     return reply.redirect(authorize.toString(), 302)
   })
@@ -93,17 +93,17 @@ export function registerGitHubRoutes(app: FastifyInstance, context: AppContext):
       const fail = (message: string) =>
         sendMessagePage(reply, 'Sign-in did not finish', message, 400)
       if (request.query.error !== undefined)
-        return fail('GitHub did not sign you in. Run `yuzie login` to try again.')
+        return fail('GitHub did not sign you in. Run `weslo login` to try again.')
       const userCode = decodeState(clientSecret, request.query.state ?? '')
       if (userCode === null || request.query.code === undefined)
-        return fail('That sign-in link is not valid or has expired. Run `yuzie login` again.')
+        return fail('That sign-in link is not valid or has expired. Run `weslo login` again.')
       const pending = await pendingLogin(userCode)
       if (pending === undefined)
-        return fail('That login expired or was already approved. Run `yuzie login` again.')
+        return fail('That login expired or was already approved. Run `weslo login` again.')
 
       const github = await whoIsThis(request.query.code).catch(() => null)
       if (github === null)
-        return fail('Could not confirm who you are with GitHub. Run `yuzie login` again.')
+        return fail('Could not confirm who you are with GitHub. Run `weslo login` again.')
 
       const account = await accountFor(github)
       if ('refused' in account) return fail(account.refused)
@@ -139,7 +139,7 @@ export function registerGitHubRoutes(app: FastifyInstance, context: AppContext):
       headers: {
         accept: 'application/vnd.github+json',
         authorization: `Bearer ${token}`,
-        'user-agent': 'yuzie-server',
+        'user-agent': 'weslo-server',
       },
       signal: AbortSignal.timeout(10_000),
     })

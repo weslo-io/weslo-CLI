@@ -4,7 +4,7 @@
  * Every failure leaves this server in the same shape, so the SDK can map it back
  * to a typed error class without special cases per route.
  */
-import { BoardError, boardError, type ErrorEnvelope } from '@yuzie/core'
+import { BoardError, boardError, type ErrorEnvelope } from '@weslo/core'
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { ZodError } from 'zod'
 

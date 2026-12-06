@@ -14,8 +14,8 @@ export default defineConfig({
   bundle: true,
   splitting: true,
   dts: false,
-  // Maps would triple the install; set YUZIE_SOURCEMAPS=1 to debug a build.
-  sourcemap: process.env.YUZIE_SOURCEMAPS === '1',
+  // Maps would triple the install; set WESLO_SOURCEMAPS=1 to debug a build.
+  sourcemap: process.env.WESLO_SOURCEMAPS === '1',
   clean: true,
   // Ink's devtools load only under DEV=true, so they are never shipped; `ws`'s
   // native speed-ups are optional (it requires them in a try/catch).
@@ -28,12 +28,12 @@ export default defineConfig({
   banner: {
     js: [
       '#!/usr/bin/env node',
-      "import { createRequire as __yuzieCreateRequire } from 'node:module'",
-      'const require = __yuzieCreateRequire(import.meta.url)',
+      "import { createRequire as __wesloCreateRequire } from 'node:module'",
+      'const require = __wesloCreateRequire(import.meta.url)',
     ].join('\n'),
   },
   define: {
-    __YUZIE_VERSION__: JSON.stringify(pkg.version),
+    __WESLO_VERSION__: JSON.stringify(pkg.version),
     // React and its reconciler pick their production build from this.
     'process.env.NODE_ENV': JSON.stringify('production'),
   },

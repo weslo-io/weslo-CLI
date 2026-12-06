@@ -12,9 +12,9 @@ import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import { createServer, type Server } from 'node:http'
 import { join } from 'node:path'
-import { createClient } from '@yuzie/sdk'
+import { createClient } from '@weslo/sdk'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { type CliResult, type Machine, machine, repository, yuzie } from './__support__/cli.js'
+import { type CliResult, type Machine, machine, repository, weslo } from './__support__/cli.js'
 import {
   createBoard,
   signIn,
@@ -111,11 +111,11 @@ async function cli(
 ): Promise<CliResult> {
   const env: NodeJS.ProcessEnv = {
     ...computer.env,
-    YUZIE_SERVER: options.server ?? world.baseUrl,
-    YUZIE_BOARD: slug,
+    WESLO_SERVER: options.server ?? world.baseUrl,
+    WESLO_BOARD: slug,
   }
-  if (options.token !== null) env.YUZIE_TOKEN = options.token ?? rahul.token
-  return yuzie(args, { cwd: options.cwd ?? repo, env })
+  if (options.token !== null) env.WESLO_TOKEN = options.token ?? rahul.token
+  return weslo(args, { cwd: options.cwd ?? repo, env })
 }
 
 /** The three things every failure owes the user, plus the --json form of it. */

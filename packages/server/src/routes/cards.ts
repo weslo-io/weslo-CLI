@@ -28,7 +28,7 @@ import {
   rankBetween,
   versionConflict,
   WatchRequestSchema,
-} from '@yuzie/core'
+} from '@weslo/core'
 import { and, asc, eq, inArray } from 'drizzle-orm'
 import type { FastifyInstance } from 'fastify'
 import { z } from 'zod'
@@ -416,7 +416,7 @@ export function registerCardRoutes(app: FastifyInstance, context: AppContext): v
     })
   })
 
-  // `yuzie import` (§7.2): every card in one transaction, so a bad row leaves the
+  // `weslo import` (§7.2): every card in one transaction, so a bad row leaves the
   // board as it was, and a 300-card file is one write, not 300.
   app.post<{ Params: { slug: string } }>('/boards/:slug/cards/import', async (request, reply) => {
     const { auth, access } = await board(request, request.params.slug)

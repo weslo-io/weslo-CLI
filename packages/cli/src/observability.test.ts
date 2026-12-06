@@ -1,5 +1,5 @@
 /**
- * The client log, redaction, and `yuzie doctor --bundle` (SPEC.md §15,
+ * The client log, redaction, and `weslo doctor --bundle` (SPEC.md §15,
  * §18 Session 16).
  */
 import { existsSync, mkdtempSync, readFileSync, realpathSync, statSync } from 'node:fs'
@@ -19,8 +19,8 @@ describe('redaction', () => {
     expect(redact('Authorization: Bearer abcdefghijklmnop')).toBe(
       `Authorization: Bearer ${REDACTED}`,
     )
-    expect(redact('postgres://yuzie:hunter2@db:5432/yuzie')).toBe(
-      `postgres://yuzie:${REDACTED}@db:5432/yuzie`,
+    expect(redact('postgres://weslo:hunter2@db:5432/weslo')).toBe(
+      `postgres://weslo:${REDACTED}@db:5432/weslo`,
     )
     expect(redact('GITHUB_TOKEN=ghp_abc123 password: "s3cret"')).toBe(
       `GITHUB_TOKEN=${REDACTED} password: "${REDACTED}"`,
@@ -29,19 +29,19 @@ describe('redaction', () => {
   })
 
   it('replaces the home directory with ~', () => {
-    expect(redact('/Users/rahul/code/api/.yuzie/cache', '/Users/rahul')).toBe(
-      '~/code/api/.yuzie/cache',
+    expect(redact('/Users/rahul/code/api/.weslo/cache', '/Users/rahul')).toBe(
+      '~/code/api/.weslo/cache',
     )
   })
 
   it('walks objects: secret-named keys are hidden whatever their value', () => {
     expect(
       redactValue(
-        { YUZIE_TOKEN: 'anything', nested: { apiKey: 42, note: `see ${TOKEN}` }, list: ['a'] },
+        { WESLO_TOKEN: 'anything', nested: { apiKey: 42, note: `see ${TOKEN}` }, list: ['a'] },
         '/h',
       ),
     ).toEqual({
-      YUZIE_TOKEN: REDACTED,
+      WESLO_TOKEN: REDACTED,
       nested: { apiKey: REDACTED, note: `see yz_${REDACTED}` },
       list: ['a'],
     })
@@ -49,9 +49,9 @@ describe('redaction', () => {
 })
 
 describe('the client log', () => {
-  const home = () => realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-log-')))
+  const home = () => realpathSync(mkdtempSync(join(tmpdir(), 'weslo-log-')))
 
-  it('writes redacted JSON lines under ~/.yuzie/logs', () => {
+  it('writes redacted JSON lines under ~/.weslo/logs', () => {
     const dir = home()
     createLogger(dir, {}).log('info', 'command', { argv: ['login', TOKEN], cwd: `${dir}/repo` })
     const [line] = readFileSync(logPath(dir), 'utf8').trim().split('\n')
@@ -74,22 +74,22 @@ describe('the client log', () => {
     expect(tail).toEqual(['line 35', 'line 36', 'line 37', 'line 38', 'line 39'])
   })
 
-  it('is off with YUZIE_LOG=off, and never throws when it cannot write', () => {
+  it('is off with WESLO_LOG=off, and never throws when it cannot write', () => {
     const dir = home()
-    createLogger(dir, { YUZIE_LOG: 'off' }).log('info', 'nothing')
+    createLogger(dir, { WESLO_LOG: 'off' }).log('info', 'nothing')
     expect(existsSync(logPath(dir))).toBe(false)
     expect(() => createLogger('/dev/null/not-a-dir', {}).log('info', 'x')).not.toThrow()
   })
 })
 
-describe('yuzie doctor --bundle', () => {
+describe('weslo doctor --bundle', () => {
   it('writes versions, checks, config, env and the log tail — without secrets', async () => {
-    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-bundle-')))
+    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-bundle-')))
     const env = {
       HOME: dir,
-      YUZIE_SERVER: 'http://127.0.0.1:9/v1',
-      YUZIE_TOKEN: TOKEN,
-      YUZIE_KEYCHAIN: 'off',
+      WESLO_SERVER: 'http://127.0.0.1:9/v1',
+      WESLO_TOKEN: TOKEN,
+      WESLO_KEYCHAIN: 'off',
       NO_COLOR: '1',
       PATH: process.env.PATH,
     }
@@ -115,7 +115,7 @@ describe('yuzie doctor --bundle', () => {
     const bundle = JSON.parse(text)
     expect(bundle).toMatchObject({
       node: process.versions.node,
-      environment: { YUZIE_TOKEN: REDACTED, YUZIE_SERVER: 'http://127.0.0.1:9/v1' },
+      environment: { WESLO_TOKEN: REDACTED, WESLO_SERVER: 'http://127.0.0.1:9/v1' },
       git: { repository: false },
     })
     expect(bundle.checks.map((check: { name: string }) => check.name)).toContain('node')

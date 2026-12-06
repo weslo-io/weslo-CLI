@@ -5,7 +5,7 @@ import * as store from './index.js'
  * The entry point is what the SDK and CLI import. A missing re-export is a build
  * break two sessions later, so the surface is asserted here.
  */
-describe('@yuzie/store public surface', () => {
+describe('@weslo/store public surface', () => {
   it('exports the ways to open a cache', () => {
     expect(typeof store.openCache).toBe('function')
     expect(typeof store.openSqliteCache).toBe('function')
@@ -18,9 +18,9 @@ describe('@yuzie/store public surface', () => {
     expect(typeof store.resolveCacheLocation).toBe('function')
     expect(typeof store.findRepoRoot).toBe('function')
     expect(typeof store.cacheFileNameFor).toBe('function')
-    expect(store.REPO_CACHE_FILE).toBe('yuzie.db')
-    expect(store.CACHE_DIR_ENV).toBe('YUZIE_CACHE_DIR')
-    expect(store.CACHE_DRIVER_ENV).toBe('YUZIE_CACHE_DRIVER')
+    expect(store.REPO_CACHE_FILE).toBe('weslo.db')
+    expect(store.CACHE_DIR_ENV).toBe('WESLO_CACHE_DIR')
+    expect(store.CACHE_DRIVER_ENV).toBe('WESLO_CACHE_DRIVER')
   })
 
   it('exports the event-folding entry points and the schema', () => {

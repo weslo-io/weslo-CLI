@@ -13,10 +13,10 @@
 import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { parseOutput } from '@yuzie/core'
+import { parseOutput } from '@weslo/core'
 import fc from 'fast-check'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { type CliResult, machine, repository, yuzie } from './__support__/cli.js'
+import { type CliResult, machine, repository, weslo } from './__support__/cli.js'
 import {
   createBoard,
   signIn,
@@ -48,8 +48,8 @@ beforeAll(async () => {
   writeFileSync(join(repo, 'README.md'), 'hello\n'.repeat(20))
   git('add', '.')
   git('commit', '-m', 'init')
-  env = { ...machine(world.baseUrl).env, YUZIE_TOKEN: rahul.token, YUZIE_BOARD: slug }
-  const first = await yuzie(['add', 'A card to aim at'], { cwd: repo, env })
+  env = { ...machine(world.baseUrl).env, WESLO_TOKEN: rahul.token, WESLO_BOARD: slug }
+  const first = await weslo(['add', 'A card to aim at'], { cwd: repo, env })
   expect(first.code, first.stderr).toBe(0)
 })
 
@@ -59,7 +59,7 @@ afterAll(async () => {
 
 /** Run, and hold the four invariants whatever happened. */
 async function hostile(args: string[]): Promise<CliResult> {
-  const result = await yuzie(args, { cwd: repo, env })
+  const result = await weslo(args, { cwd: repo, env })
   const label = JSON.stringify(args).slice(0, 200)
   expect(EXIT_CODES.has(result.code), `${label}: exit ${result.code}`).toBe(true)
   expect(result.stderr, `${label}: stack trace on stderr`).not.toMatch(STACK)

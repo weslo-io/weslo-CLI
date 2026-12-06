@@ -10,8 +10,8 @@ import type {
   Comment,
   EventEnvelope,
   Presence,
-} from '@yuzie/core'
-import type { YuzieCache } from '@yuzie/store'
+} from '@weslo/core'
+import type { WesloCache } from '@weslo/store'
 import { expectAssignable, expectError, expectType } from 'tsd'
 import {
   type Board,
@@ -21,21 +21,21 @@ import {
   type ConnectionStatus,
   OfflineError,
   type SyncReport,
-  Yuzie,
+  Weslo,
 } from '../dist/index.js'
-import { Yuzie as NodeYuzie, type ResolvedCredential, resolveToken } from '../dist/node.js'
+import { Weslo as NodeWeslo, type ResolvedCredential, resolveToken } from '../dist/node.js'
 
 declare const board: Board
 
 // §13.1, line by line.
 expectType<Promise<Board>>(
-  Yuzie.connect('payments-api', {
+  Weslo.connect('payments-api', {
     token: 'yz_x',
-    baseUrl: 'https://api.yuzie.dev/v1',
+    baseUrl: 'https://api.weslo.dev/v1',
     offline: 'queue',
   }),
 )
-expectError(Yuzie.connect('payments-api', { offline: 'sometimes' }))
+expectError(Weslo.connect('payments-api', { offline: 'sometimes' }))
 
 expectType<Promise<Card[]>>(board.cards.list({ column: 'doing', assignee: 'rahul' }))
 expectType<Promise<Card>>(board.cards.get(18))
@@ -73,13 +73,13 @@ expectType<Promise<SyncReport>>(board.sync())
 expectType<Promise<void>>(board.close())
 
 // The store's cache plugs straight in, without the SDK depending on the store.
-expectAssignable<CacheLike>({} as YuzieCache)
+expectAssignable<CacheLike>({} as WesloCache)
 
-// Errors are the typed classes from @yuzie/core.
+// Errors are the typed classes from @weslo/core.
 expectAssignable<Error>(new OfflineError('offline_network_required', 'x'))
 
 // The Node entry finds the token itself, so `token` is optional there.
-expectType<Promise<Board>>(NodeYuzie.connect('payments-api'))
-expectType<Promise<ResolvedCredential | undefined>>(resolveToken('https://api.yuzie.dev/v1'))
+expectType<Promise<Board>>(NodeWeslo.connect('payments-api'))
+expectType<Promise<ResolvedCredential | undefined>>(resolveToken('https://api.weslo.dev/v1'))
 declare const credential: ResolvedCredential
 expectType<'env' | 'keychain' | 'file'>(credential.source)

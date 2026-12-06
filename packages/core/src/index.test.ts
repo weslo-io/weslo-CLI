@@ -5,7 +5,7 @@ import * as core from './index.js'
  * The package entry point is the contract every other package imports. A missing
  * re-export is a build break three sessions later, so it is asserted here.
  */
-describe('@yuzie/core public surface', () => {
+describe('@weslo/core public surface', () => {
   it('exports the domain constants', () => {
     expect(core.ROLES).toEqual(['owner', 'member', 'viewer'])
     expect(core.USER_KINDS).toEqual(['human', 'agent'])
@@ -27,11 +27,11 @@ describe('@yuzie/core public surface', () => {
     expect(typeof core.parseEvent).toBe('function')
     expect(core.CardSchema).toBeDefined()
     expect(core.EventEnvelopeSchema).toBeDefined()
-    expect(core.JSON_API_VERSION).toBe('yuzie/v1')
+    expect(core.JSON_API_VERSION).toBe('weslo/v1')
   })
 
   it('exports the realtime protocol the gateway and SDK share (§12.2)', () => {
-    expect(core.STREAM_PROTOCOL).toBe('yuzie.v1')
+    expect(core.STREAM_PROTOCOL).toBe('weslo.v1')
     expect(typeof core.parseClientFrame).toBe('function')
     expect(typeof core.parseServerFrame).toBe('function')
     expect(typeof core.streamProtocols).toBe('function')

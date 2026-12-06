@@ -31,12 +31,12 @@ const [packed] = JSON.parse(
 )
 const mb = (bytes) => `${(bytes / 1024 / 1024).toFixed(2)} MB`
 console.log(
-  `@yuzie/cli: ${packed.entryCount} files, ${mb(packed.size)} download, ${mb(packed.unpackedSize)} installed (budget ${mb(BUDGET_BYTES)})`,
+  `@weslo/cli: ${packed.entryCount} files, ${mb(packed.size)} download, ${mb(packed.unpackedSize)} installed (budget ${mb(BUDGET_BYTES)})`,
 )
 if (packed.unpackedSize >= BUDGET_BYTES)
   problems.push(`installed size ${mb(packed.unpackedSize)} is over the ${mb(BUDGET_BYTES)} budget`)
 if (packed.files.some((file) => file.path.endsWith('.map')))
-  problems.push('source maps are in the package (build without YUZIE_SOURCEMAPS)')
+  problems.push('source maps are in the package (build without WESLO_SOURCEMAPS)')
 
 for (const problem of problems) console.error(`✗ ${problem}`)
 if (problems.length > 0) process.exitCode = 1

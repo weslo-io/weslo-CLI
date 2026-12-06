@@ -285,7 +285,7 @@ describe('the JSON output envelope (§7.3)', () => {
 
   it('rejects a different apiVersion, which is what a major bump would mean', () => {
     const parsed = CardListEnvelopeSchema.safeParse({
-      apiVersion: 'yuzie/v2',
+      apiVersion: 'weslo/v2',
       kind: 'CardList',
       data: [],
       meta: {},
@@ -419,7 +419,7 @@ describe('request bodies', () => {
     const parsed = DeviceAuthStartResponseSchema.safeParse({
       deviceCode: 'dc_123',
       userCode: 'WXYZ-4821',
-      verifyUrl: 'https://yuzie.dev/device',
+      verifyUrl: 'https://weslo.dev/device',
       interval: 5,
       expiresIn: 900,
     })

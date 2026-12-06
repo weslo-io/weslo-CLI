@@ -8,7 +8,7 @@
  * rather than creating a second card.
  */
 import { createHash } from 'node:crypto'
-import { boardError } from '@yuzie/core'
+import { boardError } from '@weslo/core'
 import { and, eq, lt } from 'drizzle-orm'
 import type { Database } from '../db/client.js'
 import { idempotencyKeys } from '../db/schema.js'

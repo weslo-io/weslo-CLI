@@ -6,7 +6,7 @@ import {
   NotFoundError,
   OfflineError,
   RateLimitError,
-} from '@yuzie/core'
+} from '@weslo/core'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { createHttp, errorFromResponse } from './http.js'
@@ -72,7 +72,7 @@ describe('createHttp', () => {
       'idempotency-key': 'key-1',
       'if-match': '3',
       'content-type': 'application/json',
-      'x-yuzie-client': 'test/1.0.0',
+      'x-weslo-client': 'test/1.0.0',
     })
     expect(call?.init.body).toBe('{"title":"x"}')
   })

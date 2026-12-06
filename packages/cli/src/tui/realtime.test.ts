@@ -3,7 +3,7 @@
  * connection status, presence emission and the per-card affordances — each
  * driven by a hand-held board, rendered through the real app where it shows.
  */
-import { type EventEnvelope, initialState } from '@yuzie/core'
+import { type EventEnvelope, initialState } from '@weslo/core'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { FakeBoard, moved } from './__tests__/fake-board.js'
 import { card, column, mountSource, person, settled, tick } from './__tests__/fixtures.js'
@@ -438,7 +438,7 @@ describe('watched cards (§18 Session 14)', () => {
     const { board, source } = watchedSetup((title, message) => notified.push([title, message]))
     move(board, 18, 'doing')
     expect(source.view().toast).toMatchObject({ kind: 'watch' })
-    expect(notified).toEqual([['yuzie · b #18', expect.stringContaining('@priya moved #18')]])
+    expect(notified).toEqual([['weslo · b #18', expect.stringContaining('@priya moved #18')]])
     move(board, 15, 'doing')
     expect(notified).toHaveLength(1)
   })

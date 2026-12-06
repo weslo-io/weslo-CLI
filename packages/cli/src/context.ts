@@ -2,15 +2,15 @@
  * What every command runs with: the global flags (§7.1), where to print, how to
  * ask, the repository, the layered config, and SDK clients.
  *
- * The CLI reaches the server only through `@yuzie/sdk` (§13.1). Nothing here
+ * The CLI reaches the server only through `@weslo/sdk` (§13.1). Nothing here
  * builds a URL or calls `fetch`.
  */
 import { homedir } from 'node:os'
-import { AuthenticationError, OfflineError } from '@yuzie/core'
-import { findRepo, type Repo } from '@yuzie/git'
-import { createClient, type RequestInitLike, type YuzieClient } from '@yuzie/sdk'
-import { type CredentialOptions, nodeFetch, resolveToken } from '@yuzie/sdk/node'
-import { findRepoRoot } from '@yuzie/store'
+import { AuthenticationError, OfflineError } from '@weslo/core'
+import { findRepo, type Repo } from '@weslo/git'
+import { createClient, type RequestInitLike, type WesloClient } from '@weslo/sdk'
+import { type CredentialOptions, nodeFetch, resolveToken } from '@weslo/sdk/node'
+import { findRepoRoot } from '@weslo/store'
 import { type LoadedConfig, loadConfig } from './config.js'
 import { createLogger, type Logger } from './log.js'
 import { colorEnabled, Output, type Stream } from './output.js'
@@ -38,7 +38,7 @@ export interface Io {
   readonly cwd: string
   /** Defaults to `HOME`, then the OS home directory. */
   readonly home?: string
-  /** Ends a blocking command such as `yuzie feed`; the binary relies on SIGINT instead. */
+  /** Ends a blocking command such as `weslo feed`; the binary relies on SIGINT instead. */
   readonly stop?: Promise<void>
 }
 
@@ -69,7 +69,7 @@ export class Context {
     this.log = createLogger(this.home, io.env)
   }
 
-  /** `~/.yuzie/logs/yuzie.log` (§15): what happened, for `yuzie doctor --bundle`. */
+  /** `~/.weslo/logs/weslo.log` (§15): what happened, for `weslo doctor --bundle`. */
   readonly log: Logger
 
   repo(): Promise<Repo | null> {
@@ -105,12 +105,12 @@ export class Context {
     return (await this.config()).config.server
   }
 
-  /** Where tokens are read from and written to (§13.3). `YUZIE_KEYCHAIN=off` skips the OS keychain. */
+  /** Where tokens are read from and written to (§13.3). `WESLO_KEYCHAIN=off` skips the OS keychain. */
   credentials(): CredentialOptions {
     return {
       env: this.io.env,
       home: this.home,
-      ...(this.io.env.YUZIE_KEYCHAIN === 'off' ? { keychain: false } : {}),
+      ...(this.io.env.WESLO_KEYCHAIN === 'off' ? { keychain: false } : {}),
     }
   }
 
@@ -129,7 +129,7 @@ export class Context {
   }
 
   /** A client with no credentials, for the device login itself. */
-  async anonymousClient(): Promise<YuzieClient> {
+  async anonymousClient(): Promise<WesloClient> {
     return createClient({ baseUrl: await this.server(), client: `cli/${VERSION}` })
   }
 
@@ -142,10 +142,10 @@ export class Context {
   }
 
   /** A signed-in client; exits 3 with one actionable line when there is no token (§18 Session 6). */
-  async client(): Promise<YuzieClient> {
+  async client(): Promise<WesloClient> {
     const token = await this.token()
     if (token === undefined) {
-      throw new AuthenticationError('unauthenticated', 'Not signed in. Run `yuzie login`.')
+      throw new AuthenticationError('unauthenticated', 'Not signed in. Run `weslo login`.')
     }
     return createClient({
       baseUrl: await this.server(),
@@ -184,7 +184,7 @@ export class Context {
 
   /** The clock, injectable so output with relative times can be tested. */
   now(): Date {
-    const fixed = this.io.env.YUZIE_NOW
+    const fixed = this.io.env.WESLO_NOW
     return fixed === undefined ? new Date() : new Date(fixed)
   }
 }

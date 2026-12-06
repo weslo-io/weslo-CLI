@@ -14,7 +14,7 @@ import {
   type Column,
   GitPreconditionError,
   PermissionError,
-} from '@yuzie/core'
+} from '@weslo/core'
 import {
   type BranchAction,
   BranchError,
@@ -29,8 +29,8 @@ import {
   summarize,
   switchToBranch,
   upstreamState,
-} from '@yuzie/git'
-import { matchColumn } from '@yuzie/sdk'
+} from '@weslo/git'
+import { matchColumn } from '@weslo/sdk'
 import type { Context } from '../context.js'
 import { findPullRequest } from '../open.js'
 import { ago, plural } from '../render/text.js'
@@ -74,7 +74,7 @@ function requireMe(session: BoardSession): string {
   if (session.me === null) {
     throw new AuthenticationError(
       'unauthenticated',
-      'Cannot tell who you are: reach the server once (yuzie whoami), then try again.',
+      'Cannot tell who you are: reach the server once (weslo whoami), then try again.',
     )
   }
   return session.me
@@ -155,7 +155,7 @@ interface ClaimOptions {
 }
 
 /**
- * `yuzie claim` (§9.3) and `yuzie start` (§7.2: the same, without creating a
+ * `weslo claim` (§9.3) and `weslo start` (§7.2: the same, without creating a
  * branch — an existing one is still checked out).
  */
 export async function claim(
@@ -204,7 +204,7 @@ export async function claim(
           )
           if (choice === 'current') plan = null
           if (choice === 'stash') {
-            stashed = await stash(repo.root, `yuzie: before claiming #${card.number}`)
+            stashed = await stash(repo.root, `weslo: before claiming #${card.number}`)
             if (!stashed) throw precondition('Could not stash the changes; nothing was done.')
             context.output.success(`Stashed ${plural(dirty.length, 'change')}`)
           }
@@ -266,7 +266,7 @@ export async function claim(
   )
 }
 
-/** `yuzie branch <id> [--create] [--link <name>]` (§7.2, §9.1). */
+/** `weslo branch <id> [--create] [--link <name>]` (§7.2, §9.1). */
 export async function branch(
   context: Context,
   reference: string,
@@ -321,7 +321,7 @@ export async function branch(
   })
 }
 
-/** `yuzie commits <id>`: what the card holds, and what the branch has that it does not yet. */
+/** `weslo commits <id>`: what the card holds, and what the branch has that it does not yet. */
 export async function commits(context: Context, reference: string): Promise<void> {
   const { config } = await context.config()
   await withBoard(context, async (session) => {
@@ -542,7 +542,7 @@ export async function finish(
       if (column === undefined)
         throw precondition(
           'This board has no review or done column.',
-          'Add one with `yuzie columns add Review`, or set flow.finishColumn.',
+          'Add one with `weslo columns add Review`, or set flow.finishColumn.',
         )
       const queuedBefore = board.queued
       if (card.column !== column.key) await board.cards.move(card.number, column.key)

@@ -85,7 +85,7 @@ export function isValidBranchName(name: string): boolean {
  * Render a card's branch name from a template.
  *
  * Supported placeholders: `{id}`, `{slug}`, `{user}`, `{column}`. An unknown one
- * is a typo in `.yuzie/config.json` and fails loudly rather than leaking a literal
+ * is a typo in `.weslo/config.json` and fails loudly rather than leaking a literal
  * `{brnach}` into a ref name.
  */
 export function branchFor(

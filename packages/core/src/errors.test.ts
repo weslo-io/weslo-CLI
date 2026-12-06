@@ -121,9 +121,9 @@ describe('boardError', () => {
 
   it('takes a more specific fix from the thrower, keeping its code and exit code', () => {
     const error = boardError('card_not_found', '#18 has no checklist item 9', {
-      fix: 'Run `yuzie card 18` to see its checklist.',
+      fix: 'Run `weslo card 18` to see its checklist.',
     })
-    expect(error.suggestedFix).toBe('Run `yuzie card 18` to see its checklist.')
+    expect(error.suggestedFix).toBe('Run `weslo card 18` to see its checklist.')
     expect(error.exitCode).toBe(4)
     expect(error.toEnvelope().error.code).toBe('card_not_found')
   })

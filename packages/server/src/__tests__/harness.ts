@@ -5,7 +5,7 @@
  * container cannot collide even though they run against the same database.
  */
 import { randomUUID } from 'node:crypto'
-import type { Role } from '@yuzie/core'
+import type { Role } from '@weslo/core'
 import type { FastifyInstance } from 'fastify'
 import { buildServer } from '../app.js'
 import { generateToken, hashToken } from '../auth/tokens.js'

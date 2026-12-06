@@ -7,13 +7,13 @@ import { openSqliteCache } from './sqlite-driver.js'
 
 /**
  * Two processes on one cache (§18 Session 16): the board open while a command
- * runs, `yuzie feed`, a hook. A write that finds the other one mid-write waits
+ * runs, `weslo feed`, a hook. A write that finds the other one mid-write waits
  * for it, as better-sqlite3 did, instead of failing with "database is locked".
  */
 describe('a cache shared by two processes', () => {
   it('waits for the other writer instead of failing', async () => {
-    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-busy-')))
-    const location = join(dir, 'yuzie.db')
+    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-busy-')))
+    const location = join(dir, 'weslo.db')
     openSqliteCache({ location }).close()
 
     // Another process takes the write lock and holds it for 400 ms.

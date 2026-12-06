@@ -48,7 +48,7 @@ interface Globals {
 export function defaultFetch(): FetchLike {
   const fetch = (globalThis as Globals).fetch
   if (fetch === undefined) {
-    throw new Error('No global fetch. Pass `fetch` in the Yuzie options on this platform.')
+    throw new Error('No global fetch. Pass `fetch` in the Weslo options on this platform.')
   }
   return fetch.bind(globalThis)
 }

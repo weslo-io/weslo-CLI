@@ -1,4 +1,4 @@
-import { STREAM_PROTOCOL } from '@yuzie/core'
+import { STREAM_PROTOCOL } from '@weslo/core'
 import type { FastifyRequest } from 'fastify'
 import { describe, expect, it } from 'vitest'
 import { selectProtocol, upgradeAuthorization } from './realtime/gateway.js'
@@ -80,6 +80,6 @@ describe('upgrade helpers', () => {
   it('selects the versioned protocol only', () => {
     expect(selectProtocol(new Set([STREAM_PROTOCOL, 'bearer.yz_secret']))).toBe(STREAM_PROTOCOL)
     expect(selectProtocol(new Set(['bearer.yz_secret']))).toBe(false)
-    expect(selectProtocol(new Set(['yuzie.v2']))).toBe(false)
+    expect(selectProtocol(new Set(['weslo.v2']))).toBe(false)
   })
 })

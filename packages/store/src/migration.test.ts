@@ -18,9 +18,9 @@ afterEach(() => {
 
 describe('schema 1 → 2', () => {
   it('adds the quarantine column and keeps queued writes', () => {
-    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'yuzie-migrate-')))
+    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-migrate-')))
     dirs.push(dir)
-    const location = join(dir, 'yuzie.db')
+    const location = join(dir, 'weslo.db')
 
     const old = openNodeSqlite(location)
     const first = MIGRATIONS.find((migration) => migration.version === 1)

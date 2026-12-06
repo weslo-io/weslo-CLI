@@ -1002,7 +1002,7 @@ exports[`overlays > delete confirmation over the card view 1`] = `
 
 exports[`overlays > help over the card view 1`] = `
 "
-┌ yuzie · yuzie-dev ───────────────────────────────────────────── ● 2 online · 1 working · synced ─┐
+┌ weslo · weslo-dev ───────────────────────────────────────────── ● 2 online · 1 working · synced ─┐
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1070,7 +1070,7 @@ exports[`overlays > member picker over the card view 1`] = `
 
 exports[`overlays > new card prompt, search and filter over the board 1`] = `
 "
-┌ yuzie · yuzie-dev ───────────────────────────────────────────── ● 2 online · 1 working · synced ─┐
+┌ weslo · weslo-dev ───────────────────────────────────────────── ● 2 online · 1 working · synced ─┐
 │                                                                                                  │
 │ ┌────────── TODO (0) ───────────┬────────── DOING (1) ──────────┬────────── DONE (0) ──────────┐ │
 │ │                               │                               │                              │ │
@@ -1104,7 +1104,7 @@ exports[`overlays > new card prompt, search and filter over the board 1`] = `
 
 exports[`overlays > new card prompt, search and filter over the board 2`] = `
 "
-┌ yuzie · yuzie-dev ─────────────────────── /oauth  esc clears  ─ ● 2 online · 1 working · synced ─┐
+┌ weslo · weslo-dev ─────────────────────── /oauth  esc clears  ─ ● 2 online · 1 working · synced ─┐
 │                                                                                                  │
 │ ┌────────── TODO (0) ───────────┬────────── DOING (1) ──────────┬────────── DONE (0) ──────────┐ │
 │ │                               │                               │                              │ │
@@ -1172,7 +1172,7 @@ exports[`overlays > new checklist item over the card view 1`] = `
 
 exports[`overlays > the board activity drawer (A), newest at the bottom 1`] = `
 "
-┌ yuzie · yuzie-dev ───────────────────────────────────────────── ● 2 online · 1 working · synced ─┐
+┌ weslo · weslo-dev ───────────────────────────────────────────── ● 2 online · 1 working · synced ─┐
 │   ┌─ Activity ───────────────────────────────────────────────────────────────────────────────┐   │
 │ ┌─│ ↑ 7 older                                                                                │─┐ │
 │ │ │  23m  @sam moved #8 → Review                                                             │ │ │

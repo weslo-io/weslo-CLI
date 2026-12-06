@@ -1,9 +1,9 @@
 {
-  "name": "@yuzie/git",
+  "name": "@weslo/git",
   "version": "0.1.0",
   "description": "Git repository introspection: branches, commits, hooks, and editor resolution.",
   "keywords": [
-    "yuzie",
+    "weslo",
     "git",
     "hooks",
     "branches"
@@ -64,11 +64,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ApurvChoudhary18/Yuzzie.git",
+    "url": "git+https://github.com/weslo-io/weslo-CLI.git",
     "directory": "packages/git"
   },
-  "homepage": "https://github.com/ApurvChoudhary18/Yuzzie#readme",
+  "homepage": "https://github.com/weslo-io/weslo-CLI#readme",
   "bugs": {
-    "url": "https://github.com/ApurvChoudhary18/Yuzzie/issues"
+    "url": "https://github.com/weslo-io/weslo-CLI/issues"
   }
 }

@@ -1,4 +1,4 @@
-import type { Presence } from '@yuzie/core'
+import type { Presence } from '@weslo/core'
 import { describe, expect, it } from 'vitest'
 import { BoardPresence, mergeByHandle } from './realtime/presence.js'
 

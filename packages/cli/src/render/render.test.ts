@@ -1,5 +1,5 @@
-import type { Card, Column, EventEnvelope, Presence } from '@yuzie/core'
-import { initialState } from '@yuzie/core'
+import type { Card, Column, EventEnvelope, Presence } from '@weslo/core'
+import { initialState } from '@weslo/core'
 import { describe, expect, it } from 'vitest'
 import { cells } from '../cells.js'
 import { renderCardDetail, renderCardList } from './cards.js'
@@ -128,7 +128,7 @@ const SAMPLE = `#    TITLE                     ASSIGNEE   COLUMN    BRANCH      
 4 cards · 3 online · synced
 `
 
-describe('yuzie list (§7.3)', () => {
+describe('weslo list (§7.3)', () => {
   it('matches the sample byte for byte at 80 columns', () => {
     const output = renderCardList(SAMPLE_CARDS, {
       columns: COLUMNS,
@@ -181,7 +181,7 @@ describe('yuzie list (§7.3)', () => {
   })
 })
 
-describe('yuzie card (§6.6)', () => {
+describe('weslo card (§6.6)', () => {
   it('shows branch and code the way Journey F does', () => {
     const output = renderCardDetail(
       card(18, {

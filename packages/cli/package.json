@@ -1,9 +1,9 @@
 {
-  "name": "@yuzie/cli",
+  "name": "@weslo/cli",
   "version": "0.1.0",
-  "description": "The yuzie command-line interface and interactive TUI.",
+  "description": "The weslo command-line interface and interactive TUI.",
   "keywords": [
-    "yuzie",
+    "weslo",
     "kanban",
     "cli",
     "tui",
@@ -19,8 +19,8 @@
   },
   "type": "module",
   "bin": {
-    "yuzie": "./dist/index.js",
-    "yz": "./dist/index.js"
+    "weslo": "./dist/index.js",
+    "wl": "./dist/index.js"
   },
   "files": [
     "dist"
@@ -35,17 +35,17 @@
     "lint": "biome check --error-on-warnings .",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "budget": "node bench/size-budget.mjs && node bench/startup-budget.mjs",
-    "docs:commands": "YUZIE_UPDATE_DOCS=1 vitest run src/reference.test.ts"
+    "docs:commands": "WESLO_UPDATE_DOCS=1 vitest run src/reference.test.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
     "@types/react": "^19.3.0",
-    "@yuzie/core": "workspace:^",
-    "@yuzie/git": "workspace:^",
-    "@yuzie/mcp": "workspace:^",
-    "@yuzie/sdk": "workspace:^",
-    "@yuzie/server": "workspace:^",
-    "@yuzie/store": "workspace:^",
+    "@weslo/core": "workspace:^",
+    "@weslo/git": "workspace:^",
+    "@weslo/mcp": "workspace:^",
+    "@weslo/sdk": "workspace:^",
+    "@weslo/server": "workspace:^",
+    "@weslo/store": "workspace:^",
     "commander": "^14.0.3",
     "ink": "^7.1.1",
     "ink-testing-library": "^4.0.0",
@@ -63,11 +63,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ApurvChoudhary18/Yuzzie.git",
+    "url": "git+https://github.com/weslo-io/weslo-CLI.git",
     "directory": "packages/cli"
   },
-  "homepage": "https://github.com/ApurvChoudhary18/Yuzzie#readme",
+  "homepage": "https://github.com/weslo-io/weslo-CLI#readme",
   "bugs": {
-    "url": "https://github.com/ApurvChoudhary18/Yuzzie/issues"
+    "url": "https://github.com/weslo-io/weslo-CLI/issues"
   }
 }

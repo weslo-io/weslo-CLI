@@ -1,5 +1,5 @@
 /**
- * Database rows -> the domain shapes in `@yuzie/core`.
+ * Database rows -> the domain shapes in `@weslo/core`.
  *
  * Cards are assembled in one query regardless of how many cards are returned:
  * §10.4 budgets a 2,000-card board and 100 writes a second, and every round
@@ -20,7 +20,7 @@ import type {
   Role,
   User,
   UserKind,
-} from '@yuzie/core'
+} from '@weslo/core'
 import { eq, sql } from 'drizzle-orm'
 import type { Database } from '../db/client.js'
 import { type boards, type columns, type labels, memberships, users } from '../db/schema.js'

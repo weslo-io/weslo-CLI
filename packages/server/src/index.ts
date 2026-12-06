@@ -1,10 +1,10 @@
 /**
- * `@yuzie/server` — the authoritative Yuzie service (SPEC.md §10.1).
+ * `@weslo/server` — the authoritative Weslo service (SPEC.md §10.1).
  *
  * The REST surface in §12.1 and the realtime gateway in §12.2, over Postgres,
  * with Redis as an optional broker between nodes.
  */
-export { type BuildServerOptions, buildServer, type YuzieServer } from './app.js'
+export { type BuildServerOptions, buildServer, type WesloServer } from './app.js'
 export {
   type Authenticated,
   authenticate,
@@ -68,7 +68,7 @@ import { createDatabase } from './db/client.js'
 import { migratePostgres } from './db/migrate.js'
 import { purgeDeletedAccounts } from './services/accounts.js'
 
-/** Boot the server from the environment. Used by `yuzie serve`. */
+/** Boot the server from the environment. Used by `weslo serve`. */
 export async function start(): Promise<void> {
   const config = loadConfig()
   const handle = createDatabase(config.databaseUrl)

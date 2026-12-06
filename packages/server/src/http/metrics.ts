@@ -23,20 +23,20 @@ export function createMetrics(): Metrics {
   const registry = new Registry()
 
   const events = new Counter<'type'>({
-    name: 'yuzie_events_total',
+    name: 'weslo_events_total',
     help: 'Events appended to the log',
     labelNames: ['type'],
     registers: [registry],
   })
 
   const conflicts = new Counter<string>({
-    name: 'yuzie_conflicts_total',
+    name: 'weslo_conflicts_total',
     help: 'Optimistic concurrency conflicts rejected with 409',
     registers: [registry],
   })
 
   const httpDuration = new Histogram<HttpLabels>({
-    name: 'yuzie_http_duration_seconds',
+    name: 'weslo_http_duration_seconds',
     help: 'HTTP request duration',
     labelNames: ['method', 'route', 'status'],
     buckets: [0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5],
@@ -44,7 +44,7 @@ export function createMetrics(): Metrics {
   })
 
   const wsConnections = new Gauge<string>({
-    name: 'yuzie_ws_connections',
+    name: 'weslo_ws_connections',
     help: 'Open WebSocket connections',
     registers: [registry],
   })
@@ -52,14 +52,14 @@ export function createMetrics(): Metrics {
   // From commit to the frame being handed to a subscriber's socket; §18 Session 4
   // budgets 250 ms for the whole trip.
   const eventLag = new Histogram<string>({
-    name: 'yuzie_event_lag_seconds',
+    name: 'weslo_event_lag_seconds',
     help: 'Time from an event being committed to it being sent to a subscriber',
     buckets: [0.001, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1],
     registers: [registry],
   })
 
   const wsResets = new Counter<string>({
-    name: 'yuzie_ws_resets_total',
+    name: 'weslo_ws_resets_total',
     help: 'Slow connections whose backlog was dropped and replaced by a snapshot',
     registers: [registry],
   })

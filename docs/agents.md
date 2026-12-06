@@ -9,17 +9,17 @@ Board owners only. The agent joins the board under the token's handle. The token
 a member, and only works on this board. Its plaintext is printed once and never stored.
 
 ```console
-$ yuzie token create claude-agent --agent claude    # add --allow-destructive to let it delete cards
-$ yuzie token list                                  # yours, and the ones you issued to agents
-$ yuzie token revoke claude-agent
+$ weslo token create claude-agent --agent claude    # add --allow-destructive to let it delete cards
+$ weslo token list                                  # yours, and the ones you issued to agents
+$ weslo token revoke claude-agent
 ```
 
 ## 2. Give it the MCP server
 
-`yuzie mcp` is a stdio MCP server. For Claude Code:
+`weslo mcp` is a stdio MCP server. For Claude Code:
 
 ```console
-$ claude mcp add yuzie -e YUZIE_TOKEN=yz_… -- yuzie mcp --board payments-api
+$ claude mcp add weslo -e WESLO_TOKEN=yz_… -- weslo mcp --board payments-api
 ```
 
 or, in any MCP host's configuration file:
@@ -27,24 +27,24 @@ or, in any MCP host's configuration file:
 ```json
 {
   "mcpServers": {
-    "yuzie": {
-      "command": "yuzie",
+    "weslo": {
+      "command": "weslo",
       "args": ["mcp", "--board", "payments-api"],
-      "env": { "YUZIE_TOKEN": "yz_…" }
+      "env": { "WESLO_TOKEN": "yz_…" }
     }
   }
 }
 ```
 
-**Which server.** `yuzie mcp` finds its server the way every yuzie command does:
-1. `YUZIE_SERVER`;
-2. else `server` in the repository's `.yuzie/config.json`;
-3. else `server` in your own `~/.yuzie/config.json`;
-4. else this machine, where `yuzie serve` runs.
+**Which server.** `weslo mcp` finds its server the way every weslo command does:
+1. `WESLO_SERVER`;
+2. else `server` in the repository's `.weslo/config.json`;
+3. else `server` in your own `~/.weslo/config.json`;
+4. else this machine, where `weslo serve` runs.
 
 So an agent started in your repository uses your team's server with no extra setting. If its
-working directory is elsewhere, add `"YUZIE_SERVER": "https://yuzie.example.com/v1"` to `env`, or
-`-e YUZIE_SERVER=…` to `claude mcp add`.
+working directory is elsewhere, add `"WESLO_SERVER": "https://weslo.example.com/v1"` to `env`, or
+`-e WESLO_SERVER=…` to `claude mcp add`.
 
 ## Tools
 
@@ -79,7 +79,7 @@ The server's instructions ask the agent to:
 - never delete anything silently. If something should go, it says so in a comment and lets a
   person decide.
 
-From a shell, `yuzie claim 27 --agent` claims a card without ever prompting.
+From a shell, `weslo claim 27 --agent` claims a card without ever prompting.
 
 ## Without MCP
 

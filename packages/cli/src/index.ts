@@ -1,5 +1,5 @@
 /**
- * The `yuzie` binary's entry: as small as possible, so V8's on-disk compile
+ * The `weslo` binary's entry: as small as possible, so V8's on-disk compile
  * cache is on before the rest of the CLI is loaded (§18 Session 16). The next
  * run then skips compiling it. `NODE_DISABLE_COMPILE_CACHE=1` turns it off.
  */

@@ -1,17 +1,17 @@
-# @yuzie/server
+# @weslo/server
 
-The [Yuzie](https://github.com/ApurvChoudhary18/Yuzzie) board server: a REST API, the realtime
+The [Weslo](https://github.com/weslo-io/weslo-CLI) board server: a REST API, the realtime
 WebSocket gateway, and Postgres persistence.
 
 Three ways to run it:
 
-- **On your machine:** `yuzie serve`, from the CLI. It runs this package against `DATABASE_URL`,
+- **On your machine:** `weslo serve`, from the CLI. It runs this package against `DATABASE_URL`,
   or starts a Postgres container with Docker.
-- **For a team:** the Docker image `ghcr.io/apurvchoudhary18/yuzie-server` with Postgres, via the
-  [self-hosting guide](https://github.com/ApurvChoudhary18/Yuzzie/blob/main/docs/self-hosting.md).
+- **For a team:** the Docker image `ghcr.io/weslo-io/weslo-server` with Postgres, via the
+  [self-hosting guide](https://github.com/weslo-io/weslo-CLI/blob/main/docs/self-hosting.md).
 - **Directly:**
   ```sh
-  DATABASE_URL=postgres://yuzie:secret@localhost:5432/yuzie npx @yuzie/server
+  DATABASE_URL=postgres://weslo:secret@localhost:5432/weslo npx @weslo/server
   ```
 
 It applies its database migrations on start, and answers `GET /healthz` and `GET /metrics`
@@ -21,9 +21,9 @@ It applies its database migrations on start, and answers `GET /healthz` and `GET
 | --- | --- | --- |
 | `DATABASE_URL` | (required) | Postgres 16 |
 | `PORT`, `HOST` | `8787`, `127.0.0.1` | Where to listen. Use `0.0.0.0` in a container. |
-| `YUZIE_PUBLIC_URL` | `http://localhost:<port>` | The address people reach it at |
-| `YUZIE_SIGNUP` | `open` | `invite` admits only handles that already exist |
-| `YUZIE_GITHUB_CLIENT_ID`, `_SECRET` | (none) | Sign in with GitHub (a GitHub OAuth App) |
+| `WESLO_PUBLIC_URL` | `http://localhost:<port>` | The address people reach it at |
+| `WESLO_SIGNUP` | `open` | `invite` admits only handles that already exist |
+| `WESLO_GITHUB_CLIENT_ID`, `_SECRET` | (none) | Sign in with GitHub (a GitHub OAuth App) |
 | `REDIS_URL` | (none) | Only for more than one server node |
 | `LOG_LEVEL` | `info` | JSON logs on stdout |
 

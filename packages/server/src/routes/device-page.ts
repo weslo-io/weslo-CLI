@@ -1,5 +1,5 @@
 /**
- * `GET /device` — where `yuzie login` sends people to approve a sign-in
+ * `GET /device` — where `weslo login` sends people to approve a sign-in
  * (SPEC.md §6.1). A self-hosted server has no other website, so it serves this
  * one page itself: no external scripts, styles or fonts, and a Content Security
  * Policy that allows exactly the inline script and style below, by hash.
@@ -57,11 +57,11 @@ const PAGE = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign in to Yuzie</title>
+<title>Sign in to Weslo</title>
 <style>${STYLE}</style>
 </head>
 <body>
-<h1>Sign in to Yuzie</h1>
+<h1>Sign in to Weslo</h1>
 <p>Enter the code shown in your terminal and the handle you want to sign in as.</p>
 <form id="approve">
   <label for="userCode">Code</label>
@@ -99,13 +99,13 @@ function githubPage(): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign in to Yuzie</title>
+<title>Sign in to Weslo</title>
 <style>${STYLE}</style>
 </head>
 <body>
-<h1>Sign in to Yuzie</h1>
+<h1>Sign in to Weslo</h1>
 <p>Enter the code shown in your terminal, then sign in with GitHub. Your GitHub username is your
-Yuzie handle.</p>
+Weslo handle.</p>
 <form method="get" action="/v1/auth/github/start">
   <label for="code">Code</label>
   <input id="code" name="code" autocomplete="off" placeholder="WXYZ-4821" required>

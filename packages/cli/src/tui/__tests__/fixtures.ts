@@ -3,7 +3,7 @@
  * stdout is always 100 columns wide, and the snapshots need 80, 100 and 160.
  */
 import { EventEmitter } from 'node:events'
-import type { Card, Column, Presence } from '@yuzie/core'
+import type { Card, Column, Presence } from '@weslo/core'
 import { render } from 'ink'
 import { createElement } from 'react'
 import { App, type AppProps, type BoardSource } from '../App.js'
@@ -92,7 +92,7 @@ export function view(
   extra: Partial<BoardView> = {},
 ): BoardView {
   return {
-    slug: 'yuzie-dev',
+    slug: 'weslo-dev',
     columns: viewColumns(columns, cards),
     presence,
     connection: 'live',

@@ -1,11 +1,11 @@
 /**
  * The client log (SPEC.md §15): structured JSON lines in
- * `~/.yuzie/logs/yuzie.log`, rotated at 5 MB (three old files kept), and read
- * back by `yuzie doctor --bundle`. `--verbose` mirrors to stderr (Output does
+ * `~/.weslo/logs/weslo.log`, rotated at 5 MB (three old files kept), and read
+ * back by `weslo doctor --bundle`. `--verbose` mirrors to stderr (Output does
  * that); this is the record that survives the terminal.
  *
  * Logging never fails a command: a read-only or full disk just means no log.
- * Every line is redacted before it is written. `YUZIE_LOG=off` turns it off.
+ * Every line is redacted before it is written. `WESLO_LOG=off` turns it off.
  */
 import { appendFileSync, mkdirSync, readFileSync, renameSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -17,7 +17,7 @@ export const LOG_KEEP = 3
 type Env = Readonly<Record<string, string | undefined>>
 
 export function logPath(home: string): string {
-  return join(home, '.yuzie', 'logs', 'yuzie.log')
+  return join(home, '.weslo', 'logs', 'weslo.log')
 }
 
 export type LogLevel = 'debug' | 'info' | 'warn' | 'error'
@@ -26,7 +26,7 @@ export interface Logger {
   log(level: LogLevel, message: string, fields?: Record<string, unknown>): void
 }
 
-/** `yuzie.log` → `.1` → `.2` → `.3`, dropping the oldest. */
+/** `weslo.log` → `.1` → `.2` → `.3`, dropping the oldest. */
 function rotate(path: string, keep: number): void {
   for (let index = keep; index >= 1; index -= 1) {
     const from = index === 1 ? path : `${path}.${index - 1}`
@@ -43,7 +43,7 @@ export function createLogger(
   env: Env,
   options: { maxBytes?: number; keep?: number; now?: () => Date } = {},
 ): Logger {
-  if (env.YUZIE_LOG === 'off') return { log() {} }
+  if (env.WESLO_LOG === 'off') return { log() {} }
   const path = logPath(home)
   const maxBytes = options.maxBytes ?? LOG_MAX_BYTES
   const keep = options.keep ?? LOG_KEEP

@@ -13,8 +13,8 @@ import {
   NotFoundError,
   OfflineError,
   orderedColumns,
-} from '@yuzie/core'
-import { matchColumn } from '@yuzie/sdk'
+} from '@weslo/core'
+import { matchColumn } from '@weslo/sdk'
 import type { Context } from '../context.js'
 import { parseDue, parseDuration, parsePriority } from '../dates.js'
 import { UsageError } from '../exit.js'
@@ -105,14 +105,14 @@ export interface AddOptions {
 function labelNames(names: readonly string[]): string[] {
   const trimmed = names.map((name) => name.trim())
   if (trimmed.some((name) => name.length === 0))
-    throw new UsageError('A label cannot be empty: `yuzie label 18 bug`.')
+    throw new UsageError('A label cannot be empty: `weslo label 18 bug`.')
   return trimmed
 }
 
 export async function add(context: Context, words: string[], options: AddOptions): Promise<void> {
   const title = words.join(' ').trim()
   if (title.length === 0)
-    throw new UsageError('A card needs a title: `yuzie add "Fix GitHub OAuth"`.')
+    throw new UsageError('A card needs a title: `weslo add "Fix GitHub OAuth"`.')
   const labels = options.label === undefined ? undefined : labelNames(options.label)
   await withBoard(context, async (session) => {
     const column = options.column === undefined ? undefined : requireColumn(session, options.column)
@@ -333,7 +333,7 @@ export async function assign(
 ): Promise<void> {
   const add = handles.map(stripHandle)
   if (add.length === 0 && options.clear !== true) {
-    throw new UsageError('Name someone to assign: `yuzie assign 18 @rahul`, or pass --clear.')
+    throw new UsageError('Name someone to assign: `weslo assign 18 @rahul`, or pass --clear.')
   }
   await withBoard(context, async (session) => {
     const card = await session.card(reference)
@@ -373,7 +373,7 @@ export async function comment(
   body = body.trim()
   if (body.length === 0)
     throw new UsageError(
-      'A comment needs some text: `yuzie comment 18 "…"`, `-` for stdin, or --editor.',
+      'A comment needs some text: `weslo comment 18 "…"`, `-` for stdin, or --editor.',
     )
 
   await withBoard(context, async (session) => {
@@ -387,7 +387,7 @@ export async function comment(
 export async function edit(context: Context, reference: string): Promise<void> {
   await withBoard(context, async (session) => {
     const card = await session.card(reference)
-    // The editor's YAML parser loads only for `yuzie edit` (§18 Session 16).
+    // The editor's YAML parser loads only for `weslo edit` (§18 Session 16).
     const { diffCard, editText, parseDocument, toDocument } = await import('../edit.js')
     const text = await editText(context.io.env, toDocument(card), `card-${card.number}.md`)
     const patch = diffCard(card, parseDocument(text), context.now())
@@ -449,7 +449,7 @@ export async function check(
     if (item === 'add') {
       const text = words.join(' ').trim()
       if (text.length === 0)
-        throw new UsageError('`yuzie check 18 add <text>` needs the item text.')
+        throw new UsageError('`weslo check 18 add <text>` needs the item text.')
       const updated = await session.board.cards.addChecklistItem(card.number, text)
       const added = [...updated.checklist].sort((a, b) => b.position - a.position)[0]
       if (added === undefined) throw new UsageError('The item was not added.')
@@ -463,7 +463,7 @@ export async function check(
     if (!Number.isInteger(position) || current === undefined) {
       throw new NotFoundError('card_not_found', `#${card.number} has no checklist item ${item}`, {
         details: { number: card.number, item },
-        fix: `Run \`yuzie card ${card.number}\` to see its checklist.`,
+        fix: `Run \`weslo card ${card.number}\` to see its checklist.`,
       })
     }
     const doneNow =
@@ -483,7 +483,7 @@ export async function labels(
   names: string[],
   options: { rm?: boolean },
 ): Promise<void> {
-  if (names.length === 0) throw new UsageError('Name at least one label: `yuzie label 18 bug`.')
+  if (names.length === 0) throw new UsageError('Name at least one label: `weslo label 18 bug`.')
   const named = labelNames(names)
   await withBoard(context, async (session) => {
     const card = await session.card(reference)

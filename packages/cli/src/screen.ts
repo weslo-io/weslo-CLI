@@ -10,7 +10,7 @@ export const screen = {
 }
 
 /**
- * A command supervising a child process (`yuzie serve`) handles Ctrl-C itself:
+ * A command supervising a child process (`weslo serve`) handles Ctrl-C itself:
  * it passes the signal on and exits once the child has stopped, so main.ts
  * must not exit first and leave the child running.
  */

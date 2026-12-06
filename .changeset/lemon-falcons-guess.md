@@ -1,6 +1,6 @@
 ---
-"@yuzie/server": minor
-"@yuzie/core": patch
+"@weslo/server": minor
+"@weslo/core": patch
 ---
 
 Session 3: implement the REST API and persistence.
@@ -13,7 +13,7 @@ Session 3: implement the REST API and persistence.
 - Device-code auth with sha256-hashed bearer tokens, membership-scoped authorisation, and
   the §14.2 permission matrix asserted cell by cell.
 - Every mutation is serialised on the board row with `SELECT ... FOR UPDATE`, appends its
-  events in the same transaction, and validates each event against `@yuzie/core` before
+  events in the same transaction, and validates each event against `@weslo/core` before
   storing it.
 - `Idempotency-Key` middleware with a 24h store, claimed by insert so concurrent retries
   cannot both execute.
@@ -21,6 +21,6 @@ Session 3: implement the REST API and persistence.
 - Per-token rate limiting (600 reads/min, 120 writes/min) and the uniform §12.1 error
   envelope on every failure path.
 
-`@yuzie/core`: request bodies now accept a column *reference* as the user typed it
+`@weslo/core`: request bodies now accept a column *reference* as the user typed it
 (`REV`), which §7.2 matches case-insensitively by prefix, while entities keep the strict
 lowercase column key.
