@@ -24,4 +24,4 @@ To embed it instead, `createWesloMcpServer(options)` returns the server, and
 
 The guide is [docs/agents.md](https://github.com/weslo-io/weslo-CLI/blob/main/docs/agents.md).
 
-MIT licensed.
+MIT licensed. © 2026 Adarsh & Apurv Choudhary.

@@ -30,4 +30,4 @@ weslo composes with scripts and pipes.
 - [Privacy](https://github.com/weslo-io/weslo-CLI/blob/main/docs/privacy.md): no repository
   code ever leaves your machine.
 
-MIT licensed.
+MIT licensed. © 2026 Adarsh & Apurv Choudhary.

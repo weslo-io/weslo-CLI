@@ -33,4 +33,4 @@ await board.close()
 
 The full reference is [docs/sdk.md](https://github.com/weslo-io/weslo-CLI/blob/main/docs/sdk.md).
 
-MIT licensed.
+MIT licensed. © 2026 Adarsh & Apurv Choudhary.

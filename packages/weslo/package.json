@@ -4,9 +4,19 @@
   "description": "Real-time, git-aware kanban for your team, in your terminal. (The short name for @weslo/cli.)",
   "license": "MIT",
   "author": {
-    "name": "Apurv Choudhary",
-    "url": "https://github.com/ApurvChoudhary18"
+    "name": "Adarsh",
+    "url": "https://github.com/jackeddisciple"
   },
+  "contributors": [
+    {
+      "name": "Adarsh",
+      "url": "https://github.com/jackeddisciple"
+    },
+    {
+      "name": "Apurv Choudhary",
+      "url": "https://github.com/ApurvChoudhary18"
+    }
+  ],
   "type": "module",
   "bin": {
     "weslo": "./bin.js",

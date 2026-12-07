@@ -6,4 +6,4 @@ You probably want the [`weslo`](https://www.npmjs.com/package/weslo) CLI instead
 is a building block of it and of [`@weslo/mcp`](https://www.npmjs.com/package/@weslo/mcp),
 published so they can depend on it.
 
-MIT licensed.
+MIT licensed. © 2026 Adarsh & Apurv Choudhary.

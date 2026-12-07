@@ -10,3 +10,5 @@ npx weslo init       # then, in a git repository
 
 Everything lives in `@weslo/cli`; this package only puts `weslo` (and `wl`) on your PATH. See the
 [project README](https://github.com/weslo-io/weslo-CLI#readme).
+
+MIT licensed. © 2026 Adarsh & Apurv Choudhary.

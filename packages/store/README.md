@@ -5,4 +5,4 @@ The local cache and offline outbox behind the [Weslo](https://github.com/weslo-i
 You probably want the [`weslo`](https://www.npmjs.com/package/weslo) CLI instead. This package
 is one of its building blocks, published so it can depend on it.
 
-MIT licensed.
+MIT licensed. © 2026 Adarsh & Apurv Choudhary.

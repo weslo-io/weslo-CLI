@@ -32,4 +32,4 @@ Deleted accounts are purged 30 days after deletion by a sweep the server runs it
 The package also exports `buildServer`, `loadConfig`, the migrations and the rest, for embedding
 the server or testing against it.
 
-MIT licensed.
+MIT licensed. © 2026 Adarsh & Apurv Choudhary.

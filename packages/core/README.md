@@ -6,4 +6,4 @@ You probably want [`@weslo/sdk`](https://www.npmjs.com/package/@weslo/sdk) or th
 [`weslo`](https://www.npmjs.com/package/weslo) CLI instead. This package is a building block of
 both, published so they can depend on it.
 
-MIT licensed.
+MIT licensed. © 2026 Adarsh & Apurv Choudhary.
