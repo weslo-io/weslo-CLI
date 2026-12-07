@@ -1,6 +1,6 @@
 {
   "name": "@weslo/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Typed programmatic client for the Weslo API — HTTP, realtime, and offline queue.",
   "keywords": [
     "weslo",

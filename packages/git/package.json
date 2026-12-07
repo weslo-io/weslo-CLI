@@ -1,6 +1,6 @@
 {
   "name": "@weslo/git",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Git repository introspection: branches, commits, hooks, and editor resolution.",
   "keywords": [
     "weslo",

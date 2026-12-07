@@ -1,6 +1,6 @@
 {
   "name": "@weslo/server",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Fastify REST API, WebSocket gateway, and persistence for Weslo.",
   "keywords": [
     "weslo",
