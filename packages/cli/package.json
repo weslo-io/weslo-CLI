@@ -1,6 +1,6 @@
 {
   "name": "@weslo/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The weslo command-line interface and interactive TUI.",
   "keywords": [
     "weslo",

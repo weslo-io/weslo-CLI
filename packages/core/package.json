@@ -1,6 +1,6 @@
 {
   "name": "@weslo/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Domain types, zod schemas, events, and the pure board reducer.",
   "keywords": [
     "weslo",

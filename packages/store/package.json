@@ -1,6 +1,6 @@
 {
   "name": "@weslo/store",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local SQLite cache and offline outbox for the Weslo CLI.",
   "keywords": [
     "weslo",
