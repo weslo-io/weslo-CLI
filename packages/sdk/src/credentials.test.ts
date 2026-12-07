@@ -166,25 +166,25 @@ describe('systemKeychain', () => {
   it('on macOS, writes through `security -i` so the token is never an argument', async () => {
     const { run, calls } = recorder()
     const keychain = systemKeychain('darwin', run)
-    expect(await keychain.set('weslo:https://x/v1', 'yz_sec"ret')).toBe(true)
+    expect(await keychain.set('weslo:https://x/v1', 'wl_sec"ret')).toBe(true)
     expect(calls[0]?.command).toBe('security')
     expect(calls[0]?.args).toEqual(['-i'])
-    expect(calls[0]?.args.join(' ')).not.toContain('yz_sec')
-    expect(calls[0]?.stdin).toContain('-w "yz_sec\\"ret"')
+    expect(calls[0]?.args.join(' ')).not.toContain('wl_sec')
+    expect(calls[0]?.stdin).toContain('-w "wl_sec\\"ret"')
   })
 
   it('on macOS, reads with find-generic-password', async () => {
-    const { run, calls } = recorder('yz_token\n')
-    expect(await systemKeychain('darwin', run).get('weslo:s')).toBe('yz_token')
+    const { run, calls } = recorder('wl_token\n')
+    expect(await systemKeychain('darwin', run).get('weslo:s')).toBe('wl_token')
     expect(calls[0]?.args).toEqual(['find-generic-password', '-s', 'weslo:s', '-a', 'weslo', '-w'])
   })
 
   it('on Linux, uses secret-tool with the token on stdin', async () => {
     const { run, calls } = recorder()
-    await systemKeychain('linux', run).set('weslo:s', 'yz_token')
+    await systemKeychain('linux', run).set('weslo:s', 'wl_token')
     expect(calls[0]?.command).toBe('secret-tool')
-    expect(calls[0]?.args).not.toContain('yz_token')
-    expect(calls[0]?.stdin).toBe('yz_token')
+    expect(calls[0]?.args).not.toContain('wl_token')
+    expect(calls[0]?.stdin).toBe('wl_token')
   })
 
   it('reports no entry when the tool fails or is missing', async () => {

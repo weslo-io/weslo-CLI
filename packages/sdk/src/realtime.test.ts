@@ -87,7 +87,7 @@ function harness(lastSeq: number | null = 4) {
     {
       baseUrl: 'https://api.example.test/v1',
       slug: 'payments-api',
-      token: () => 'yz_token',
+      token: () => 'wl_token',
       client: 'test/1.0.0',
       random: () => 0.5,
       socket: (url, protocols) => {
@@ -139,7 +139,7 @@ describe('RealtimeClient', () => {
     client.start()
     const socket = sockets[0] as FakeSocket
     expect(socket.url).toBe('wss://api.example.test/v1/boards/payments-api/stream')
-    expect(socket.protocols).toEqual(['weslo.v1', 'bearer.yz_token'])
+    expect(socket.protocols).toEqual(['weslo.v1', 'bearer.wl_token'])
 
     socket.open()
     expect(socket.sent[0]).toEqual({

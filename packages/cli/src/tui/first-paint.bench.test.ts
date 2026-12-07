@@ -44,7 +44,7 @@ afterAll(async () => {
 async function signedInHome(): Promise<{ home: string; cwd: string }> {
   const home = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-bench-home-')))
   const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'weslo-bench-cwd-')))
-  await saveToken(server, 'yz_bench_token', { home, keychain: false })
+  await saveToken(server, 'wl_bench_token', { home, keychain: false })
 
   const cache = openCache({ boardSlug: SLUG, cwd, home, env: {} })
   const columns = [

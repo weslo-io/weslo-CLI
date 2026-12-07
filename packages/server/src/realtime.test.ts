@@ -78,7 +78,7 @@ describe('the realtime gateway', () => {
       const board = await createBoard(server)
       const url = `${base}/v1/boards/${board.slug}/stream`
       expect(await refusal(url)).toBe(401)
-      expect(await refusal(url, [STREAM_PROTOCOL, 'bearer.yz_not-a-real-token'])).toBe(401)
+      expect(await refusal(url, [STREAM_PROTOCOL, 'bearer.wl_not-a-real-token'])).toBe(401)
     })
 
     it('answers 404 for a board the caller cannot see, so membership cannot be probed', async () => {

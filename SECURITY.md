@@ -5,7 +5,7 @@
 Please don't report a security problem in a public issue.
 
 Report it privately instead: on this repository, go to Security → **Report a
-vulnerability**. Only the maintainer sees it.
+vulnerability**. Only the maintainers see it.
 
 Include what an attacker can do, the version (`weslo --version`), and how to reproduce it. You'll
 get an answer within a week. A fix is released before the details are made public.

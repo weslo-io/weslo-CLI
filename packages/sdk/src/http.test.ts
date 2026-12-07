@@ -54,7 +54,7 @@ const base = {
 describe('createHttp', () => {
   it('sends auth, idempotency and If-Match headers, and a JSON body', async () => {
     const { fetch, calls } = scripted(response(200, { ok: true }))
-    const http = createHttp({ ...base, fetch, token: 'yz_secret', client: 'test/1.0.0' })
+    const http = createHttp({ ...base, fetch, token: 'wl_secret', client: 'test/1.0.0' })
     await http.request({
       method: 'PATCH',
       path: '/boards/b/cards/1',
@@ -68,7 +68,7 @@ describe('createHttp', () => {
     expect(call?.url).toBe('https://api.example.test/v1/boards/b/cards/1')
     expect(call?.init.method).toBe('PATCH')
     expect(call?.init.headers).toMatchObject({
-      authorization: 'Bearer yz_secret',
+      authorization: 'Bearer wl_secret',
       'idempotency-key': 'key-1',
       'if-match': '3',
       'content-type': 'application/json',

@@ -108,7 +108,7 @@ describe('over a real socket', () => {
 
   it('carries the §12.1 envelope on a real HTTP error', async () => {
     const response = await call('GET', '/v1/boards/definitely-not-a-board', {
-      token: 'yz_not-a-token',
+      token: 'wl_not-a-token',
     })
     expect(response.status).toBe(401)
     expect(response.body.error).toMatchObject({ code: 'unauthenticated' })

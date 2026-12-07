@@ -19,7 +19,7 @@ $ weslo token revoke claude-agent
 `weslo mcp` is a stdio MCP server. For Claude Code:
 
 ```console
-$ claude mcp add weslo -e WESLO_TOKEN=yz_… -- weslo mcp --board payments-api
+$ claude mcp add weslo -e WESLO_TOKEN=wl_… -- weslo mcp --board payments-api
 ```
 
 or, in any MCP host's configuration file:
@@ -30,7 +30,7 @@ or, in any MCP host's configuration file:
     "weslo": {
       "command": "weslo",
       "args": ["mcp", "--board", "payments-api"],
-      "env": { "WESLO_TOKEN": "yz_…" }
+      "env": { "WESLO_TOKEN": "wl_…" }
     }
   }
 }

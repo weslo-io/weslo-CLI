@@ -2,12 +2,12 @@
  * Redaction (SPEC.md §15, §18 Session 16): what goes into the log file and the
  * diagnostic bundle never carries a secret or the user's own paths.
  *
- * Tokens are recognisable (`yz_…`, §13.3), and so are bearer headers, URL
+ * Tokens are recognisable (`wl_…`, §13.3), and so are bearer headers, URL
  * passwords and anything named like a secret. The home directory becomes `~`.
  * It errs on the side of hiding: a bundle is meant to be attached to an issue.
  */
 
-const TOKEN = /\byz_[A-Za-z0-9_-]{8,}/g
+const TOKEN = /\bwl_[A-Za-z0-9_-]{8,}/g
 const BEARER = /\b(Bearer|Token)\s+[A-Za-z0-9._~+/=-]{8,}/gi
 const URL_PASSWORD = /\b([a-z][a-z0-9+.-]*:\/\/)([^\s/:@]+):([^\s/@]+)@/gi
 /** `password=…`, `"token": "…"`, `API_KEY: …` and the like. */
@@ -25,7 +25,7 @@ export function isSecretName(name: string): boolean {
 
 export function redact(text: string, home?: string): string {
   let out = text
-    .replace(TOKEN, `yz_${REDACTED}`)
+    .replace(TOKEN, `wl_${REDACTED}`)
     .replace(BEARER, (_match, scheme: string) => `${scheme} ${REDACTED}`)
     .replace(
       URL_PASSWORD,

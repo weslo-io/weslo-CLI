@@ -199,7 +199,7 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, 0))
 async function connectHttpOnly(api: FakeApi, offline: 'queue' | 'fail' = 'fail'): Promise<Board> {
   return createClient({
     baseUrl: 'https://api.test/v1',
-    token: 'yz_t',
+    token: 'wl_t',
     fetch: api.fetch,
     retries: 0,
   }).connect('b', { realtime: false, offline })
@@ -222,7 +222,7 @@ async function connectStreaming(
   const sockets: FakeSocket[] = []
   const opening = createClient({
     baseUrl: 'https://api.test/v1',
-    token: 'yz_t',
+    token: 'wl_t',
     fetch: api.fetch,
   }).connect('b', {
     webSocket: () => {
@@ -525,7 +525,7 @@ describe('the offline queue', () => {
     const open = () =>
       createClient({
         baseUrl: 'https://api.test/v1',
-        token: 'yz_t',
+        token: 'wl_t',
         fetch: api.fetch,
         retries: 0,
       }).connect('b', { realtime: false, offline: 'queue', cache })
@@ -589,7 +589,7 @@ describe('the offline queue', () => {
       http: createHttp({ baseUrl: 'https://api.test/v1', fetch: counting, retries: 0 }),
       offline: 'queue',
       realtime: false,
-      token: () => 'yz_t',
+      token: () => 'wl_t',
       connectTimeoutMs: 1_000,
       cache,
       probe: async () => false,
@@ -653,7 +653,7 @@ describe('the offline queue', () => {
       http: createHttp({ baseUrl: 'https://api.test/v1', fetch: new FakeApi().fetch, retries: 0 }),
       offline: 'queue',
       realtime: false,
-      token: () => 'yz_t',
+      token: () => 'wl_t',
       connectTimeoutMs: 1_000,
       cache,
       probe: async () => false,
@@ -678,7 +678,7 @@ describe('one-shot opens (§18 Session 16)', () => {
     const open = () =>
       createClient({
         baseUrl: 'https://api.test/v1',
-        token: 'yz_t',
+        token: 'wl_t',
         fetch: api.fetch,
         retries: 0,
       }).connect('b', { realtime: false, offline: 'queue', cache })
@@ -765,11 +765,11 @@ describe('@weslo/sdk/node', () => {
     const api = new FakeApi()
     const board = await NodeWeslo.connect('b', {
       baseUrl: 'https://api.test/v1',
-      credentials: { env: { WESLO_TOKEN: 'yz_from_env' }, keychain: false },
+      credentials: { env: { WESLO_TOKEN: 'wl_from_env' }, keychain: false },
       fetch: api.fetch,
       realtime: false,
     })
-    expect(api.calls[0]?.init.headers.authorization).toBe('Bearer yz_from_env')
+    expect(api.calls[0]?.init.headers.authorization).toBe('Bearer wl_from_env')
     await board.close()
   })
 })

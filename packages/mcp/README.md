@@ -8,7 +8,7 @@ You usually run it through the CLI:
 
 ```sh
 weslo token create claude-agent --agent claude     # a board owner issues the agent a token
-claude mcp add weslo -e WESLO_TOKEN=yz_… -- weslo mcp --board payments-api
+claude mcp add weslo -e WESLO_TOKEN=wl_… -- weslo mcp --board payments-api
 ```
 
 The agent can list, show, create and move cards, comment on them, and tick checklists. Two
@@ -24,4 +24,4 @@ To embed it instead, `createWesloMcpServer(options)` returns the server, and
 
 The guide is [docs/agents.md](https://github.com/weslo-io/weslo-CLI/blob/main/docs/agents.md).
 
-MIT licensed.
+MIT licensed. © 2026 Adarsh & Apurv Choudhary.

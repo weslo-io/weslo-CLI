@@ -14,9 +14,19 @@
   ],
   "license": "MIT",
   "author": {
-    "name": "Apurv Choudhary",
-    "url": "https://github.com/ApurvChoudhary18"
+    "name": "Adarsh",
+    "url": "https://github.com/jackeddisciple"
   },
+  "contributors": [
+    {
+      "name": "Adarsh",
+      "url": "https://github.com/jackeddisciple"
+    },
+    {
+      "name": "Apurv Choudhary",
+      "url": "https://github.com/ApurvChoudhary18"
+    }
+  ],
   "type": "module",
   "bin": {
     "weslo": "./dist/index.js",

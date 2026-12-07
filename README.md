@@ -96,7 +96,7 @@ An AI coding agent joins the board as a member, marked `(agent)`. Issue it a sco
 `weslo token create`, then give it the MCP server:
 
 ```sh
-claude mcp add weslo -e WESLO_TOKEN=yz_… -- weslo mcp --board payments-api
+claude mcp add weslo -e WESLO_TOKEN=wl_… -- weslo mcp --board payments-api
 ```
 
 It can list, create, move and comment on cards, and tick checklists. Claiming (git) and deleting

@@ -54,20 +54,20 @@ describe('upgrade helpers', () => {
   it('prefers the Authorization header', () => {
     expect(
       upgradeAuthorization(
-        request({ authorization: 'Bearer yz_a', 'sec-websocket-protocol': 'bearer.yz_b' }),
+        request({ authorization: 'Bearer wl_a', 'sec-websocket-protocol': 'bearer.wl_b' }),
       ),
-    ).toBe('Bearer yz_a')
+    ).toBe('Bearer wl_a')
   })
 
   it('reads the token from the bearer sub-protocol, wherever it is in the list', () => {
     expect(
       upgradeAuthorization(
-        request({ 'sec-websocket-protocol': `${STREAM_PROTOCOL}, bearer.yz_b` }),
+        request({ 'sec-websocket-protocol': `${STREAM_PROTOCOL}, bearer.wl_b` }),
       ),
-    ).toBe('Bearer yz_b')
+    ).toBe('Bearer wl_b')
     expect(
-      upgradeAuthorization(request({ 'sec-websocket-protocol': `bearer.yz_c,${STREAM_PROTOCOL}` })),
-    ).toBe('Bearer yz_c')
+      upgradeAuthorization(request({ 'sec-websocket-protocol': `bearer.wl_c,${STREAM_PROTOCOL}` })),
+    ).toBe('Bearer wl_c')
   })
 
   it('finds nothing when neither is present', () => {
@@ -78,8 +78,8 @@ describe('upgrade helpers', () => {
   })
 
   it('selects the versioned protocol only', () => {
-    expect(selectProtocol(new Set([STREAM_PROTOCOL, 'bearer.yz_secret']))).toBe(STREAM_PROTOCOL)
-    expect(selectProtocol(new Set(['bearer.yz_secret']))).toBe(false)
+    expect(selectProtocol(new Set([STREAM_PROTOCOL, 'bearer.wl_secret']))).toBe(STREAM_PROTOCOL)
+    expect(selectProtocol(new Set(['bearer.wl_secret']))).toBe(false)
     expect(selectProtocol(new Set(['weslo.v2']))).toBe(false)
   })
 })

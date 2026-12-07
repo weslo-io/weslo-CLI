@@ -37,7 +37,7 @@ describe('hashToken', () => {
   })
 
   it('differs for tokens that differ by one character', () => {
-    expect(hashToken('yz_aaaa')).not.toBe(hashToken('yz_aaab'))
+    expect(hashToken('wl_aaaa')).not.toBe(hashToken('wl_aaab'))
   })
 })
 

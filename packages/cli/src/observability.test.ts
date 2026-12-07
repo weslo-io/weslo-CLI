@@ -11,11 +11,11 @@ import { createLogger, logPath, tailLog } from './log.js'
 import { run } from './program.js'
 import { REDACTED, redact, redactValue } from './redact.js'
 
-const TOKEN = 'yz_2f8a0c1d9e7b4a6f5c3e1d0b9a8f7e6d'
+const TOKEN = 'wl_2f8a0c1d9e7b4a6f5c3e1d0b9a8f7e6d'
 
 describe('redaction', () => {
   it('hides tokens, bearer headers, URL passwords and secret-named fields', () => {
-    expect(redact(`token ${TOKEN} used`)).toBe(`token yz_${REDACTED} used`)
+    expect(redact(`token ${TOKEN} used`)).toBe(`token wl_${REDACTED} used`)
     expect(redact('Authorization: Bearer abcdefghijklmnop')).toBe(
       `Authorization: Bearer ${REDACTED}`,
     )
@@ -42,7 +42,7 @@ describe('redaction', () => {
       ),
     ).toEqual({
       WESLO_TOKEN: REDACTED,
-      nested: { apiKey: REDACTED, note: `see yz_${REDACTED}` },
+      nested: { apiKey: REDACTED, note: `see wl_${REDACTED}` },
       list: ['a'],
     })
   })
