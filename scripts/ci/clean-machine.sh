@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # The release acceptance of SPEC.md §18 Session 17: on a machine with only Node
-# (and git), `npx weslo@latest init` in a fresh repository completes Journey A.
+# (and git), `npx @weslo/cli@latest init` in a fresh repository completes Journey A.
 #
 # The packages are packed exactly as `changeset publish` would publish them and
-# served from a throwaway registry (verdaccio), so `npx` resolves `weslo@latest`
+# served from a throwaway registry (verdaccio), so `npx` resolves `@weslo/cli@latest`
 # the way it will from npmjs — nothing is published anywhere real.
 #
 #   scripts/ci/clean-machine.sh http://localhost:8787   # a running server
@@ -25,7 +25,7 @@ cleanup() {
 trap cleanup EXIT
 
 echo "• packing the packages"
-for dir in core store sdk git cli server mcp weslo; do
+for dir in core store sdk git cli server mcp; do
   (cd "$root/packages/$dir" && pnpm pack --pack-destination "$work" >/dev/null)
 done
 ls "$work"
@@ -51,10 +51,10 @@ for tarball in "$work"/*.tgz; do
   NPM_CONFIG_USERCONFIG="$work/.npmrc" npm publish "$tarball" --provenance=false --access public >/dev/null
 done
 
-echo "• a clean ${node_image} container: npx weslo@latest init"
+echo "• a clean ${node_image} container: npx @weslo/cli@latest init"
 docker run --rm --network host \
   -v "$root/scripts/journey-a.mjs:/journey-a.mjs:ro" \
   -e npm_config_registry="$registry" \
   -e npm_config_update_notifier=false \
   "$node_image" \
-  node /journey-a.mjs --server "$server" --weslo "npx --yes weslo@latest"
+  node /journey-a.mjs --server "$server" --weslo "npx --yes @weslo/cli@latest"

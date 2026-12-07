@@ -83,7 +83,7 @@ describe('when node:sqlite is not available', () => {
 
     // pnpm exports NODE_PATH when it runs a script, which would let the child
     // resolve the repo's own store and defeat the whole point of this test. A
-    // real `npx weslo` has no such variable, so neither does the child.
+    // real `npx @weslo/cli` has no such variable, so neither does the child.
     const { NODE_PATH: _ignored, NODE_OPTIONS: _alsoIgnored, ...env } = process.env
 
     const output = execFileSync(
@@ -111,7 +111,7 @@ describe('when node:sqlite is not available', () => {
     expect(result.resolvedFrom).toMatch(/^UNRESOLVABLE:/)
     expect(result.available).toBe(false)
     expect(result.defaultKind).toBe('json')
-    // The point of the whole exercise: `npx weslo` still gets a working cache.
+    // The point of the whole exercise: `npx @weslo/cli` still gets a working cache.
     expect(result.chosen).toBe('json')
     expect(result.readBack).toBe('Fix GitHub OAuth')
     expect(result.outboxSize).toBe(1)

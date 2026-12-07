@@ -2,7 +2,7 @@
  * Choosing and opening a cache.
  *
  * SQLite is preferred and the JSON driver is the safety net, so a machine where
- * the native module will not build still gets a working `npx weslo` (SPEC.md
+ * the native module will not build still gets a working `npx @weslo/cli` (SPEC.md
  * §17, §20). Selection can be forced with `WESLO_CACHE_DRIVER=sqlite|json`,
  * which is also how the conformance suite runs the same tests twice.
  */

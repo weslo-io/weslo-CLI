@@ -11,9 +11,6 @@ uplinks:
     url: https://registry.npmjs.org/
 packages:
   # Ours, and only from here: never the public registry's.
-  'weslo':
-    access: $all
-    publish: $anonymous
   '@weslo/*':
     access: $all
     publish: $anonymous

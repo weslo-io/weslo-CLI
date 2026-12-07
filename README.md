@@ -1,6 +1,6 @@
 # Weslo
 
-**A real-time, Git-aware kanban board for your team, in your terminal. `npx weslo`.**
+**A real-time, Git-aware kanban board for your team, in your terminal. `npm install -g @weslo/cli`.**
 
 > Weslo is Trello for developers who never leave the terminal — except it knows what
 > branch you're on.
@@ -44,7 +44,7 @@ machine to try it (the CLI looks there by default), or [self-host one](docs/self
 your team in two minutes with Docker. Then, in any repository:
 
 ```console
-$ npm install -g weslo                  # or put `npx weslo@latest` wherever `weslo` appears
+$ npm install -g @weslo/cli             # or put `npx @weslo/cli@latest` wherever `weslo` appears
 $ export WESLO_SERVER=https://weslo.example.com/v1   # your team's server; leave unset for `weslo serve` here
 $ weslo init
 ✓ Git repository detected: payments-api (github.com/acme/payments-api)
@@ -59,8 +59,7 @@ $ git commit -am "Keep state per attempt (#1)"   # the hook links it to the card
 $ weslo                                 # the live board; ? for keys
 ```
 
-`weslo` and `wl` are the same program, and so are the `weslo` and `@weslo/cli` packages. For
-Tab completion, add `eval "$(weslo completion zsh)"` to your shell's startup file (or `bash`,
+`weslo` and `wl` are the same program. For Tab completion, add `eval "$(weslo completion zsh)"` to your shell's startup file (or `bash`,
 or `fish`).
 
 ## Commands
@@ -143,8 +142,8 @@ account deletion.
 | M6 — Agents | 15 | Complete |
 | M7 — Launch | 16–17 | Complete |
 
-The release pipeline is in place (see [RELEASE.md](RELEASE.md)), and nothing has been published
-yet.
+Weslo is on npm as [`@weslo/cli`](https://www.npmjs.com/package/@weslo/cli), with its libraries
+under `@weslo/*`. [RELEASE.md](RELEASE.md) says how a release is cut.
 
 ## Repository layout
 
@@ -157,7 +156,6 @@ packages/
   cli/      @weslo/cli     the `weslo` binary and Ink TUI
   server/   @weslo/server  Fastify REST API + WebSocket gateway (and its Dockerfile)
   mcp/      @weslo/mcp     MCP stdio server for AI agents
-  weslo/    weslo          the unscoped alias, so `npx weslo` works
 deploy/                    the self-hosting compose file
 docs/                      user documentation
 e2e/                       cross-package end-to-end tests (journeys §6)

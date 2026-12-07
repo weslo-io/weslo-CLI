@@ -3,13 +3,15 @@
 Releases are cut by [changesets](https://github.com/changesets/changesets) in
 `.github/workflows/release.yml`.
 
-Every package is versioned together: `@weslo/*` and the unscoped `weslo` alias form one fixed
-group in `.changeset/config.json`. The published set is:
+Every package is versioned together: the `@weslo/*` packages form one fixed group in
+`.changeset/config.json`. The published set is:
 - the libraries: `@weslo/core`, `@weslo/store`, `@weslo/sdk`, `@weslo/git`, `@weslo/mcp`,
   `@weslo/server`;
 - the CLI, `@weslo/cli`;
-- `weslo`, the alias that makes `npx weslo` work;
 - the server image, `ghcr.io/weslo-io/weslo-server`.
+
+There is no unscoped `weslo` package: npm refuses that name as too similar to `esno`. People
+install `@weslo/cli`, and `npx @weslo/cli` runs it.
 
 `CHANGELOG.md` files are generated per package from the changesets. Don't edit them by hand.
 
@@ -18,9 +20,7 @@ group in `.changeset/config.json`. The published set is:
 The release workflow does nothing until these are done. Publishing can't be undone, so each
 step is a deliberate choice.
 
-1. **Names.** Check that the npm scope `@weslo` and the package name `weslo` are available, or
-   owned by you. If they aren't, rename them in every `package.json`, in
-   `.changeset/config.json` and in these docs.
+1. **Names.** The npm scope `@weslo` must be owned by you (the npm organisation `weslo`).
 2. **npm credentials.** Use one of:
    - **A token**, for the first release: a granular access token with read and write access
      to the `weslo` org's packages and "bypass two-factor authentication" ticked, stored as
@@ -30,7 +30,6 @@ step is a deliberate choice.
      package, add this repository and `release.yml` as a trusted publisher. Then delete the
      `NPM_TOKEN` secret and revoke the token.
    - The `@weslo/*` packages need the npm organisation `weslo` to exist, with you as an owner.
-     The unscoped `weslo` package does not.
 3. **GHCR.** Nothing to do: the workflow publishes with its own `GITHUB_TOKEN`. After the first
    push, make the package public: GitHub → Packages → `weslo-server` → Package settings.
 4. **Switch it on.** Set the repository variable `RELEASES_ENABLED` to `true`: Settings →
@@ -43,7 +42,7 @@ step is a deliberate choice.
 2. **Green main.** All four `verify` legs, `packages` and `release-acceptance` are green on
    `main`. `release-acceptance` covers two things:
    - it follows `docs/self-hosting.md` verbatim and runs e2e against the result;
-   - it runs `npx weslo@latest init` through Journey A on a clean container, from packed
+   - it runs `npx @weslo/cli@latest init` through Journey A on a clean container, from packed
      tarballs.
 3. **The version pull request.** With changesets pending, the release workflow keeps a
    `Release: version packages` pull request open. Review:
@@ -58,8 +57,8 @@ step is a deliberate choice.
      `:latest`, and attests it.
 5. **Check what shipped.**
    ```console
-   $ npm view weslo version
-   $ npx weslo@latest --version
+   $ npm view @weslo/cli version
+   $ npx @weslo/cli@latest --version
    $ docker pull ghcr.io/weslo-io/weslo-server:latest
    ```
    The npm page of each package shows a provenance badge linking back to the workflow run.
@@ -70,8 +69,8 @@ step is a deliberate choice.
 To let people try main before a release, run the workflow by hand: Actions → Release → Run
 workflow → channel `next`. It publishes every package as a snapshot version, e.g.
 `0.2.0-next-20261004120000`, under the npm `next` tag:
-- `npx weslo@next` runs it;
-- `npm install -g weslo@next` installs it;
+- `npx @weslo/cli@next` runs it;
+- `npm install -g @weslo/cli@next` installs it;
 - `latest` is untouched, and nothing is committed or tagged.
 
 ## If something goes wrong
@@ -79,6 +78,6 @@ workflow → channel `next`. It publishes every package as a snapshot version, e
 - **A publish failed partway.** Re-run the workflow. `changeset publish` skips versions that
   are already on npm.
 - **A bad version went out.** Don't unpublish. Publish a fix. For a serious bug, deprecate the
-  version: `npm deprecate weslo@x.y.z "…"`, and the same for `@weslo/cli@x.y.z`.
+  version: `npm deprecate @weslo/cli@x.y.z "…"`, and the same for any library it affects.
 - **A dry run.** `pnpm changeset version` locally shows exactly what would be bumped. Don't
   commit its result.

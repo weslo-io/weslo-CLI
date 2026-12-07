@@ -34,7 +34,7 @@ export async function upgrade(context: Context, options: { dryRun?: boolean }): 
     context.output.success(`weslo ${latest} is available (you have ${VERSION})`)
     context.output.line('  You are running weslo through npx, which fetches it each time:')
     context.output.line(
-      `  ${context.output.paint('cyan', 'npx weslo@latest')} runs the new version.`,
+      `  ${context.output.paint('cyan', 'npx @weslo/cli@latest')} runs the new version.`,
     )
     context.output.result('Upgrade', { ...report, upgraded: false })
     return 0

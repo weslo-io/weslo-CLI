@@ -4,8 +4,7 @@
   "commit": false,
   "fixed": [
     [
-      "@weslo/*",
-      "weslo"
+      "@weslo/*"
     ]
   ],
   "linked": [],
