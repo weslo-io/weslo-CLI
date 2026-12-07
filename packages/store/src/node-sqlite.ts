@@ -3,7 +3,7 @@
  * part of better-sqlite3 the cache driver uses (SPEC.md §18 Session 16).
  *
  * Built in means no native module to download or compile: the CLI installs in a
- * fraction of the size, and `npx weslo` never waits on a build. It is
+ * fraction of the size, and `npx @weslo/cli` never waits on a build. It is
  * synchronous, like better-sqlite3, so opening the cache and painting the board
  * still happen without an event-loop turn in between.
  *

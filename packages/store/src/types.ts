@@ -2,7 +2,7 @@
  * The local cache contract (SPEC.md §11.3).
  *
  * Two drivers implement this: SQLite via Node's built-in `node:sqlite`, and a
- * pure-JSON fallback for a Node without it. `npx weslo` must never fail because
+ * pure-JSON fallback for a Node without it. `npx @weslo/cli` must never fail because
  * of SQLite (§17), so the fallback is not a toy — it is held to the identical
  * conformance suite.
  *

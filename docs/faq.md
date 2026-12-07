@@ -1,9 +1,8 @@
 # FAQ
 
 **What do I need?**
-Node 22 or newer, and git. `npx weslo@latest` runs it without installing anything. To install
-it, use `npm install -g weslo` (or `@weslo/cli`, the same program), which puts `weslo` and `wl`
-on your PATH.
+Node 22 or newer, and git. `npx @weslo/cli@latest` runs it without installing anything. To
+install it, use `npm install -g @weslo/cli`, which puts `weslo` and `wl` on your PATH.
 
 **How do I try it without a server?**
 Run `weslo serve`. It starts the server on this machine, on port 8787:
@@ -82,7 +81,7 @@ cache, so it is instant and works offline.
 
 **How do I upgrade?**
 Run `weslo upgrade`. It uses whichever package manager installed weslo. Under `npx`,
-`npx weslo@latest` always runs the newest version. Once a day weslo mentions a newer version on
+`npx @weslo/cli@latest` always runs the newest version. Once a day weslo mentions a newer version on
 stderr. Turn that off with `WESLO_NO_UPDATE_CHECK=1` or `weslo config set ui.updateCheck false`.
 
 **"Someone on this server already has a board named …"**
@@ -108,7 +107,7 @@ See [privacy](privacy.md).
   3. Delete `.weslo/` if you don't want its config or cache either.
 - **From your machine:**
   1. `weslo logout` revokes your token on the server and forgets it here.
-  2. `npm uninstall -g weslo` (or `@weslo/cli`) removes the program.
+  2. `npm uninstall -g @weslo/cli` removes the program.
   3. `rm -rf ~/.weslo` removes your settings and logs.
 - **The `weslo serve` database:**
   `docker rm -f weslo-serve-postgres && docker volume rm weslo-serve-data`.

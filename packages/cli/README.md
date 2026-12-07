@@ -33,12 +33,12 @@ the line of code it's about.
 ## Install
 
 ```sh
-npm install -g @weslo/cli    # or: npm install -g weslo, the same program under a shorter name
+npm install -g @weslo/cli
 ```
 
 This puts `weslo` on your PATH, along with `wl`, its short alias.
 
-To try it without installing, use `npx weslo@latest` wherever this guide says `weslo`. For daily use,
+To try it without installing, use `npx @weslo/cli@latest` wherever this guide says `weslo`. For daily use,
 install it: the git hooks call the `weslo` on your PATH.
 
 ## Get started in five minutes
@@ -207,8 +207,7 @@ call is audited. See
 
 | Package | What it is |
 | --- | --- |
-| [`weslo`](https://www.npmjs.com/package/weslo) | The short name: `npx weslo`, `npm install -g weslo` |
-| [`@weslo/cli`](https://www.npmjs.com/package/@weslo/cli) | The same program, under its scoped name |
+| [`@weslo/cli`](https://www.npmjs.com/package/@weslo/cli) | This CLI: the `weslo` and `wl` commands |
 | [`@weslo/sdk`](https://www.npmjs.com/package/@weslo/sdk) | A typed client for the Weslo API: HTTP, realtime and an offline queue |
 | [`@weslo/mcp`](https://www.npmjs.com/package/@weslo/mcp) | The MCP server for AI agents |
 | [`@weslo/server`](https://www.npmjs.com/package/@weslo/server) | The server: REST API, WebSocket gateway, Postgres |

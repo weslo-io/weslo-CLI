@@ -16,7 +16,7 @@ Product & Engineering Spec · v1.0 · 19 August 2026
 | --- | --- |
 | Product name | Weslo |
 | CLI binary | `weslo` (alias `wl`) |
-| Distribution | npm package, runnable via `npx weslo` |
+| Distribution | npm package `@weslo/cli`, runnable via `npx @weslo/cli` |
 | Package scope | `@weslo/*` on npm |
 | Spec version | 1.0 |
 | Date | 19 August 2026 |
@@ -1432,9 +1432,8 @@ tests that fail before the change and pass after.
 ## 17. Packaging & Distribution
 
 Published packages: `@weslo/cli` (bin `weslo`), `@weslo/sdk`, `@weslo/core`, `@weslo/git`,
-`@weslo/mcp`. `weslo` on npm is an alias package that depends on `@weslo/cli` so `npx weslo`
-works. (Name availability to be confirmed at Session 0; fallback names: `weslo-cli`, `weslohq`,
-`getweslo`.)
+`@weslo/mcp`. There is no unscoped `weslo` package: npm refused the name as too similar to
+`esno`. `npx @weslo/cli` runs the CLI.
 
 Single-file bundles via tsup, `engines.node >= 20`, no native deps in the default install path
 (`better-sqlite3` is an optional dependency with a WASM/JSON fallback so `npx` never fails on a

@@ -62,6 +62,6 @@ first questions.
 CI runs the full pipeline on Node 22 and 24, on Linux and macOS, plus:
 - the package checks;
 - the self-hosting guide, followed verbatim;
-- a clean-machine `npx weslo@latest` run.
+- a clean-machine `npx @weslo/cli@latest` run.
 
 Pull requests are rebase-merged, so keep commits meaningful and their messages clear.

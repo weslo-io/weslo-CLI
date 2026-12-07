@@ -136,7 +136,7 @@ On each teammate's machine, tell `weslo` where the server is, then set a reposit
 ```console
 $ export WESLO_SERVER=http://localhost:8787/v1     # or your WESLO_PUBLIC_URL, plus /v1
 $ cd ~/code/payments-api
-$ npx weslo@latest init
+$ npx @weslo/cli@latest init
 ```
 
 `init` writes the server into `.weslo/config.json`, so everyone who clones the repository after

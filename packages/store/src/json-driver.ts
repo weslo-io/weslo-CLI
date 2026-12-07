@@ -3,7 +3,7 @@
  *
  * SQLite comes from `node:sqlite`, which a Node older than 22.13 lacks, and
  * SPEC.md §17 and §20 are explicit that a missing SQLite must never break
- * `npx weslo`. So this driver is held to the identical conformance suite as the
+ * `npx @weslo/cli`. So this driver is held to the identical conformance suite as the
  * SQLite one.
  *
  * Durability comes from writing a temporary file and renaming it over the real

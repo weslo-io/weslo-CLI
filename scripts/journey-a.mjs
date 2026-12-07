@@ -4,7 +4,7 @@
  * release acceptance of §18 Session 17. No workspace, no test runner: this
  * file is copied into a clean container and run there.
  *
- *   node journey-a.mjs --server http://localhost:8787 [--weslo "npx --yes weslo@latest"]
+ *   node journey-a.mjs --server http://localhost:8787 [--weslo "npx --yes @weslo/cli@latest"]
  *
  * It signs in through `weslo init` (approving the device code the way the
  * server's page would), then adds a card, lists it and claims it, and checks

@@ -111,7 +111,7 @@ jobs:
   # §18 Session 17 (a) and (b), the release acceptance:
   #   (b) follow docs/self-hosting.md verbatim — its sh blocks, in order — and run
   #       the e2e suite against the server it brings up;
-  #   (a) on a container with only Node, `npx weslo@latest init` in a fresh repo
+  #   (a) on a container with only Node, `npx @weslo/cli@latest init` in a fresh repo
   #       completes Journey A. The packages are packed as they would be published
   #       and served from a throwaway registry; nothing is published anywhere.
   release-acceptance:
@@ -142,7 +142,7 @@ jobs:
       - name: Journey A against it, with this commit's CLI
         run: node scripts/journey-a.mjs --server http://localhost:8787 --weslo "node $PWD/packages/cli/dist/index.js"
 
-      - name: Clean machine — npx weslo@latest init completes Journey A
+      - name: Clean machine — npx @weslo/cli@latest init completes Journey A
         run: scripts/ci/clean-machine.sh http://localhost:8787
 
       - name: Server logs
