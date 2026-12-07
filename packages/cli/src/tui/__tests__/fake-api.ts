@@ -113,7 +113,7 @@ export class FakeApi {
 
 /** A real SDK board on the fake API, opened over HTTP (no stream). */
 export async function openBoard(api: FakeApi): Promise<Board> {
-  const board = createClient({ baseUrl: BASE, token: 'yz_t', fetch: api.fetch, retries: 0 }).board(
+  const board = createClient({ baseUrl: BASE, token: 'wl_t', fetch: api.fetch, retries: 0 }).board(
     'b',
     { realtime: false },
   )

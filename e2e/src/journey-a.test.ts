@@ -365,7 +365,7 @@ describe('weslo doctor (§15)', () => {
     mkdirSync(join(computer.home, '.weslo'), { recursive: true })
     writeFileSync(
       join(computer.home, '.weslo', 'credentials'),
-      JSON.stringify({ version: 1, servers: { 'http://127.0.0.1:9/v1': { token: 'yz_x' } } }),
+      JSON.stringify({ version: 1, servers: { 'http://127.0.0.1:9/v1': { token: 'wl_x' } } }),
       { mode: 0o600 },
     )
     const result = await weslo(['doctor'], { cwd: repo, env: computer.env })

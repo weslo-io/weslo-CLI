@@ -17,7 +17,7 @@ const T0 = '2026-08-19T09:00:00.000Z'
 const hex = (n) => String(n).padStart(12, '0')
 
 export const SLUG = 'bench'
-export const TOKEN = 'yz_bench_token'
+export const TOKEN = 'wl_bench_token'
 
 function column(key, name, index, semantics) {
   return {

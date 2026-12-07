@@ -69,7 +69,7 @@ const PAGE = `<!doctype html>
   <label for="handle">Handle</label>
   <input id="handle" name="handle" autocomplete="username" placeholder="rahul" required>
   <label for="token">Existing token <small>(only if this handle has signed in before)</small></label>
-  <input id="token" name="token" type="password" autocomplete="off" placeholder="yz_…">
+  <input id="token" name="token" type="password" autocomplete="off" placeholder="wl_…">
   <button type="submit">Approve</button>
 </form>
 <p id="result" role="status"></p>

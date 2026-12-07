@@ -98,7 +98,7 @@ describe('Journey E — an agent claims a card (§6.5)', () => {
     const created = await json(['token', 'create', 'claude-agent', '--agent', claude])
     expect(created.kind).toBe('TokenCreated')
     agentToken = created.data.token as string
-    expect(agentToken).toMatch(/^yz_/)
+    expect(agentToken).toMatch(/^wl_/)
     expect(created.data.apiToken).toMatchObject({ agent: claude, boardSlug: slug, role: 'member' })
 
     const listed = await json(['token', 'list'])

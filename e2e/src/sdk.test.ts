@@ -98,7 +98,7 @@ describe('Weslo.connect', () => {
   it('refuses a bad token with a typed error', async () => {
     const alice = await signIn(world.baseUrl)
     const slug = await createBoard(world.baseUrl, alice)
-    await expect(connect(slug, { handle: 'x', token: 'yz_not-a-token' })).rejects.toMatchObject({
+    await expect(connect(slug, { handle: 'x', token: 'wl_not-a-token' })).rejects.toMatchObject({
       code: 'unauthenticated',
     })
   })

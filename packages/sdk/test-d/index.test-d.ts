@@ -30,7 +30,7 @@ declare const board: Board
 // §13.1, line by line.
 expectType<Promise<Board>>(
   Weslo.connect('payments-api', {
-    token: 'yz_x',
+    token: 'wl_x',
     baseUrl: 'https://api.weslo.dev/v1',
     offline: 'queue',
   }),

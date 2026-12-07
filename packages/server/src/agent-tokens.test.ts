@@ -59,7 +59,7 @@ describe('issuing an agent token', () => {
   it('creates the agent, adds it to the board, and shows the plaintext once', async () => {
     const issued = await issue(board, { agent: handle })
     expect(issued.status).toBe(201)
-    expect(issued.token).toMatch(/^yz_/)
+    expect(issued.token).toMatch(/^wl_/)
     expect(issued.body.apiToken).toMatchObject({
       agent: handle,
       role: 'member',

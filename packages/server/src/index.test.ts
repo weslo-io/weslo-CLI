@@ -24,7 +24,7 @@ describe('@weslo/server public surface', () => {
     expect(typeof server.can).toBe('function')
     expect(typeof server.authorize).toBe('function')
     expect(server.ACTIONS.length).toBeGreaterThan(10)
-    expect(server.TOKEN_PREFIX).toBe('yz_')
+    expect(server.TOKEN_PREFIX).toBe('wl_')
   })
 
   it('exports the seams Session 4 needs', () => {

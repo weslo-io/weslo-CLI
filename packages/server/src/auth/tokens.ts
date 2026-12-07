@@ -7,7 +7,7 @@
  */
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
 
-export const TOKEN_PREFIX = 'yz_'
+export const TOKEN_PREFIX = 'wl_'
 const TOKEN_BYTES = 32
 
 export function generateToken(): string {

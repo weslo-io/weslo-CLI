@@ -97,7 +97,7 @@ describe('server frames (§12.2)', () => {
 
 describe('protocol constants', () => {
   it('offers the versioned protocol first and the token second', () => {
-    expect(streamProtocols('yz_abc')).toEqual([STREAM_PROTOCOL, `${BEARER_PROTOCOL_PREFIX}yz_abc`])
+    expect(streamProtocols('wl_abc')).toEqual([STREAM_PROTOCOL, `${BEARER_PROTOCOL_PREFIX}wl_abc`])
   })
 
   it('matches the numbers in §12.2 and §18 Session 4', () => {

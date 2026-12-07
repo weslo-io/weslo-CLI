@@ -471,7 +471,7 @@ describe('the §12.1 wire contract', () => {
     })
     expect(minted.status).toBe(201)
     const created = expectMatches(TokenCreateResponseSchema, minted.body, 'TokenCreateResponse')
-    expect(created.token.startsWith('yz_')).toBe(true)
+    expect(created.token.startsWith('wl_')).toBe(true)
 
     const listed = await call(server, { method: 'GET', url: '/v1/tokens', token: owner.token })
     const tokens = expectMatches(TokenListResponseSchema, listed.body, 'TokenListResponse')
@@ -532,7 +532,7 @@ describe('the §12.1 wire contract', () => {
         token: owner.token,
         status: 404,
       },
-      { method: 'GET' as const, url: '/v1/me', token: 'yz_not-a-real-token', status: 401 },
+      { method: 'GET' as const, url: '/v1/me', token: 'wl_not-a-real-token', status: 401 },
       { method: 'GET' as const, url: '/v1/nonsense', token: owner.token, status: 404 },
       { method: 'POST' as const, url: '/v1/boards', token: owner.token, body: {}, status: 400 },
     ]
